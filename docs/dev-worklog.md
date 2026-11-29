@@ -2,6 +2,17 @@
 
 
 
+## 2026-11-29 — Км по GPS, как у Odoma (HANDOFF — продолжать отсюда)
+Владелец: заказчик хочет контроль, чтобы строители не обманывали с км. Вопрос владельцу — `~/Desktop/byggexp-admin/gps-km-2026-11-29.docx`.
+- ГОТОВО НА DEV: backend 067ae09 + aaca07e — у поездки `source` (gps|manual), `gpsKm`, `startedAt/endedAt`; `tripCheck` (gps / gps-over: км > gpsKm + max(1, 10 %) / manual); отчёт: колонка «Källa», итоги gpsKm/manualKm/overCount; `tripsGps: true` в serializeShift. Admin 79035f31 — в отчёте дня «· GPS / · GPS N km ↑ (жёлтым) / · Manuell», Integritetspolicy/DPA. Проверено на dev (смена 6b0a004edae28499f7354ffa: 3 поездки, 24,7 км GPS-подтверждено).
+- Приложение (ветка odoma, b2b96012 + c343f157, jest 516 зелёные, НЕ на телефоне, без OTA): кнопка «Starta resa (GPS)» в Dagens rapport, задача `byggexp-trip-gps` (src/tasks/tripGpsTask.js, src/utils/tripDistance.js, tripGps.js, tripGpsState.js), хранит только сумму метров; фильтры: точность >50 м, >200 км/ч, старые и mock-точки (mock → поездка Manuell); авто-конец через 12 ч; выход из аккаунта останавливает; поездка принадлежит смене, где начата; нужна точная геолокация.
+- ВАЖНО (критик): на Android expo-location `LocationTaskConsumer.sLastTimestamp` общий для всех задач → второй поток «съедает» точки геозоны. Сейчас: пока работает поток геозоны, GPS-поездка на Android не стартует. Готовы хуки в src/utils/tripGpsState.js (`feedTripFixes`, `beforeShiftStreamStart`, `afterShiftStreamStop`, флаг `SHIFT_STREAM_FEEDS_TRIPS=false`) — 3 строки в shiftLocationUpdatesTask.js и backgroundGeofence.js ждут «да» владельца (агенту правку геозоны запретила проверка разрешений).
+### NÄSTA
+1. Ответ владельца да/нет по 3 строкам в геозоне → вставить хуки, флаг true, тесты геозоны, проверка на Android (logcat: геозона ловит выход во время поездки).
+2. Проверка приложения на телефонах (тестовая сборка — только по команде владельца).
+3. «выкатывай»: backend (körjournal + GPS коммиты) → admin → потом OTA приложения.
+4. Следующая сборка в сторы: поменять текст iOS «Always» в app.json (сейчас «exact location is not tracked or stored»).
+
 ## 2026-11-27/28 — Körjournal (идеи Odoma) на dev (HANDOFF — продолжать отсюда)
 Задачи владельца: `~/Desktop/byggexp-admin/ZADACHI.md` (всё [x]), таблица `~/Desktop/byggexp-admin/odoma-zadachi-2026-11-27-v3.xlsx`, инструкция `~/Desktop/byggexp-admin/körjournal-instruktion-2026-11-27.docx` (копии в OneDrive). Правила — docs/design-system.md «Körjournal (27.11, идеи Odoma)», пункты — docs/PRAVKI.md 27.11; приложение — ~/byggexp-app/docs/DESIGN-SYSTEM.md §20.
 - ГОТОВО НА DEV, проверено на https://dev-admin.byggexp.se:
