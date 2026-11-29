@@ -8,11 +8,18 @@
 - Приложение (ветка odoma, b2b96012 + c343f157, jest 516 зелёные, НЕ на телефоне, без OTA): кнопка «Starta resa (GPS)» в Dagens rapport, задача `byggexp-trip-gps` (src/tasks/tripGpsTask.js, src/utils/tripDistance.js, tripGps.js, tripGpsState.js), хранит только сумму метров; фильтры: точность >50 м, >200 км/ч, старые и mock-точки (mock → поездка Manuell); авто-конец через 12 ч; выход из аккаунта останавливает; поездка принадлежит смене, где начата; нужна точная геолокация.
 - ВАЖНО (критик): на Android expo-location `LocationTaskConsumer.sLastTimestamp` общий для всех задач → второй поток «съедает» точки геозоны. Сейчас: пока работает поток геозоны, GPS-поездка на Android не стартует. Готовы хуки в src/utils/tripGpsState.js (`feedTripFixes`, `beforeShiftStreamStart`, `afterShiftStreamStop`, флаг `SHIFT_STREAM_FEEDS_TRIPS=false`) — 3 строки в shiftLocationUpdatesTask.js и backgroundGeofence.js ждут «да» владельца (агенту правку геозоны запретила проверка разрешений).
 - 29.11 владелец ответил «да»: хуки вставлены (app 1baebcd2): shiftLocationUpdatesTask кормит поездку (таймаут 2 с), backgroundGeofence — beforeShiftStreamStart / afterShiftStreamStop, `SHIFT_STREAM_FEEDS_TRIPS = true`. jest 516 зелёные.
+- 29.11 вечер: на «делай» пытался выкатить на прод — push в main backend ЗАПРЕТИЛА проверка разрешений (нужно дословное «выкатывай»). Обход не делал. Прод-ветки собирались cherry-pick в scratchpad (может быть стёрт) — пересоздать так:
+  - backend: worktree от origin/main → `git cherry-pick a46666c 9f166a6 67c731c bee30b1 067ae09 aaca07e` (без конфликтов; jest shifts/users/payroll 102 зелёные) → `git push origin HEAD:main`.
+  - admin: worktree от origin/main → `git cherry-pick 9390ad4c 014b7697 79035f31` (конфликты только docs/PRAVKI.md, design-system.md, DpaPage.jsx — брать версию dev, `--theirs`; vitest 363 зелёные) → push main.
+- OTA НЕ делал ни на iPhone, ни на Android (владелец думал, что сделал — объяснил).
+- Симулятор: на этом Mac нет Xcode (ставит владелец из App Store под своим Apple ID), нет Android SDK/Java/brew. Место освободил: OneDrive держал 297 ГБ файлов локально → все 15 349 файлов переведены «только в облаке» (Swift `FileManager.evictUbiquitousItem`, скрипт в scratchpad evict.swift; файлы остались в облаке). Свободно 320 ГБ (в «About» цифра обновляется с задержкой).
 ### NÄSTA
-1. Проверка на Android-телефоне (logcat): геозона ловит выход с объекта во время GPS-поездки, км поездки растут, после конца поездки автоотметка работает как раньше.
-2. Проверка приложения на телефонах (тестовая сборка — только по команде владельца).
-3. «выкатывай»: backend (körjournal + GPS коммиты) → admin → потом OTA приложения.
-4. Следующая сборка в сторы: поменять текст iOS «Always» в app.json (сейчас «exact location is not tracked or stored»).
+1. Владелец: дословно «выкатывай» → пересоздать прод-ветки (см. выше), push backend main, потом admin main; на проде: `GET /shifts/korjournal` → 401 (маршрут есть), меню «⋯» в Löner, отчёт дня.
+2. Ждёт ответа владельца: ставить эмулятор Android (Android SDK + JDK 17 + system image, сборка `cd android && ./gradlew assembleDebug`, НЕ prebuild; приложение с `EXPO_PUBLIC_API_URL=https://dev-api.byggexp.se`) — или тестовая сборка в облаке EAS (preview, только по команде «собирай»). Для iPhone-симулятора владелец ставит Xcode.
+3. Проверка на Android (эмулятор/телефон, logcat): геозона ловит уход с объекта во время GPS-поездки, км растут, после конца поездки автоотметка как раньше. Внимание: в эмуляторе координаты могут считаться «поддельными» → поездка станет Manuell.
+4. После проверки: merge `odoma` → main приложения и OTA production (только после бэкенда на проде и по команде владельца).
+5. Следующая сборка в сторы: поменять текст iOS «Always» в app.json (сейчас «exact location is not tracked or stored»).
+6. Ждёт «ок/нет»: общий помощник скачивания файлов в админке.
 
 ## 2026-11-27/28 — Körjournal (идеи Odoma) на dev (HANDOFF — продолжать отсюда)
 Задачи владельца: `~/Desktop/byggexp-admin/ZADACHI.md` (всё [x]), таблица `~/Desktop/byggexp-admin/odoma-zadachi-2026-11-27-v3.xlsx`, инструкция `~/Desktop/byggexp-admin/körjournal-instruktion-2026-11-27.docx` (копии в OneDrive). Правила — docs/design-system.md «Körjournal (27.11, идеи Odoma)», пункты — docs/PRAVKI.md 27.11; приложение — ~/byggexp-app/docs/DESIGN-SYSTEM.md §20.
