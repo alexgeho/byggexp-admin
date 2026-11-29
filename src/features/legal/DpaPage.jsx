@@ -26,7 +26,7 @@ export default function DpaPage() {
 
       <h2>3. Registrerade och uppgifter</h2>
       <p>Ansvarigs anställda, underentreprenörer, kontaktpersoner och kunder. Identitet/kontakt,
-        anställningsdata, personnummer (ROT/lön), tid/närvaro, platsdata (GPS), resor (körjournal),
+        anställningsdata, personnummer (ROT/lön), tid/närvaro, platsdata (GPS), resor (körjournal, kilometer uppmätta med GPS under resan — utan rutt),
         ekonomi och
         projektdata.</p>
 

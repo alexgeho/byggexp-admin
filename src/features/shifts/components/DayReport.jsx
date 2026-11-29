@@ -1,7 +1,7 @@
 import { Typography } from 'antd';
 import { useLanguage } from '@/src/i18n/LanguageProvider';
 import { leaveTypeLabel } from '@/src/features/leave/leaveTypes';
-import { dayReportItems, tripText } from '@/src/features/shifts/dayReport';
+import { dayReportItems, tripCheck, tripText } from '@/src/features/shifts/dayReport';
 
 const STATUS_LABELS = { pending: 'Awaiting', approved: 'Approved' };
 
@@ -26,7 +26,9 @@ export function dayReportText(day, extras, t, lang) {
 export default function DayReport({ day, leave = null, receipts = [], photosHref, receiptsHref }) {
   const { t, lang } = useLanguage();
   const items = dayReportItems(day, { leave, receipts });
-  const trips = (day.trips || []).map(tripText).filter(Boolean);
+  const trips = (day.trips || [])
+    .map((trip) => ({ text: tripText(trip), over: tripCheck(trip) === 'gps-over' }))
+    .filter((trip) => trip.text);
   if (!items.length && !day.notes.length && !trips.length) return null;
   const hrefs = { photos: photosHref, receipts: receiptsHref };
 
@@ -52,7 +54,7 @@ export default function DayReport({ day, leave = null, receipts = [], photosHref
         })}
       </div>
       {trips.map((trip, i) => (
-        <Typography.Text key={`${i}-${trip}`} type="secondary">{trip}</Typography.Text>
+        <Typography.Text key={`${i}-${trip.text}`} type={trip.over ? 'warning' : 'secondary'}>{trip.text}</Typography.Text>
       ))}
       {day.notes.map((note) => (
         <Typography.Text key={note} type="secondary" style={{ whiteSpace: 'pre-line' }}>{note}</Typography.Text>
