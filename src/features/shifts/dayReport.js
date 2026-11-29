@@ -64,12 +64,28 @@ export function summarizeDay(shifts = []) {
   return day;
 }
 
-// Körjournal line of one trip: "Hem → Ekvägen 1 · Villa Ek · 12,5 km".
+const kmLabel = (km) => `${String(Math.round(km * 10) / 10).replace('.', ',')} km`;
+
+// Same rule as the körjournal report (backend korjournal.ts tripCheck):
+// "gps" measured by the phone, "gps-over" more km entered than measured
+// (above 10 %, at least 1 km), "manual" typed by hand.
+export function tripCheck(trip) {
+  const gpsKm = trip?.gpsKm;
+  if (trip?.source !== 'gps' || gpsKm === null || gpsKm === undefined) return 'manual';
+  return (Number(trip.km) || 0) > Number(gpsKm) + Math.max(1, Number(gpsKm) * 0.1) ? 'gps-over' : 'gps';
+}
+
+// Körjournal line of one trip: "Hem → Ekvägen 1 · Villa Ek · 12,5 km · GPS".
+// The source is the employer's control: GPS, "GPS 10 km ↑" when more km
+// were entered than the phone measured, or Manuell.
 export function tripText(trip) {
   const route = [trip?.from, trip?.to].map((v) => String(v || '').trim()).filter(Boolean).join(' → ');
   const km = Number(trip?.km) || 0;
-  const kmText = km ? `${String(Math.round(km * 10) / 10).replace('.', ',')} km` : '';
-  return [route, String(trip?.purpose || '').trim(), kmText].filter(Boolean).join(' · ');
+  const check = tripCheck(trip);
+  const source = check === 'gps' ? 'GPS' : check === 'gps-over' ? `GPS ${kmLabel(Number(trip.gpsKm))} ↑` : 'Manuell';
+  return [route, String(trip?.purpose || '').trim(), km ? kmLabel(km) : '', km || check !== 'manual' ? source : '']
+    .filter(Boolean)
+    .join(' · ');
 }
 
 // The day's lines, empty ones left out. `leave` is the day's Frånvaro

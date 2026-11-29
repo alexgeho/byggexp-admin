@@ -18,6 +18,7 @@ export default function PrivacyPolicyPage() {
         <li>Tid &amp; närvaro: arbetspass, in-/utcheckning, timmar, personalliggare.</li>
         <li>Platsdata (GPS): appen kontrollerar – även i bakgrunden när appen är stängd – om du är inom området för det projekt du valt. När du kommer till arbetsplatsen startar arbetspasset automatiskt, när du lämnar den pausas passet och när du kommer tillbaka fortsätter det. På Android visas en avisering så länge positionen används. Positionen jämförs på telefonen och sparas inte som koordinater hos oss – endast projektets adress samt tider och orsak för in, ut och paus sparas.</li>
         <li>Resor (körjournal): från, till, ärende, kilometer och mätarställning som du själv anger i dagens rapport, samt bilens registreringsnummer och CO₂-värde (g/km). Används för bilersättning, körjournal och klimatredovisning.</li>
+        <li>GPS-resor: när du själv trycker ”Starta resa” räknar telefonen kilometer med GPS tills du avslutar resan. Till oss skickas bara antal kilometer, start- och sluttid samt ungefärlig adress för start och mål. Rutten och positionerna sparas inte. Arbetsgivaren ser om kilometer är uppmätta med GPS eller angivna för hand.</li>
         <li>Projekt: uppgifter, dagbok, foton, dokument. Ekonomi: fakturor, utlägg, lön.</li>
       </ul>
 

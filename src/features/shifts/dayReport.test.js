@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
-  dayReportItems, leaveOnDate, receiptsOnDate, summarizeDay, tripText,
+  dayReportItems, leaveOnDate, receiptsOnDate, summarizeDay, tripCheck, tripText,
 } from './dayReport';
 
 const H = 3600000;
@@ -65,7 +65,18 @@ describe('körjournal trips in Dagens rapport', () => {
       { trips: [{ to: 'Beijer', km: 0 }] },
     ]);
     expect(day.trips).toHaveLength(2);
-    expect(tripText(day.trips[0])).toBe('Hem → Ekvägen 1 · Villa Ek · 12,5 km');
+    expect(tripText(day.trips[0])).toBe('Hem → Ekvägen 1 · Villa Ek · 12,5 km · Manuell');
     expect(tripText(day.trips[1])).toBe('Beijer');
+  });
+});
+
+describe('GPS trips', () => {
+  it('shows the source: GPS, more km than measured, Manuell', () => {
+    const trip = { from: 'Hem', to: 'A', purpose: 'P' };
+    expect(tripText({ ...trip, km: 12.3, source: 'gps', gpsKm: 12.3 })).toBe('Hem → A · P · 12,3 km · GPS');
+    expect(tripText({ ...trip, km: 30, source: 'gps', gpsKm: 20 })).toBe('Hem → A · P · 30 km · GPS 20 km ↑');
+    expect(tripCheck({ km: 22, source: 'gps', gpsKm: 20 })).toBe('gps');
+    expect(tripCheck({ km: 4.1, source: 'gps', gpsKm: 3 })).toBe('gps-over');
+    expect(tripCheck({ km: 9, source: 'gps' })).toBe('manual');
   });
 });
