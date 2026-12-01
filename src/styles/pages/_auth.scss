@@ -194,3 +194,35 @@
     color: #8a96a3;
   }
 }
+
+// Register page (owner 01.12, site audit 30.11): logo + trial terms.
+.register-logo {
+  display: block;
+  margin: 0 0 24px;
+}
+
+.register-terms {
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+  color: #475569;
+  font-size: 14px;
+  line-height: 22px;
+
+  li {
+    position: relative;
+    padding-left: 22px;
+  }
+
+  li + li {
+    margin-top: 4px;
+  }
+
+  li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: #1272d9;
+    font-weight: 700;
+  }
+}

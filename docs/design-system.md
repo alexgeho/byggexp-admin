@@ -472,3 +472,6 @@
 - PDF: «PDF» рядом с фильтром проекта (весь проект) и «PDF för dagen» в меню строки. Кнопки показываются только когда выбран проект — без выбранного проекта их нет (не disabled).
 - Ссылка заказчику: «Dela med beställare» — один клик создаёт ссылку и копирует её; в поповере ссылка и «Sluta dela». Страница `/dagbok/<token>` всегда светлая, только заполненные поля, кнопка PDF.
 - Тариф «Dagbok» = projects + dagbok; Dagbok входит в Komplett и Projekt.
+## Регистрация /register — страница пробного периода (01.12)
+- Сверху тёмный логотип `src/assets/byggexp-logo-dark.svg` (136×17), под ним H1 «Prova ByggExp gratis i 14 dagar» и список `.register-terms` из трёх строк с синей галочкой: «Alla funktioner ingår.» / «Inget kort behövs.» / «Efter 14 dagar väljer du paket, från 299 kr/mån, eller avslutar utan kostnad.» Кнопка — «Starta 14 dagar gratis». Почему: на страницу приходят с кнопки сайта «Prova gratis i 14 dagar» (R90 на byggexp.se); безымянная форма не напоминала, куда человек попал.
+- Title вкладки — шведский (`app/register/layout.jsx`), поле почты `type="email"`.

@@ -9,6 +9,16 @@ import {
 import { useNavigate, Link } from '@/src/shared/routing/routerCompat';
 import { useT } from '@/src/i18n/LanguageProvider';
 import { readSignupSource } from '@/src/shared/signupSource';
+import logoDark from '@/src/assets/byggexp-logo-dark.svg';
+import { resolveSvgSrc } from '@/src/utils/assets';
+
+// Trial terms under the heading (owner 01.12, site audit 30.11): the visitor
+// came from "Prova gratis i 14 dagar" — say what they get, no card, the price after.
+const TRIAL_TERMS = [
+  'All features included.',
+  'No card needed.',
+  'After 14 days you choose a plan, from 299 SEK/month, or cancel at no cost.',
+];
 
 // Plans a visitor may pick on the website (?plan=…). Absent = full trial.
 const SIGNUP_PLANS = ['egenkontroll'];
@@ -76,15 +86,25 @@ export default function RegisterPage() {
     <div className="auth-page">
       <div className="login-card">
         <div className="login-card-header">
-          <p className="login-card-welcome">
-            {plan === 'egenkontroll' ? t('ByggExp Egenkontroll') : t('Get started')}
-          </p>
-          <h1 className="login-card-heading">
-            {plan === 'egenkontroll' ? t('Egenkontroll that fills itself in') : t('Create your company')}
-          </h1>
-          <p style={{ margin: '12px 0 0', color: '#475569' }}>
-            {t('After confirming your email and choosing a password, work on the web or in the app (iPhone and Android).')}
-          </p>
+          <img src={resolveSvgSrc(logoDark)} alt="ByggExp" width={136} height={17} className="register-logo" />
+          {plan === 'egenkontroll' ? (
+            <>
+              <p className="login-card-welcome">{t('ByggExp Egenkontroll')}</p>
+              <h1 className="login-card-heading">{t('Egenkontroll that fills itself in')}</h1>
+              <p style={{ margin: '12px 0 0', color: '#475569' }}>
+                {t('After confirming your email and choosing a password, work on the web or in the app (iPhone and Android).')}
+              </p>
+            </>
+          ) : (
+            <>
+              <h1 className="login-card-heading">{t('Try ByggExp free for 14 days')}</h1>
+              <ul className="register-terms">
+                {TRIAL_TERMS.map((line) => (
+                  <li key={line}>{t(line)}</li>
+                ))}
+              </ul>
+            </>
+          )}
         </div>
 
         <Form className="auth-form" onFinish={onFinish} layout="vertical" requiredMark={false}>
@@ -107,6 +127,8 @@ export default function RegisterPage() {
             ]}
           >
             <Input
+              type="email"
+              inputMode="email"
               placeholder="namn@foretag.se"
               autoComplete="email"
             />
@@ -114,7 +136,7 @@ export default function RegisterPage() {
 
           <Form.Item className="auth-form-submit">
             <Button type="primary" htmlType="submit" loading={loading} block className="auth-form-button">
-              {plan === 'egenkontroll' ? t('Start free') : t('Create company')}
+              {plan === 'egenkontroll' ? t('Start free') : t('Start 14 days free')}
             </Button>
           </Form.Item>
         </Form>
