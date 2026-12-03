@@ -16,6 +16,9 @@ export const ORDER_TYPE_OPTIONS = [
   { value: 'installation', label: 'Installation' },
   { value: 'jour', label: 'On-call' },
   { value: 'garanti', label: 'Warranty' },
+  // Resa (owner 03.12): driving, not site work. In the app the worker on it
+  // gets one round button that starts and ends a GPS trip (körjournal).
+  { value: 'trip', label: 'Trip' },
 ];
 
 export const clientOptionLabel = (client, t) => formatClientName(client) || t('Unnamed client');
