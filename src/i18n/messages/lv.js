@@ -2032,4 +2032,5 @@ export const lv = {
   'Subcontractor created, but the invitation was not sent': 'Apakšuzņēmējs izveidots, bet uzaicinājums netika nosūtīts',
   'Failed to create subcontractor': 'Neizdevās izveidot apakšuzņēmēju',
   'Please enter the company name': 'Ievadiet uzņēmuma nosaukumu',
+  'Trip (mileage log)': 'Brauciens (braucienu žurnāls)',
 };

@@ -2032,4 +2032,5 @@ export const lt = {
   'Subcontractor created, but the invitation was not sent': 'Subrangovas sukurtas, bet kvietimas neišsiųstas',
   'Failed to create subcontractor': 'Nepavyko sukurti subrangovo',
   'Please enter the company name': 'Įveskite įmonės pavadinimą',
+  'Trip (mileage log)': 'Kelionė (kelionių žurnalas)',
 };

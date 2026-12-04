@@ -2433,6 +2433,7 @@ export const nb = {
   'On-call': 'Vakt',
   'Warranty': 'Garanti',
   'Trip': 'Tur',
+  'Trip (mileage log)': 'Tur (kjørebok)',
   'Day report in the app': 'Dagsrapport i appen',
   'OB': 'OB',
   'Car (km)': 'Bil (km)',

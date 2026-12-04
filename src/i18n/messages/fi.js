@@ -2045,4 +2045,5 @@ export const fi = {
   'Subcontractor created, but the invitation was not sent': 'Aliurakoitsija luotu, mutta kutsua ei lähetetty',
   'Failed to create subcontractor': 'Aliurakoitsijan luonti epäonnistui',
   'Please enter the company name': 'Anna yrityksen nimi',
+  'Trip (mileage log)': 'Matka (ajopäiväkirja)',
 };
