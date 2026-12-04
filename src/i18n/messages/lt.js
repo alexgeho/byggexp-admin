@@ -1261,6 +1261,7 @@ export const lt = {
   'Personal details': 'Asmeniniai duomenys',
   'Please enter your name': 'Įveskite savo vardą',
   'Your name': 'Jūsų vardas',
+  'optional': 'neprivaloma',
   'Phone area code': 'Telefono kodas',
   'Phone number': 'Telefono numeris',
   'Company details': 'Įmonės duomenys',

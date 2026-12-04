@@ -1261,6 +1261,7 @@ export const lv = {
   'Personal details': 'Personas dati',
   'Please enter your name': 'Ievadiet savu vārdu',
   'Your name': 'Jūsu vārds',
+  'optional': 'neobligāti',
   'Phone area code': 'Tālruņa apgabala kods',
   'Phone number': 'Tālruņa numurs',
   'Company details': 'Uzņēmuma dati',
