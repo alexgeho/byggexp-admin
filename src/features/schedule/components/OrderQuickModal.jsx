@@ -9,7 +9,7 @@ import apiClient from '@/src/api/apiClient';
 import { Button, Input, Segmented, Select } from '@/src/ui-kit';
 import { useT } from '@/src/i18n/LanguageProvider';
 import { getClientDisplayName } from '@/src/features/clients/clientUtils';
-import { ORDER_TYPE_OPTIONS, STATUS_OPTIONS } from '@/src/features/projects/components/projectFormUtils';
+import { STATUS_OPTIONS } from '@/src/features/projects/components/projectFormUtils';
 import LocationSelectButton from '@/src/features/projects/components/LocationSelectButton';
 import ProjectLocationPicker from '@/src/features/projects/components/ProjectLocationPicker';
 import { WORK_TYPE_OPTIONS } from '@/src/shared/config/workTypes';
@@ -494,11 +494,12 @@ export default function OrderQuickModal({ open, initial, employees, orders = [],
             <Fld label={t('Use location as name')}>
               <Switch checked={more.useLocationAsName} onChange={toggleLocationName} disabled={!more.place} />
             </Fld>
+            {/* Resa (owner 04.12): a switch instead of «Order type» — the kind of work is the articles. */}
+            <Fld label={t('Trip (mileage log)')}>
+              <Switch checked={more.orderType === 'trip'} onChange={(on) => setM('orderType')(on ? 'trip' : 'service')} />
+            </Fld>
             <Fld label={t('Tools')}>
               <Select mode="multiple" value={more.toolIds} onChange={setM('toolIds')} options={toolOptions} menuItemSelectedIcon={<CheckOutlined />} />
-            </Fld>
-            <Fld label={t('Order type')}>
-              <Select value={more.orderType} onChange={setM('orderType')} options={ORDER_TYPE_OPTIONS.map((o) => ({ ...o, label: t(o.label) }))} />
             </Fld>
             <Fld label={t('Work type')}>
               <AutoComplete

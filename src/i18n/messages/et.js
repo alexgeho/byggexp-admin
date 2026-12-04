@@ -2032,4 +2032,5 @@ export const et = {
   'Subcontractor created, but the invitation was not sent': 'Alltöövõtja loodud, kuid kutset ei saadetud',
   'Failed to create subcontractor': 'Alltöövõtja loomine ebaõnnestus',
   'Please enter the company name': 'Sisesta firma nimi',
+  'Trip (mileage log)': 'Sõit (sõidupäevik)',
 };

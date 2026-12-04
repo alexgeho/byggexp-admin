@@ -2819,6 +2819,7 @@ export const sv = {
   'On-call': 'Jour',
   'Warranty': 'Garanti',
   'Trip': 'Resa',
+  'Trip (mileage log)': 'Resa (körjournal)',
   'Day report in the app': 'Dagrapport i appen',
   'OB': 'OB',
   'Car (km)': 'Bil (km)',

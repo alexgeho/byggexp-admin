@@ -2033,4 +2033,5 @@ export const bs = {
   'Subcontractor created, but the invitation was not sent': 'Podizvođač kreiran, ali pozivnica nije poslana',
   'Failed to create subcontractor': 'Kreiranje podizvođača nije uspjelo',
   'Please enter the company name': 'Unesite naziv firme',
+  'Trip (mileage log)': 'Vožnja (putni nalog)',
 };

@@ -21,7 +21,7 @@ import { SHIFT_GRACE_MINUTE_OPTIONS, buildShiftSchedulePayload, createDefaultShi
 import { AmountInput } from '@/src/ui-kit';
 import LocationSelectButton from '@/src/features/projects/components/LocationSelectButton';
 import WizardStepBar from '@/src/shared/components/WizardStepBar';
-import { ORDER_TYPE_OPTIONS, STATUS_OPTIONS, clientOptionLabel, normalizeAmount } from '@/src/features/projects/components/projectFormUtils';
+import { STATUS_OPTIONS, clientOptionLabel, normalizeAmount } from '@/src/features/projects/components/projectFormUtils';
 
 // Create is a short guided wizard (mirrors add-employee / add-client): the
 // basics first, then who works it, then schedule & money. Edit stays a single
@@ -418,6 +418,19 @@ export default function ProjectCreateForm({ onClose, projectToEdit = null, showS
               </Field>
             </div>
 
+            {/* Resa (owner 04.12): a switch instead of «Order type» — the kind of
+                work is the order's articles. On = orderType "trip". */}
+            <div className="admin-modal-form__grid-item--full">
+              <Field
+                name="orderType"
+                label={t('Trip (mileage log)')}
+                getValueProps={(type) => ({ checked: type === 'trip' })}
+                normalize={(on) => (on ? 'trip' : 'project')}
+              >
+                <Switch />
+              </Field>
+            </div>
+
             <Field
               name="name"
               label={t('Project name')}
@@ -524,13 +537,6 @@ export default function ProjectCreateForm({ onClose, projectToEdit = null, showS
               <Select
                 placeholder={t('Status')}
                 options={STATUS_OPTIONS.map((opt) => ({ ...opt, label: t(opt.label) }))}
-                style={{ width: '100%' }}
-              />
-            </Field>
-
-            <Field name="orderType" label={t('Order type')}>
-              <Select
-                options={ORDER_TYPE_OPTIONS.map((opt) => ({ ...opt, label: t(opt.label) }))}
                 style={{ width: '100%' }}
               />
             </Field>

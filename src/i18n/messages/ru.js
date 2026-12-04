@@ -2790,6 +2790,7 @@ export const ru = {
   'On-call': 'Аварийный вызов',
   'Warranty': 'Гарантия',
   'Trip': 'Поездка',
+  'Trip (mileage log)': 'Поездка (журнал поездок)',
   'Day report in the app': 'Дневной отчёт в приложении',
   'OB': 'OB',
   'Car (km)': 'Машина (км)',

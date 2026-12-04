@@ -2045,4 +2045,5 @@ export const pl = {
   'Subcontractor created, but the invitation was not sent': 'Podwykonawca utworzony, ale zaproszenie nie zostało wysłane',
   'Failed to create subcontractor': 'Nie udało się utworzyć podwykonawcy',
   'Please enter the company name': 'Podaj nazwę firmy',
+  'Trip (mileage log)': 'Trasa (ewidencja przebiegu)',
 };

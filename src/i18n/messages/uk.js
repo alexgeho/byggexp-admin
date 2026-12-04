@@ -2045,4 +2045,5 @@ export const uk = {
   'Subcontractor created, but the invitation was not sent': 'Субпідрядника створено, але запрошення не надіслано',
   'Failed to create subcontractor': 'Не вдалося створити субпідрядника',
   'Please enter the company name': 'Вкажіть назву фірми',
+  'Trip (mileage log)': 'Поїздка (журнал поїздок)',
 };
