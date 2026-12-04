@@ -494,10 +494,6 @@ export default function OrderQuickModal({ open, initial, employees, orders = [],
             <Fld label={t('Use location as name')}>
               <Switch checked={more.useLocationAsName} onChange={toggleLocationName} disabled={!more.place} />
             </Fld>
-            {/* Resa (owner 04.12): a switch instead of «Order type» — the kind of work is the articles. */}
-            <Fld label={t('Trip (mileage log)')}>
-              <Switch checked={more.orderType === 'trip'} onChange={(on) => setM('orderType')(on ? 'trip' : 'service')} />
-            </Fld>
             <Fld label={t('Tools')}>
               <Select mode="multiple" value={more.toolIds} onChange={setM('toolIds')} options={toolOptions} menuItemSelectedIcon={<CheckOutlined />} />
             </Fld>

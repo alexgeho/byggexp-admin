@@ -238,7 +238,8 @@ export default function ProjectCreateForm({ onClose, projectToEdit = null, showS
         }),
         contractNumber: values.contractNumber?.trim() || '',
         littera: values.littera?.trim() || '',
-        orderType: values.orderType || 'project',
+        // No order-type field any more (owner 04.12): an edit keeps the stored one.
+        orderType: projectToEdit?.orderType || 'project',
         workType: String(values.workType || '').trim(),
         beginningDate: values.beginningDate ? values.beginningDate.toISOString() : null,
         endDate: values.endDate ? values.endDate.toISOString() : null,
@@ -414,19 +415,6 @@ export default function ProjectCreateForm({ onClose, projectToEdit = null, showS
 
             <div className="admin-modal-form__grid-item--full">
               <Field name="useLocationAsName" label={t('Use location as name')} valuePropName="checked">
-                <Switch />
-              </Field>
-            </div>
-
-            {/* Resa (owner 04.12): a switch instead of «Order type» — the kind of
-                work is the order's articles. On = orderType "trip". */}
-            <div className="admin-modal-form__grid-item--full">
-              <Field
-                name="orderType"
-                label={t('Trip (mileage log)')}
-                getValueProps={(type) => ({ checked: type === 'trip' })}
-                normalize={(on) => (on ? 'trip' : 'project')}
-              >
                 <Switch />
               </Field>
             </div>
