@@ -1274,6 +1274,7 @@ export const fi = {
   'Personal details': 'Henkilötiedot',
   'Please enter your name': 'Anna nimesi',
   'Your name': 'Nimesi',
+  'optional': 'valinnainen',
   'Phone area code': 'Suuntanumero',
   'Phone number': 'Puhelinnumero',
   'Company details': 'Yrityksen tiedot',

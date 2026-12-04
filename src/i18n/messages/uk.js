@@ -1274,6 +1274,7 @@ export const uk = {
   'Personal details': 'Особисті дані',
   'Please enter your name': 'Введіть своє ім\'я',
   'Your name': 'Ваше ім\'я',
+  'optional': 'необовʼязково',
   'Phone area code': 'Код міста',
   'Phone number': 'Номер телефону',
   'Company details': 'Дані компанії',

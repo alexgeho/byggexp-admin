@@ -1262,6 +1262,7 @@ export const bs = {
   'Personal details': 'Lični podaci',
   'Please enter your name': 'Unesite svoje ime',
   'Your name': 'Vaše ime',
+  'optional': 'opcionalno',
   'Phone area code': 'Pozivni broj',
   'Phone number': 'Broj telefona',
   'Company details': 'Podaci kompanije',

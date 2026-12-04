@@ -1386,6 +1386,7 @@ export const nb = {
   'Personal details': 'Personopplysninger',
   'Please enter your name': 'Angi navnet ditt',
   'Your name': 'Navnet ditt',
+  'optional': 'valgfritt',
   'Phone area code': 'Retningsnummer',
   'Phone number': 'Telefonnummer',
   'Company details': 'Bedriftsopplysninger',

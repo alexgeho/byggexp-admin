@@ -1387,6 +1387,7 @@ export const sv = {
   'Personal details': 'Personuppgifter',
   'Please enter your name': 'Ange ditt namn',
   'Your name': 'Ditt namn',
+  'optional': 'valfritt',
   'Phone area code': 'Riktnummer',
   'Phone number': 'Telefonnummer',
   'Company details': 'Företagsuppgifter',

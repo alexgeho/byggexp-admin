@@ -1363,6 +1363,7 @@ export const ru = {
   'Personal details': 'Личные данные',
   'Please enter your name': 'Укажите ваше имя',
   'Your name': 'Ваше имя',
+  'optional': 'необязательно',
   'Phone area code': 'Код города',
   'Phone number': 'Номер телефона',
   'Company details': 'Данные компании',

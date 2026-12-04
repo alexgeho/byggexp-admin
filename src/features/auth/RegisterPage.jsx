@@ -52,8 +52,8 @@ export default function RegisterPage() {
     setLoading(true);
     try {
       const data = await registerCompanyWithCredentials({
-        companyName: values.companyName,
-        userName: values.userName,
+        companyName: values.companyName?.trim() || undefined,
+        userName: values.userName?.trim() || undefined,
         email: values.email,
         plan,
         source: readSignupSource(),
@@ -108,19 +108,13 @@ export default function RegisterPage() {
         </div>
 
         <Form className="auth-form" onFinish={onFinish} layout="vertical" requiredMark={false}>
-          <Form.Item
-            name="companyName"
-            label={t('Company name')}
-            rules={[{ required: true, message: t('Please enter your company name') }]}
-          >
+          {/* Only the e-mail is required (owner 04.12); empty names are made
+              from the e-mail by the backend. */}
+          <Form.Item name="companyName" label={`${t('Company name')} (${t('optional')})`}>
             <Input placeholder="Bygg AB" />
           </Form.Item>
 
-          <Form.Item
-            name="userName"
-            label={t('Your name')}
-            rules={[{ required: true, message: t('Please enter your name') }]}
-          >
+          <Form.Item name="userName" label={`${t('Your name')} (${t('optional')})`}>
             <Input placeholder={t('First and last name')} />
           </Form.Item>
 

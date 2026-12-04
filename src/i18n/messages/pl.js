@@ -1274,6 +1274,7 @@ export const pl = {
   'Personal details': 'Dane osobowe',
   'Please enter your name': 'Podaj swoje imię i nazwisko',
   'Your name': 'Twoje imię i nazwisko',
+  'optional': 'opcjonalnie',
   'Phone area code': 'Numer kierunkowy',
   'Phone number': 'Numer telefonu',
   'Company details': 'Dane firmy',

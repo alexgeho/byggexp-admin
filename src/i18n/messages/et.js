@@ -1261,6 +1261,7 @@ export const et = {
   'Personal details': 'Isikuandmed',
   'Please enter your name': 'Sisesta oma nimi',
   'Your name': 'Sinu nimi',
+  'optional': 'valikuline',
   'Phone area code': 'Suunakood',
   'Phone number': 'Telefoninumber',
   'Company details': 'Ettevõtte andmed',
