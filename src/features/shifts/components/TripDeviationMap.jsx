@@ -7,7 +7,7 @@ import 'leaflet/dist/leaflet.css';
 const BLUE = '#1677ff';
 const RED = '#ff4d4f';
 
-export default function TripDeviationMap({ points = [], plannedRoute = null, fromLabel = '', toLabel = '', height = 220 }) {
+export default function TripDeviationMap({ points = [], plannedRoute = null, fromLabel = '', toLabel = '', height = 360 }) {
   const elRef = useRef(null);
 
   useEffect(() => {
