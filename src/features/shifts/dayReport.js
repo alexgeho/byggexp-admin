@@ -78,8 +78,11 @@ export function tripCheck(trip) {
 // Körjournal line of one trip: "Hem → Ekvägen 1 · Villa Ek · 12,5 km · GPS".
 // The source is the employer's control: GPS, "GPS 10 km ↑" when more km
 // were entered than the phone measured, or Manuell.
-export function tripText(trip) {
-  const route = [trip?.from, trip?.to].map((v) => String(v || '').trim()).filter(Boolean).join(' → ');
+// `orderName`: the order the day is on — a route that only repeats it is left
+// out (owner 05.12, minimal).
+export function tripText(trip, orderName = '') {
+  const fullRoute = [trip?.from, trip?.to].map((v) => String(v || '').trim()).filter(Boolean).join(' → ');
+  const route = fullRoute && fullRoute === String(orderName || '').trim() ? '' : fullRoute;
   const km = Number(trip?.km) || 0;
   const check = tripCheck(trip);
   const source = check === 'gps' ? 'GPS' : check === 'gps-over' ? `GPS ${kmLabel(Number(trip.gpsKm))} ↑` : 'Manuell';

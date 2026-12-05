@@ -27,12 +27,12 @@ export function dayReportText(day, extras, t, lang) {
 // they are (`photosHref` / `receiptsHref`). A trip that left its planned route
 // gets a red «Avvikelse» tag and, with `withMap`, the map (`plannedRoute`: the
 // order's route, owner 05.12).
-export default function DayReport({ day, leave = null, receipts = [], photosHref, receiptsHref, withMap = false, plannedRoute = null }) {
+export default function DayReport({ day, leave = null, receipts = [], photosHref, receiptsHref, withMap = false, plannedRoute = null, orderName = '' }) {
   const { t, lang } = useLanguage();
   const items = dayReportItems(day, { leave, receipts });
   const trips = (day.trips || [])
     .map((trip) => ({
-      text: tripText(trip),
+      text: tripText(trip, orderName),
       over: tripCheck(trip) === 'gps-over',
       deviation: tripDeviationText(trip),
       points: Array.isArray(trip?.deviation?.points) ? trip.deviation.points : [],
