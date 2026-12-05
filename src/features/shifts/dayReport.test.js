@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
-  dayReportItems, leaveOnDate, receiptsOnDate, summarizeDay, tripCheck, tripText,
+  dayReportItems, leaveOnDate, receiptsOnDate, summarizeDay, tripCheck, tripDeviationText, tripText,
 } from './dayReport';
 
 const H = 3600000;
@@ -78,5 +78,19 @@ describe('GPS trips', () => {
     expect(tripCheck({ km: 22, source: 'gps', gpsKm: 20 })).toBe('gps');
     expect(tripCheck({ km: 4.1, source: 'gps', gpsKm: 3 })).toBe('gps-over');
     expect(tripCheck({ km: 9, source: 'gps' })).toBe('manual');
+  });
+});
+
+describe('tripDeviationText (route control, owner 05.12)', () => {
+  it('km and minutes off the planned route', () => {
+    expect(tripDeviationText({ deviation: { km: 7.2, minutes: 19 } })).toBe('Avvikelse +7,2 km · 19 min');
+  });
+  it('only one of them', () => {
+    expect(tripDeviationText({ deviation: { km: 0, minutes: 5 } })).toBe('Avvikelse 5 min');
+    expect(tripDeviationText({ deviation: { km: 1.5, minutes: 0 } })).toBe('Avvikelse +1,5 km');
+  });
+  it('stayed on the route → nothing', () => {
+    expect(tripDeviationText({})).toBe('');
+    expect(tripDeviationText({ deviation: { km: 0, minutes: 0 } })).toBe('');
   });
 });

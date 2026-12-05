@@ -1,7 +1,8 @@
-import { Typography } from 'antd';
+import { Tag, Typography } from 'antd';
 import { useLanguage } from '@/src/i18n/LanguageProvider';
 import { leaveTypeLabel } from '@/src/features/leave/leaveTypes';
-import { dayReportItems, tripCheck, tripText } from '@/src/features/shifts/dayReport';
+import { dayReportItems, tripCheck, tripDeviationText, tripText } from '@/src/features/shifts/dayReport';
+import TripDeviationMap from '@/src/features/shifts/components/TripDeviationMap';
 
 const STATUS_LABELS = { pending: 'Awaiting', approved: 'Approved' };
 
@@ -17,17 +18,25 @@ export function dayReportText(day, extras, t, lang) {
     const status = item.status && STATUS_LABELS[item.status] ? ` (${t(STATUS_LABELS[item.status])})` : '';
     return `${t(item.label)} ${itemValue(item, t, lang)}${status}`;
   });
-  return [...parts, ...(day.trips || []).map(tripText), ...day.notes].join(' · ');
+  const trips = (day.trips || []).map((trip) => [tripText(trip), tripDeviationText(trip)].filter(Boolean).join(' · '));
+  return [...parts, ...trips, ...day.notes].join(' · ');
 }
 
 // Dagens rapport for one worker and day: every line that reaches the
 // lönespecifikation, empty ones left out. Photos and receipts link to where
-// they are (`photosHref` / `receiptsHref`).
-export default function DayReport({ day, leave = null, receipts = [], photosHref, receiptsHref }) {
+// they are (`photosHref` / `receiptsHref`). A trip that left its planned route
+// gets a red «Avvikelse» tag and, with `withMap`, the map (`plannedRoute`: the
+// order's route, owner 05.12).
+export default function DayReport({ day, leave = null, receipts = [], photosHref, receiptsHref, withMap = false, plannedRoute = null }) {
   const { t, lang } = useLanguage();
   const items = dayReportItems(day, { leave, receipts });
   const trips = (day.trips || [])
-    .map((trip) => ({ text: tripText(trip), over: tripCheck(trip) === 'gps-over' }))
+    .map((trip) => ({
+      text: tripText(trip),
+      over: tripCheck(trip) === 'gps-over',
+      deviation: tripDeviationText(trip),
+      points: Array.isArray(trip?.deviation?.points) ? trip.deviation.points : [],
+    }))
     .filter((trip) => trip.text);
   if (!items.length && !day.notes.length && !trips.length) return null;
   const hrefs = { photos: photosHref, receipts: receiptsHref };
@@ -54,7 +63,17 @@ export default function DayReport({ day, leave = null, receipts = [], photosHref
         })}
       </div>
       {trips.map((trip, i) => (
-        <Typography.Text key={`${i}-${trip.text}`} type={trip.over ? 'warning' : 'secondary'}>{trip.text}</Typography.Text>
+        <div key={`${i}-${trip.text}`} style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+          <span>
+            <Typography.Text type={trip.over ? 'warning' : 'secondary'}>{trip.text}</Typography.Text>
+            {trip.deviation ? (
+              <Tag color="red" className="status-tag" style={{ marginLeft: 8 }}>{trip.deviation}</Tag>
+            ) : null}
+          </span>
+          {withMap && trip.deviation && trip.points.length ? (
+            <TripDeviationMap points={trip.points} plannedRoute={plannedRoute} />
+          ) : null}
+        </div>
       ))}
       {day.notes.map((note) => (
         <Typography.Text key={note} type="secondary" style={{ whiteSpace: 'pre-line' }}>{note}</Typography.Text>

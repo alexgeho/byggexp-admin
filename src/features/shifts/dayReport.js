@@ -88,6 +88,18 @@ export function tripText(trip) {
     .join(' · ');
 }
 
+// Route control (owner 05.12): the part of a GPS trip driven outside the
+// planned route — "Avvikelse +7,2 km · 19 min", or '' when it stayed on it.
+export function tripDeviationText(trip) {
+  const dev = trip?.deviation;
+  if (!dev) return '';
+  const km = Number(dev.km) || 0;
+  const minutes = Math.round(Number(dev.minutes) || 0);
+  if (!km && !minutes) return '';
+  const parts = [km ? `+${kmLabel(km)}` : '', minutes ? `${minutes} min` : ''].filter(Boolean);
+  return `Avvikelse ${parts.join(' · ')}`;
+}
+
 // The day's lines, empty ones left out. `leave` is the day's Frånvaro
 // request (type + status); `receipts` the day's expenses.
 export function dayReportItems(day, { leave = null, receipts = [] } = {}) {
