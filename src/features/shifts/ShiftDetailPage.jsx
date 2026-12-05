@@ -1,4 +1,4 @@
-import { useEffect, useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useNavigate, useParams, useOutletContext } from '@/src/shared/routing/routerCompat';
 import { ArrowLeftOutlined, FileImageOutlined, FileTextOutlined } from '@ant-design/icons';
 import { Button, Card, Descriptions, Empty, Image, List, Spin, Tag, Timeline, Typography } from 'antd';
@@ -81,6 +81,31 @@ export default function ShiftDetailPage() {
 
   const { users } = useUsersInfo(workerIds);
   const { projects } = useProjectsInfo(projectIds);
+
+  // Route control (owner 05.12): a trip that left the planned route is shown
+  // on the map with the order's route — read only for such a day.
+  const [plannedRoute, setPlannedRoute] = useState(null);
+  const offRouteProjectId = (currentShift?.trips || []).some((trip) => trip?.deviation)
+    ? currentShift?.projectId
+    : null;
+  useEffect(() => {
+    if (!offRouteProjectId) {
+      setPlannedRoute(null);
+      return undefined;
+    }
+    let active = true;
+    apiClient
+      .get(`/projects/${offRouteProjectId}`)
+      .then(({ data }) => {
+        if (active) setPlannedRoute(data?.tripRoute || null);
+      })
+      .catch(() => {
+        if (active) setPlannedRoute(null);
+      });
+    return () => {
+      active = false;
+    };
+  }, [offRouteProjectId]);
 
   useEffect(() => {
     fetchOne(id);
@@ -169,7 +194,8 @@ export default function ShiftDetailPage() {
   const day = summarizeDay([currentShift]);
   const leave = leaveOnDate(leaves, currentShift.workerId, currentShift.shiftDate);
   const receipts = receiptsOnDate(expenses, currentShift.workerId, currentShift.shiftDate);
-  const hasReport = dayReportItems(day, { leave, receipts }).length > 0 || day.notes.length > 0;
+  const hasReport =
+    dayReportItems(day, { leave, receipts }).length > 0 || day.notes.length > 0 || day.trips.length > 0;
 
   return (
     <div style={{ padding: '24px' }}>
@@ -223,6 +249,8 @@ export default function ShiftDetailPage() {
             receipts={receipts}
             photosHref="#shift-files"
             receiptsHref="#shift-receipts"
+            withMap
+            plannedRoute={plannedRoute}
           />
         </Card>
       ) : null}
