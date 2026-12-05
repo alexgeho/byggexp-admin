@@ -13,11 +13,12 @@ export default function TripDeviationMap({ points = [], plannedRoute = null, fro
   useEffect(() => {
     let cancelled = false;
     let map = null;
+    let observer = null;
     (async () => {
       const mod = await import('leaflet');
       const L = mod.default ?? mod;
       if (cancelled || !elRef.current) return;
-      map = L.map(elRef.current, { zoomControl: true, attributionControl: true });
+      map = L.map(elRef.current, { zoomControl: true, attributionControl: true, zoomSnap: 0.25 });
       L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
         maxZoom: 19,
         attribution: '&copy; OpenStreetMap',
@@ -60,10 +61,16 @@ export default function TripDeviationMap({ points = [], plannedRoute = null, fro
         if (layers.length) map.fitBounds(group.getBounds(), { paddingTopLeft: [24, 48], paddingBottomRight: [24, 24] });
       };
       fit();
-      [100, 400].forEach((d) => setTimeout(fit, d));
+      // Refit whenever the box changes size (cards settle after mounting).
+      if (typeof ResizeObserver !== 'undefined' && elRef.current) {
+        observer = new ResizeObserver(() => fit());
+        observer.observe(elRef.current);
+      }
+      [100, 400, 1000].forEach((d) => setTimeout(fit, d));
     })();
     return () => {
       cancelled = true;
+      if (observer) observer.disconnect();
       if (map) map.remove();
     };
   }, [points, plannedRoute, fromLabel, toLabel]);
