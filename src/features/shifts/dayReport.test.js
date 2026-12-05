@@ -94,3 +94,13 @@ describe('tripDeviationText (route control, owner 05.12)', () => {
     expect(tripDeviationText({ deviation: { km: 0, minutes: 0 } })).toBe('');
   });
 });
+
+describe('tripText with the order name (owner 05.12, minimal)', () => {
+  const trip = { from: 'A', to: 'B', purpose: 'Leverans', km: 10 };
+  it('leaves out a route that only repeats the order', () => {
+    expect(tripText(trip, 'A → B')).toBe('Leverans · 10 km · Manuell');
+  });
+  it('keeps a different route', () => {
+    expect(tripText(trip, 'Villa Ek')).toBe('A → B · Leverans · 10 km · Manuell');
+  });
+});

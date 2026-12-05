@@ -240,6 +240,7 @@ export default function ShiftDetailPage() {
             receiptsHref="#shift-receipts"
             withMap
             plannedRoute={plannedRoute}
+            orderName={orderName}
           />
         </Card>
       ) : null}
