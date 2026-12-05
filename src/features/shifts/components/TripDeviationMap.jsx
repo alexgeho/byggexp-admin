@@ -24,6 +24,10 @@ export default function TripDeviationMap({ points = [], plannedRoute = null, fro
       }).addTo(map);
       const layers = [];
       const route = Array.isArray(plannedRoute?.points) ? plannedRoute.points : [];
+      // A view first: Leaflet can't open the permanent address labels (or
+      // fit) on a map that has none yet.
+      const first = route[0] || points[0];
+      if (first) map.setView(first, 9);
       if (route.length > 1) {
         const corridorKm = Number(plannedRoute?.corridorKm) || 2;
         // The corridor as a wide pale band: its width follows the zoom, so it
