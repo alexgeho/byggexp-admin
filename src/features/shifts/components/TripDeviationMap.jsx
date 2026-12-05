@@ -49,7 +49,7 @@ export default function TripDeviationMap({ points = [], plannedRoute = null, fro
         layers.push(L.polyline(points, { color: RED, weight: 4 }).addTo(map));
       }
       const group = L.featureGroup(layers);
-      if (layers.length) map.fitBounds(group.getBounds(), { padding: [16, 16] });
+      if (layers.length) map.fitBounds(group.getBounds(), { paddingTopLeft: [24, 48], paddingBottomRight: [24, 24] });
       [0, 200].forEach((d) => setTimeout(() => !cancelled && map && map.invalidateSize(), d));
     })();
     return () => {
