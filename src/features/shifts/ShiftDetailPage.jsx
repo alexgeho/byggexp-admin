@@ -191,6 +191,22 @@ export default function ShiftDetailPage() {
     resolvedUrl: resolveFileUrl(photo.url),
   }));
 
+  // Minimal (owner 05.12): only fields that have a value; the place only when
+  // it isn't already the order's name; start–end on one line.
+  const orderName = project?.name || currentShift.projectName || '';
+  const started = formatAdminDateTime(currentShift.startedAt);
+  const ended = currentShift.endedAt ? formatAdminDateTime(currentShift.endedAt) : '';
+  const sameDay = started && ended && started.slice(0, 10) === ended.slice(0, 10);
+  const timeText = started ? [started, sameDay ? ended.slice(11) : ended].filter(Boolean).join(' – ') : '';
+  const infoItems = [
+    [t('Worker'), worker?.name || currentShift.workerId],
+    [t('Project'), orderName],
+    [t('Location'), currentShift.location && !orderName.includes(currentShift.location) ? currentShift.location : ''],
+    [t('Time'), timeText],
+    [t('Duration'), formatDuration(currentShift.manualDurationMs != null ? currentShift.manualDurationMs : currentShift.durationMs)],
+    [t('Last resumed'), currentShift.lastResumedAt ? formatAdminDateTime(currentShift.lastResumedAt) : ''],
+  ].filter(([, value]) => value && value !== '-');
+
   const day = summarizeDay([currentShift]);
   const leave = leaveOnDate(leaves, currentShift.workerId, currentShift.shiftDate);
   const receipts = receiptsOnDate(expenses, currentShift.workerId, currentShift.shiftDate);
@@ -199,12 +215,6 @@ export default function ShiftDetailPage() {
 
   return (
     <div style={{ padding: '24px' }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
-        <Button onClick={() => navigate(-1)} icon={<ArrowLeftOutlined />}>
-          {t('Back')}
-        </Button>
-      </div>
-
       <Card
         title={`${t('Shift')} ${formatAdminDate(currentShift.shiftDate)}`}
         extra={
@@ -213,31 +223,10 @@ export default function ShiftDetailPage() {
           </Tag>
         }
       >
-        <Descriptions column={2} bordered size="middle">
-          <Descriptions.Item label={t('Worker')}>
-            {worker?.name || currentShift.workerId}
-          </Descriptions.Item>
-          <Descriptions.Item label={t('Project')}>
-            {project?.name || currentShift.projectName || '-'}
-          </Descriptions.Item>
-          <Descriptions.Item label={t('Location')}>
-            {currentShift.location || '-'}
-          </Descriptions.Item>
-          <Descriptions.Item label={t('Duration')}>
-            {formatDuration(currentShift.manualDurationMs != null ? currentShift.manualDurationMs : currentShift.durationMs)}
-          </Descriptions.Item>
-          <Descriptions.Item label={t('Started')}>
-            {formatAdminDateTime(currentShift.startedAt)}
-          </Descriptions.Item>
-          <Descriptions.Item label={t('Ended')}>
-            {formatAdminDateTime(currentShift.endedAt)}
-          </Descriptions.Item>
-          <Descriptions.Item label={t('Last resumed')}>
-            {formatAdminDateTime(currentShift.lastResumedAt)}
-          </Descriptions.Item>
-          <Descriptions.Item label={t('Photos count')}>
-            {files.length}
-          </Descriptions.Item>
+        <Descriptions column={2} size="small" colon={false}>
+          {infoItems.map(([label, value]) => (
+            <Descriptions.Item key={label} label={label}>{value}</Descriptions.Item>
+          ))}
         </Descriptions>
       </Card>
 
@@ -255,17 +244,15 @@ export default function ShiftDetailPage() {
         </Card>
       ) : null}
 
-      <Card title={t('Timeline')} style={{ marginTop: 16 }}>
-        {timelineItems.length ? (
+      {timelineItems.length ? (
+        <Card title={t('Timeline')} style={{ marginTop: 16 }}>
           <Timeline items={timelineItems} />
-        ) : (
-          <Empty description={t('No timeline events')} />
-        )}
-      </Card>
+        </Card>
+      ) : null}
 
+      {(currentShift.segments || []).length ? (
       <Card title={t('Segments')} style={{ marginTop: 16 }}>
         <List
-          locale={{ emptyText: t('No segments') }}
           dataSource={currentShift.segments || []}
           renderItem={(segment, index) => (
             <List.Item key={`${segment.startedAt}-${index}`}>
@@ -278,6 +265,7 @@ export default function ShiftDetailPage() {
           )}
         />
       </Card>
+      ) : null}
 
       {receipts.length ? (
         <Card id="shift-receipts" title={t('Receipts')} style={{ marginTop: 16 }}>
@@ -298,8 +286,8 @@ export default function ShiftDetailPage() {
         </Card>
       ) : null}
 
+      {files.length ? (
       <Card id="shift-files" title={t('Files')} style={{ marginTop: 16 }}>
-        {files.length ? (
           <List
             dataSource={files}
             renderItem={(file, index) => (
@@ -327,10 +315,8 @@ export default function ShiftDetailPage() {
               </List.Item>
             )}
           />
-        ) : (
-          <Empty description={t('No files attached')} />
-        )}
       </Card>
+      ) : null}
     </div>
   );
 }
