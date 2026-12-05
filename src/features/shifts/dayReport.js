@@ -64,7 +64,7 @@ export function summarizeDay(shifts = []) {
   return day;
 }
 
-const kmLabel = (km) => `${String(Math.round(km * 10) / 10).replace('.', ',')} km`;
+export const kmLabel = (km) => `${String(Math.round(km * 10) / 10).replace('.', ',')} km`;
 
 // Same rule as the körjournal report (backend korjournal.ts tripCheck):
 // "gps" measured by the phone, "gps-over" more km entered than measured
