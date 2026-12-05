@@ -58,7 +58,7 @@ export default function TripDeviationMap({ points = [], plannedRoute = null, fro
       const fit = () => {
         if (cancelled || !map) return;
         map.invalidateSize();
-        if (layers.length) map.fitBounds(group.getBounds(), { paddingTopLeft: [24, 48], paddingBottomRight: [24, 24] });
+        if (layers.length) map.fitBounds(group.getBounds(), { paddingTopLeft: [24, 48], paddingBottomRight: [24, 24], animate: false });
       };
       fit();
       // Refit whenever the box changes size (cards settle after mounting).
