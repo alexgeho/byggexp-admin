@@ -16,6 +16,8 @@ import BlockCustomizer from '@/src/shared/components/blocks/BlockCustomizer';
 import { useBlockLayout } from '@/src/shared/components/blocks/useBlockLayout';
 import { OVERVIEW_BLOCKS, OVERVIEW_BLOCK_KEYS, OVERVIEW_BLOCK_MAP } from '@/src/features/projects/overviewBlocks';
 import { useT } from '@/src/i18n/LanguageProvider';
+import TripDeviationMap from '@/src/features/shifts/components/TripDeviationMap';
+import { kmLabel } from '@/src/features/shifts/dayReport';
 import {
   OVERVIEW_LAYOUT_STORAGE_KEY, MS_PER_HOUR, formatHours, toNumber,
   getUsagePercent, isCompletedTask, isOverdueTask,
@@ -423,6 +425,29 @@ export default function ProjectOverviewTab({
             ))}
           </div>
         </Card>
+
+        {/* Route control (owner 05.12): a trip order's planned road Från → Till. */}
+        {Array.isArray(project?.tripRoute?.points) && project.tripRoute.points.length > 1 ? (
+          <Card
+            className="dashboard-section-card project-overview__route-card"
+            title={t('Planned route')}
+            style={{ gridColumn: '1 / -1' }}
+          >
+            <div className="project-overview-info">
+              <OverviewInfoRow label={t('Address')} value={`${project.location || '—'} → ${project.tripRoute.toLocation || '—'}`} wide />
+              <OverviewInfoRow label={t('Distance')} value={kmLabel(project.tripRoute.distanceKm)} />
+              <OverviewInfoRow label={t('Allowed deviation')} value={kmLabel(project.tripRoute.corridorKm)} />
+            </div>
+            <div style={{ marginTop: 16 }}>
+              <TripDeviationMap
+                plannedRoute={project.tripRoute}
+                fromLabel={project.location}
+                toLabel={project.tripRoute.toLocation}
+                height={360}
+              />
+            </div>
+          </Card>
+        ) : null}
       </div>
 
       <BlockGrid layout={layout} blockMap={OVERVIEW_BLOCK_MAP} content={blocks} gap={24} />

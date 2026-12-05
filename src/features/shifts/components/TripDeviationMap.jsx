@@ -7,7 +7,7 @@ import 'leaflet/dist/leaflet.css';
 const BLUE = '#1677ff';
 const RED = '#ff4d4f';
 
-export default function TripDeviationMap({ points = [], plannedRoute = null, height = 220 }) {
+export default function TripDeviationMap({ points = [], plannedRoute = null, fromLabel = '', toLabel = '', height = 220 }) {
   const elRef = useRef(null);
 
   useEffect(() => {
@@ -36,7 +36,13 @@ export default function TripDeviationMap({ points = [], plannedRoute = null, hei
           band.setStyle({ weight: Math.max(4, (corridorKm * 2000) / metersPerPixel) });
         };
         map.on('zoomend', widthAtZoom);
-        layers.push(band, L.polyline(route, { color: BLUE, weight: 3 }).addTo(map));
+        layers.push(band, L.polyline(route, { color: BLUE, weight: 4 }).addTo(map));
+        // Start and end of the road, with their addresses.
+        [[route[0], fromLabel], [route[route.length - 1], toLabel || plannedRoute?.toLocation]].forEach(([at, label]) => {
+          const dot = L.circleMarker(at, { radius: 7, color: '#fff', weight: 2, fillColor: BLUE, fillOpacity: 1 }).addTo(map);
+          if (label) dot.bindTooltip(String(label), { permanent: true, direction: 'top', offset: [0, -8] });
+          layers.push(dot);
+        });
         setTimeout(widthAtZoom, 0);
       }
       if (points.length > 0) {
@@ -50,7 +56,7 @@ export default function TripDeviationMap({ points = [], plannedRoute = null, hei
       cancelled = true;
       if (map) map.remove();
     };
-  }, [points, plannedRoute]);
+  }, [points, plannedRoute, fromLabel, toLabel]);
 
   return <div ref={elRef} style={{ height, width: '100%', borderRadius: 8, overflow: 'hidden' }} />;
 }
