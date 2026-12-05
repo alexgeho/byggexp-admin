@@ -49,8 +49,14 @@ export default function TripDeviationMap({ points = [], plannedRoute = null, fro
         layers.push(L.polyline(points, { color: RED, weight: 4 }).addTo(map));
       }
       const group = L.featureGroup(layers);
-      if (layers.length) map.fitBounds(group.getBounds(), { paddingTopLeft: [24, 48], paddingBottomRight: [24, 24] });
-      [0, 200].forEach((d) => setTimeout(() => !cancelled && map && map.invalidateSize(), d));
+      // Fit once the card has its real size (it is 0 wide while it mounts).
+      const fit = () => {
+        if (cancelled || !map) return;
+        map.invalidateSize();
+        if (layers.length) map.fitBounds(group.getBounds(), { paddingTopLeft: [24, 48], paddingBottomRight: [24, 24] });
+      };
+      fit();
+      [100, 400].forEach((d) => setTimeout(fit, d));
     })();
     return () => {
       cancelled = true;

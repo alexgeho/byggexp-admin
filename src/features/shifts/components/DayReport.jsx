@@ -67,7 +67,7 @@ export default function DayReport({ day, leave = null, receipts = [], photosHref
           <span>
             <Typography.Text type={trip.over ? 'warning' : 'secondary'}>{trip.text}</Typography.Text>
             {trip.deviation ? (
-              <Tag color="red" className="status-tag" style={{ marginLeft: 8 }}>{trip.deviation}</Tag>
+              <Tag color="error" bordered={false} style={{ marginLeft: 8 }}>{trip.deviation}</Tag>
             ) : null}
           </span>
           {withMap && trip.deviation && trip.points.length ? (
