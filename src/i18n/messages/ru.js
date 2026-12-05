@@ -2745,6 +2745,8 @@ export const ru = {
   'Daily allowance half': 'Половина',
   'Receipts': 'Чеки',
   'Day report': 'Отчёт за день',
+  'From': 'Откуда',
+  'To': 'Куда',
   'Planned route': 'Маршрут',
   'Distance': 'Расстояние',
   'Allowed deviation': 'Допустимое отклонение',

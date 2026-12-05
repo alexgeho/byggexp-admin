@@ -1966,6 +1966,8 @@ export const lt = {
   'Daily allowance half': 'Pusė',
   'Receipts': 'Kvitai',
   'Day report': 'Dienos ataskaita',
+  'From': 'Iš',
+  'To': 'Į',
   'Planned route': 'Planuotas maršrutas',
   'Distance': 'Atstumas',
   'Allowed deviation': 'Leistinas nukrypimas',

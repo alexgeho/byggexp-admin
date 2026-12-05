@@ -2774,6 +2774,8 @@ export const sv = {
   'Daily allowance full': 'Helt',
   'Daily allowance half': 'Halvt',
   'Day report': 'Dagens rapport',
+  'From': 'Från',
+  'To': 'Till',
   'Planned route': 'Planerad rutt',
   'Distance': 'Sträcka',
   'Allowed deviation': 'Tillåten avvikelse',

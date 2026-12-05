@@ -1979,6 +1979,8 @@ export const fi = {
   'Daily allowance half': 'Osapäivä',
   'Receipts': 'Kuitit',
   'Day report': 'Päivän raportti',
+  'From': 'Mistä',
+  'To': 'Mihin',
   'Planned route': 'Suunniteltu reitti',
   'Distance': 'Matka',
   'Allowed deviation': 'Sallittu poikkeama',

@@ -2350,6 +2350,8 @@ export const nb = {
   'Daily allowance full': 'Hel',
   'Daily allowance half': 'Halv',
   'Day report': 'Dagens rapport',
+  'From': 'Fra',
+  'To': 'Til',
   'Planned route': 'Planlagt rute',
   'Distance': 'Strekning',
   'Allowed deviation': 'Tillatt avvik',

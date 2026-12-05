@@ -1966,6 +1966,8 @@ export const lv = {
   'Daily allowance half': 'Puse',
   'Receipts': 'Čeki',
   'Day report': 'Dienas atskaite',
+  'From': 'No',
+  'To': 'Uz',
   'Planned route': 'Plānotais maršruts',
   'Distance': 'Attālums',
   'Allowed deviation': 'Pieļaujamā novirze',

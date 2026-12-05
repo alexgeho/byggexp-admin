@@ -1979,6 +1979,8 @@ export const pl = {
   'Daily allowance half': 'Połowa',
   'Receipts': 'Paragony',
   'Day report': 'Raport dnia',
+  'From': 'Skąd',
+  'To': 'Dokąd',
   'Planned route': 'Planowana trasa',
   'Distance': 'Dystans',
   'Allowed deviation': 'Dozwolone odchylenie',
