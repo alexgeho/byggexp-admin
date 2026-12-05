@@ -56,6 +56,10 @@ export default function ProjectCreateForm({ onClose, projectToEdit = null, showS
   const isSuperAdmin = useAuthStore((state) => state.isSuperAdmin());
   const isCompanyAdmin = useAuthStore((state) => state.isCompanyAdmin());
   const [locationPickerOpen, setLocationPickerOpen] = useState(false);
+  // Route control (owner 05.12): a trip order («Resa») has Från (its place),
+  // Till and an allowed deviation; the server turns them into the road.
+  const isTrip = projectToEdit?.orderType === 'trip';
+  const [toPickerOpen, setToPickerOpen] = useState(false);
   const [clientModalOpen, setClientModalOpen] = useState(false);
   const [userModalOpen, setUserModalOpen] = useState(false);
   const newWorkerRef = useRef(null);
@@ -65,6 +69,9 @@ export default function ProjectCreateForm({ onClose, projectToEdit = null, showS
   const watchedRadius = Form.useWatch('locationRadiusMeters', form);
   const useLocationAsName = Form.useWatch('useLocationAsName', form);
   const watchedClientId = Form.useWatch('clientId', form);
+  const watchedToLocation = Form.useWatch('tripToLocation', form);
+  const watchedToLatitude = Form.useWatch('tripToLatitude', form);
+  const watchedToLongitude = Form.useWatch('tripToLongitude', form);
 
   // Prefill the project's bill rate from the selected client's default hourly
   // rate (only when the field is still empty, so a manual value is never lost).
@@ -135,6 +142,10 @@ export default function ProjectCreateForm({ onClose, projectToEdit = null, showS
         locationLatitude: projectToEdit.locationLatitude,
         locationLongitude: projectToEdit.locationLongitude,
         locationRadiusMeters: projectToEdit.locationRadiusMeters ?? DEFAULT_LOCATION_RADIUS_METERS,
+        tripToLocation: projectToEdit.tripRoute?.toLocation || '',
+        tripToLatitude: projectToEdit.tripRoute?.toLatitude ?? null,
+        tripToLongitude: projectToEdit.tripRoute?.toLongitude ?? null,
+        tripCorridorKm: projectToEdit.tripRoute?.corridorKm ?? 2,
         // Only show stored times when the schedule is actually enabled; a
         // disabled/empty schedule loads with blank time fields.
         workDayStartTime: schedule.enabled && schedule.workDayStartTime
@@ -194,9 +205,10 @@ export default function ProjectCreateForm({ onClose, projectToEdit = null, showS
 
   useEffect(() => {
     if (useLocationAsName && watchedLocation) {
-      form.setFieldValue('name', watchedLocation);
+      // A trip is named «Från → Till», as in the app.
+      form.setFieldValue('name', isTrip && watchedToLocation ? `${watchedLocation} → ${watchedToLocation}` : watchedLocation);
     }
-  }, [form, useLocationAsName, watchedLocation]);
+  }, [form, useLocationAsName, watchedLocation, isTrip, watchedToLocation]);
 
   const onFinish = async (values) => {
     // In the create wizard, submitting (Next / Enter) just advances a step until
@@ -249,6 +261,14 @@ export default function ProjectCreateForm({ onClose, projectToEdit = null, showS
         spentMaterialsCost: normalizeAmount(values.spentMaterialsCost),
         costRatePerHour: normalizeAmount(values.costRatePerHour),
         billRatePerHour: normalizeAmount(values.billRatePerHour),
+        ...(isTrip && values.tripToLatitude != null
+          ? {
+            tripToLocation: values.tripToLocation || '',
+            tripToLatitude: values.tripToLatitude,
+            tripToLongitude: values.tripToLongitude,
+            tripCorridorKm: Number(String(values.tripCorridorKm ?? 2).replace(',', '.')) || 2,
+          }
+          : {}),
         description: values.description?.trim() || '',
         // Documents are managed on the Documents tab, not here. Re-sending them
         // made the backend append duplicates on every project save.
@@ -379,6 +399,12 @@ export default function ProjectCreateForm({ onClose, projectToEdit = null, showS
       <Form.Item name="locationRadiusMeters" hidden>
         <Input />
       </Form.Item>
+      <Form.Item name="tripToLatitude" hidden>
+        <Input />
+      </Form.Item>
+      <Form.Item name="tripToLongitude" hidden>
+        <Input />
+      </Form.Item>
     </>
   );
 
@@ -389,7 +415,7 @@ export default function ProjectCreateForm({ onClose, projectToEdit = null, showS
             <div className="admin-modal-form__grid-item--full">
               <Field
                 name="location"
-                label={t('Location')}
+                label={isTrip ? t('From') : t('Location')}
                 rules={[
                   {
                     validator: (_, value) => {
@@ -412,6 +438,19 @@ export default function ProjectCreateForm({ onClose, projectToEdit = null, showS
                 <LocationSelectButton onOpen={() => setLocationPickerOpen(true)} />
               </Field>
             </div>
+
+            {isTrip ? (
+              <>
+                <div className="admin-modal-form__grid-item--full">
+                  <Field name="tripToLocation" label={t('To')}>
+                    <LocationSelectButton onOpen={() => setToPickerOpen(true)} />
+                  </Field>
+                </div>
+                <Field name="tripCorridorKm" label={`${t('Allowed deviation')} (km)`}>
+                  <AmountInput min={0.1} max={50} step={0.5} controls={false} placeholder="2" />
+                </Field>
+              </>
+            ) : null}
 
             <div className="admin-modal-form__grid-item--full">
               <Field name="useLocationAsName" label={t('Use location as name')} valuePropName="checked">
@@ -663,8 +702,29 @@ export default function ProjectCreateForm({ onClose, projectToEdit = null, showS
       onClose={() => setLocationPickerOpen(false)}
       onConfirm={handleLocationConfirm}
       initialValue={locationPickerInitialValue}
+      noRadius={isTrip}
     />
   );
+
+  const toPicker = isTrip ? (
+    <ProjectLocationPicker
+      open={toPickerOpen}
+      onClose={() => setToPickerOpen(false)}
+      onConfirm={({ location, locationLatitude, locationLongitude }) =>
+        form.setFieldsValue({
+          tripToLocation: location,
+          tripToLatitude: locationLatitude,
+          tripToLongitude: locationLongitude,
+        })}
+      initialValue={{
+        location: watchedToLocation || '',
+        latitude: watchedToLatitude,
+        longitude: watchedToLongitude,
+        radiusMeters: 0,
+      }}
+      noRadius
+    />
+  ) : null;
 
   const clientModal = (
     <AdminModal
@@ -735,6 +795,7 @@ export default function ProjectCreateForm({ onClose, projectToEdit = null, showS
 
         </Form>
         {locationPicker}
+        {toPicker}
         {clientModal}
         {userModal}
       </>
@@ -776,6 +837,7 @@ export default function ProjectCreateForm({ onClose, projectToEdit = null, showS
         {stepBody[step]}
       </Form>
       {locationPicker}
+      {toPicker}
       {clientModal}
       {userModal}
     </>

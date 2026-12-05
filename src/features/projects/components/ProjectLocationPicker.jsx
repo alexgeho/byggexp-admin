@@ -23,7 +23,7 @@ const FALLBACK_CENTER = [59.3293, 18.0686];
 const FALLBACK_ZOOM = 5;
 const LOCATED_ZOOM = 15;
 
-export default function ProjectLocationPicker({ open, onClose, onConfirm, initialValue = null }) {
+export default function ProjectLocationPicker({ open, onClose, onConfirm, initialValue = null, noRadius = false }) {
   const t = useT();
   const [location, setLocation] = useState('');
   const [locationSearch, setLocationSearch] = useState('');
@@ -449,6 +449,8 @@ export default function ProjectLocationPicker({ open, onClose, onConfirm, initia
             {location || t('Search and choose a project location.')}
           </div>
 
+          {noRadius ? null : (
+          <>
           <div className="project-location-picker__activation-row">
             <div className="project-location-picker__activation-copy">
               <div className="project-location-picker__activation-title">{t('Activation area')}</div>
@@ -469,6 +471,8 @@ export default function ProjectLocationPicker({ open, onClose, onConfirm, initia
             onChange={setLocationRadiusMeters}
             className="project-location-picker__slider"
           />
+          </>
+          )}
         </div>
 
         <div className="project-location-picker__map-wrap">

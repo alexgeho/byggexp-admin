@@ -1966,6 +1966,8 @@ export const et = {
   'Daily allowance half': 'Pool',
   'Receipts': 'Tšekid',
   'Day report': 'Päeva aruanne',
+  'From': 'Kust',
+  'To': 'Kuhu',
   'Planned route': 'Planeeritud marsruut',
   'Distance': 'Vahemaa',
   'Allowed deviation': 'Lubatud kõrvalekalle',

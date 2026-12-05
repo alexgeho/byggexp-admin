@@ -1967,6 +1967,8 @@ export const bs = {
   'Daily allowance half': 'Pola',
   'Receipts': 'Računi',
   'Day report': 'Dnevni izvještaj',
+  'From': 'Od',
+  'To': 'Do',
   'Planned route': 'Planirana ruta',
   'Distance': 'Udaljenost',
   'Allowed deviation': 'Dozvoljeno odstupanje',
