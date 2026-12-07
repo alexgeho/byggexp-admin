@@ -50,7 +50,6 @@ export default function ProjectOverviewTab({
   }, [fetchAllAccessible, projectId]);
 
   const clientName = formatClientName(project?.clientId);
-  const displayProjectId = projectId || project?._id || project?.id;
   const startDate = formatProjectOverviewDate(project?.beginningDate);
   const deadline = formatProjectOverviewDate(project?.endDate);
   const tasks = useMemo(() => project?.tasks || [], [project?.tasks]);
@@ -373,7 +372,6 @@ export default function ProjectOverviewTab({
         progressPercent={completionPercent}
       />
     ),
-    tasks: sectionCards.tasks,
     shifts: sectionCards.shifts,
     photos: sectionCards.photos,
     documents: sectionCards.documents,
@@ -405,7 +403,8 @@ export default function ProjectOverviewTab({
         >
           <div className="project-overview-info">
             <OverviewInfoRow label={t('Client')} value={clientName || '—'} />
-            <OverviewInfoRow label={t('Project ID')} value={displayProjectId} />
+            {/* Owner 07.12: no database id here — the order reference the user typed at creation */}
+            <OverviewInfoRow label={t('Order reference')} value={project?.littera || '—'} />
             <OverviewInfoRow
               label={t('Status')}
               value={project?.status ? <StatusTag status={project.status} /> : null}

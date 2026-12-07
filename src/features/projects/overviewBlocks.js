@@ -6,7 +6,7 @@ export const OVERVIEW_BLOCKS = [
   { key: 'resources', title: 'Budget & resources', size: 'full' },
   { key: 'paymentplan', title: 'Payment plan', size: 'half' },
   { key: 'taskdeadlines', title: 'Tasks & deadlines', size: 'half' },
-  { key: 'tasks', title: 'Tasks', size: 'half' },
+  // Owner 07.12: «Tasks» duplicated «Tasks & deadlines» — removed.
   { key: 'shifts', title: 'Shifts', size: 'half' },
   { key: 'finplan', title: 'Financial plan', size: 'full' },
   { key: 'photos', title: 'Recent photos', size: 'third' },
