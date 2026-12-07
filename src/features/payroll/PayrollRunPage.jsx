@@ -9,7 +9,7 @@ import {
   EditOutlined,
   FileTextOutlined,
 } from '@ant-design/icons';
-import { Button, Card, Descriptions, Space, Spin, Tag, message } from 'antd';
+import { Button, Card, Space, Spin, Tag, message } from 'antd';
 import { PlainTable as Table } from '@/src/shared/components/DataTable';
 import apiClient from '@/src/api/apiClient';
 import { usePayrollStore } from '@/src/store/payrollStore';
@@ -214,19 +214,26 @@ export default function PayrollRunPage() {
           )}
         />
 
-        <Descriptions
+        {/* Owner 07.12: one style per page — the employer summary is the same
+            table component as the workers table above (no bordered grid). */}
+        <Table
           className="payroll-run__employer"
-          size="small"
-          column={1}
-          bordered
-          style={{ marginTop: 20, maxWidth: 460 }}
-        >
-          <Descriptions.Item label={t('Gross salary')}>{formatMoney(run.totalGross ?? run.totalAmount, currency)}</Descriptions.Item>
-          <Descriptions.Item label={flatTax ? `${t('Preliminary tax')} (${formatAmount(run.taxRate ?? 30)}%)` : t('Preliminary tax')}>{`-${formatMoney(run.totalTax, currency)}`}</Descriptions.Item>
-          <Descriptions.Item label={t('Net paid to workers')}>{formatMoney(run.totalNet, currency)}</Descriptions.Item>
-          <Descriptions.Item label={flatFee ? `${t('Employer contribution')} (${formatAmount(run.employerRate ?? defaultEmployerRate(country))}%)` : t('Employer contribution')}>{formatMoney(run.employerContribution, currency)}</Descriptions.Item>
-          <Descriptions.Item label={t('Total employer cost')}>{formatMoney(run.totalEmployerCost, currency)}</Descriptions.Item>
-        </Descriptions>
+          style={{ marginTop: 20, maxWidth: 520 }}
+          rowKey="key"
+          pagination={false}
+          showHeader={false}
+          columns={[
+            { dataIndex: 'label', key: 'label' },
+            { dataIndex: 'value', key: 'value', align: 'right' },
+          ]}
+          dataSource={[
+            { key: 'gross', label: t('Gross salary'), value: formatMoney(run.totalGross ?? run.totalAmount, currency) },
+            { key: 'tax', label: flatTax ? `${t('Preliminary tax')} (${formatAmount(run.taxRate ?? 30)}%)` : t('Preliminary tax'), value: `-${formatMoney(run.totalTax, currency)}` },
+            { key: 'net', label: t('Net paid to workers'), value: formatMoney(run.totalNet, currency) },
+            { key: 'employer', label: flatFee ? `${t('Employer contribution')} (${formatAmount(run.employerRate ?? defaultEmployerRate(country))}%)` : t('Employer contribution'), value: formatMoney(run.employerContribution, currency) },
+            { key: 'total', label: <strong>{t('Total employer cost')}</strong>, value: <strong>{formatMoney(run.totalEmployerCost, currency)}</strong> },
+          ]}
+        />
         {flatTax && (
           <p style={{ marginTop: 10, fontSize: 12, color: 'var(--muted, #64748b)' }}>
             {t('Preliminary tax is a simplified flat rate — verify against Skatteverket’s table.')}
