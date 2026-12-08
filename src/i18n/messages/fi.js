@@ -1007,6 +1007,8 @@ export const fi = {
   'Personnel': 'Henkilöstö',
   'Work performed': 'Tehty työ',
   'Deviations / obstacles': 'Poikkeamat / esteet',
+  'ÄTA and delays': "Muutostyöt ja esteet",
+  'Keep a daily site log — work done, ÄTA and delays — for documentation.': "Päivittäinen työmaapäiväkirja — tehdyt työt, muutostyöt ja esteet — dokumentointiin.",
   'Deliveries / materials': 'Toimitukset / materiaalit',
   'Select a project': 'Valitse projekti',
   'Who was on site': 'Ketkä olivat paikalla',

@@ -54,14 +54,14 @@ export default function DagbokForm({ onClose, entryToEdit = null, defaultProject
     setPhotos([]);
   }, [form, entryToEdit, defaultProjectId]);
 
-  // New day: weather at the project address and who was on site (shifts) go
-  // into the fields that are still empty.
+  // New day: who was on site (shifts) goes into the hidden crew fields, so the
+  // day and its PDF carry it without a field to fill (owner 08.12).
   useEffect(() => {
     if (entryToEdit || !watchProject || !watchDate) return undefined;
     let alive = true;
     fetchPrefill(watchProject, watchDate).then((data) => {
       if (!alive || !data) return;
-      const patch = mergePrefill(form.getFieldsValue(['weather', 'temperature', 'personnel', 'crewCount']), data);
+      const patch = mergePrefill(form.getFieldsValue(['personnel', 'crewCount']), data);
       if (Object.keys(patch).length) form.setFieldsValue(patch);
     });
     return () => { alive = false; };
@@ -142,36 +142,16 @@ export default function DagbokForm({ onClose, entryToEdit = null, defaultProject
           <DateInput />
         </Form.Item>
 
-        <Form.Item name="weather" label={t('Weather')}>
-          <Input placeholder={t('e.g. Cloudy, light rain')} />
-        </Form.Item>
-
-        <Form.Item name="temperature" label={t('Temperature')}>
-          <Input placeholder="+18°C" />
-        </Form.Item>
-
-        <Form.Item name="crewCount" label={t('Crew on site')}>
-          <InputNumber min={0} style={{ width: '100%' }} />
-        </Form.Item>
-
-        <Form.Item name="personnel" label={t('Personnel')}>
-          <Input placeholder={t('Who was on site')} />
-        </Form.Item>
+        {/* Filled from the day's shifts; no field to type (owner 08.12). */}
+        <Form.Item name="crewCount" hidden><InputNumber /></Form.Item>
+        <Form.Item name="personnel" hidden><Input /></Form.Item>
       </div>
 
       <Form.Item name="workPerformed" label={t('Work performed')}>
         <Input.TextArea rows={3} />
       </Form.Item>
 
-      <Form.Item name="deviations" label={t('Deviations / obstacles')}>
-        <Input.TextArea rows={2} />
-      </Form.Item>
-
-      <Form.Item name="materials" label={t('Deliveries / materials')}>
-        <Input.TextArea rows={2} />
-      </Form.Item>
-
-      <Form.Item name="notes" label={t('Notes')}>
+      <Form.Item name="deviations" label={t('ÄTA and delays')}>
         <Input.TextArea rows={2} />
       </Form.Item>
 

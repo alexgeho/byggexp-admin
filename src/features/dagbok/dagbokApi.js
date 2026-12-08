@@ -2,16 +2,17 @@ import apiClient from '@/src/api/apiClient';
 import { filenameFrom } from '@/src/features/payroll/korjournalDownload';
 
 // Fill only the fields the user left empty — typed text is never overwritten.
+// Only who was on site (from the shifts); no weather (owner 08.12).
 export function mergePrefill(current = {}, prefill = {}) {
   const out = {};
-  ['weather', 'temperature', 'personnel'].forEach((key) => {
+  ['personnel'].forEach((key) => {
     if (!String(current[key] || '').trim() && prefill[key]) out[key] = prefill[key];
   });
   if (!Number(current.crewCount) && Number(prefill.crewCount) > 0) out.crewCount = prefill.crewCount;
   return out;
 }
 
-// Weather at the project address + who was on site (shifts) for a day.
+// Who was on site (shifts) for a day.
 export async function fetchPrefill(projectId, date) {
   if (!projectId || !date) return null;
   try {

@@ -1007,6 +1007,8 @@ export const uk = {
   'Personnel': 'Персонал',
   'Work performed': 'Виконані роботи',
   'Deviations / obstacles': 'Відхилення / перешкоди',
+  'ÄTA and delays': "ÄTA (дод. роботи) і перешкоди",
+  'Keep a daily site log — work done, ÄTA and delays — for documentation.': "Щоденний журнал об’єкта — виконані роботи, ÄTA і перешкоди — для документації.",
   'Deliveries / materials': 'Поставки / матеріали',
   'Select a project': 'Виберіть проєкт',
   'Who was on site': 'Хто був на об\'єкті',

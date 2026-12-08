@@ -31,7 +31,7 @@ export default function DagbokPublicView() {
     [t('Crew on site'), e.crewCount || ''],
     [t('Personnel'), e.personnel],
     [t('Work performed'), e.workPerformed],
-    [t('Deviations / obstacles'), e.deviations],
+    [t('ÄTA and delays'), e.deviations],
     [t('Deliveries / materials'), e.materials],
     [t('Notes'), e.notes],
   ].filter(([, v]) => String(v || '').trim());

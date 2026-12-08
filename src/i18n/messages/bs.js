@@ -995,6 +995,8 @@ export const bs = {
   'Personnel': 'Osoblje',
   'Work performed': 'Obavljeni radovi',
   'Deviations / obstacles': 'Odstupanja / prepreke',
+  'ÄTA and delays': "Dodatni radovi i prepreke",
+  'Keep a daily site log — work done, ÄTA and delays — for documentation.': "Dnevni građevinski dnevnik — urađeni radovi, dodatni radovi i prepreke — za dokumentaciju.",
   'Deliveries / materials': 'Isporuke / materijal',
   'Select a project': 'Izaberite projekat',
   'Who was on site': 'Ko je bio na gradilištu',

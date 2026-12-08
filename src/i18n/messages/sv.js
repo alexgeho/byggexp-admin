@@ -1120,6 +1120,8 @@ export const sv = {
   'Personnel': 'Personal',
   'Work performed': 'Utfört arbete',
   'Deviations / obstacles': 'Avvikelser / hinder',
+  'ÄTA and delays': "ÄTA och hinder",
+  'Keep a daily site log — work done, ÄTA and delays — for documentation.': "För en daglig byggdagbok — utfört arbete, ÄTA och hinder — som dokumentation.",
   'Deliveries / materials': 'Leveranser / material',
   'Select a project': 'Välj ett projekt',
   'Who was on site': 'Vilka var på plats',

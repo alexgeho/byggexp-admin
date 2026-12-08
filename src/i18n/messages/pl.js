@@ -1007,6 +1007,8 @@ export const pl = {
   'Personnel': 'Personel',
   'Work performed': 'Wykonana praca',
   'Deviations / obstacles': 'Odchylenia / przeszkody',
+  'ÄTA and delays': "Roboty dodatkowe i przeszkody",
+  'Keep a daily site log — work done, ÄTA and delays — for documentation.': "Codzienny dziennik budowy — wykonane prace, roboty dodatkowe i przeszkody — jako dokumentacja.",
   'Deliveries / materials': 'Dostawy / materiały',
   'Select a project': 'Wybierz projekt',
   'Who was on site': 'Kto był na budowie',

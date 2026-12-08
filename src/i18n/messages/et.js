@@ -994,6 +994,8 @@ export const et = {
   'Personnel': 'Personal',
   'Work performed': 'Tehtud töö',
   'Deviations / obstacles': 'Kõrvalekalded / takistused',
+  'ÄTA and delays': "Lisatööd ja takistused",
+  'Keep a daily site log — work done, ÄTA and delays — for documentation.': "Igapäevane ehituspäevik — tehtud tööd, lisatööd ja takistused — dokumenteerimiseks.",
   'Deliveries / materials': 'Tarned / materjalid',
   'Select a project': 'Vali projekt',
   'Who was on site': 'Kes olid objektil',

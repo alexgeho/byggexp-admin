@@ -140,11 +140,6 @@ export default function DagbokListPage() {
       key: 'project',
       render: (_, r) => (r.projectId ? projectNames[String(r.projectId)] || '—' : '—'),
     },
-    {
-      title: t('Weather'),
-      key: 'weather',
-      render: (_, r) => [r.temperature, r.weather].filter(Boolean).join(' · ') || '—',
-    },
     { title: t('Crew on site'), dataIndex: 'crewCount', key: 'crewCount', align: 'right', render: (v) => v || 0 },
     { title: t('Work performed'), dataIndex: 'workPerformed', key: 'workPerformed', render: (v) => truncate(v) || '—' },
     {
@@ -268,7 +263,7 @@ export default function DagbokListPage() {
         emptyState={{
           icon: <ReadOutlined />,
           title: t('No diary entries yet'),
-          description: t('Keep a daily site log — weather, work done, who was on site — for documentation.'),
+          description: t('Keep a daily site log — work done, ÄTA and delays — for documentation.'),
           actionLabel: t('Add your first diary entry'),
           onAction: () => showModal(),
         }}
