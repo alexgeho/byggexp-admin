@@ -230,7 +230,7 @@ export default function DagbokListPage() {
         scroll={{ x: 960 }}
         onBulkDelete={canDelete ? bulkDelete : null}
         projectFilter={(
-          <div className="admin-table-toolbar-filters">
+          <div className="admin-table-toolbar-filters dagbok-filters">
             <ProjectFilterSelect
               value={projectFilter || undefined}
               onChange={(value) => setProjectFilter(value ?? null)}
