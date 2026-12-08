@@ -29,9 +29,10 @@ export default function DagbokPublicView() {
   const rows = (e) => [
     [t('Weather'), [e.weather, e.temperature].filter(Boolean).join(' · ')],
     [t('Crew on site'), e.crewCount || ''],
-    [t('Personnel'), e.personnel],
+    [t('Crew and hours'), e.personnel],
     [t('Work performed'), e.workPerformed],
-    [t('ÄTA and delays'), e.deviations],
+    [t('ÄTA (changes and additional work)'), e.deviations],
+    [t('Hinder'), e.hinder],
     [t('Deliveries / materials'), e.materials],
     [t('Notes'), e.notes],
   ].filter(([, v]) => String(v || '').trim());

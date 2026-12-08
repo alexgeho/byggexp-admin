@@ -165,16 +165,24 @@ export default function DagbokForm({ onClose, entryToEdit = null, defaultProject
           <DateInput />
         </Form.Item>
 
-        {/* Filled from the day's shifts; no field to type (owner 08.12). */}
         <Form.Item name="crewCount" hidden><InputNumber /></Form.Item>
-        <Form.Item name="personnel" hidden><Input /></Form.Item>
       </div>
+
+      {/* Filled from the day's shifts, editable (owner 08.12: «и часы»). */}
+      <Form.Item name="personnel" label={t('Crew and hours')}>
+        <Input.TextArea rows={2} />
+      </Form.Item>
 
       <Form.Item name="workPerformed" label={t('Work performed')}>
         <Input.TextArea rows={3} />
       </Form.Item>
 
-      <Form.Item name="deviations" label={t('ÄTA and delays')}>
+      {/* ÄTA and Hinder apart (owner 08.12). */}
+      <Form.Item name="deviations" label={t('ÄTA (changes and additional work)')}>
+        <Input.TextArea rows={2} />
+      </Form.Item>
+
+      <Form.Item name="hinder" label={t('Hinder')}>
         <Input.TextArea rows={2} />
       </Form.Item>
 
