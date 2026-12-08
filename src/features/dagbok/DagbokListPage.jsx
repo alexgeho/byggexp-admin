@@ -1,6 +1,12 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Tag } from 'antd';
-import { DeleteOutlined, EditOutlined, PictureOutlined, ReadOutlined, WarningOutlined } from '@ant-design/icons';
+import { Popover, Tag, message } from 'antd';
+import {
+  CheckCircleOutlined, DeleteOutlined, EditOutlined, FilePdfOutlined, LinkOutlined, PictureOutlined,
+  ReadOutlined, WarningOutlined,
+} from '@ant-design/icons';
+import { Button, Input } from '@/src/ui-kit';
+import { downloadDagbokPdf } from '@/src/features/dagbok/dagbokApi';
+import { formatApiError } from '@/src/utils/formError';
 import apiClient from '@/src/api/apiClient';
 import AdminModal from '@/src/shared/components/AdminModal';
 import AdminTable from '@/src/shared/components/AdminTable';
@@ -16,6 +22,7 @@ import { useT } from '@/src/i18n/LanguageProvider';
 import { formatAdminDate } from '@/src/utils/formatDateTime';
 import { useModuleStore, isModuleEnabled } from '@/src/store/moduleStore';
 import NewDeviationModal from '@/src/features/avvik/components/NewDeviationModal';
+import './Dagbok.scss';
 
 const truncate = (v, n = 60) => {
   const s = String(v || '');
@@ -36,6 +43,70 @@ export default function DagbokListPage() {
   // An entry's free-text «Avvik / hinder» can become a tracked deviation.
   const avvikEnabled = isModuleEnabled(useModuleStore((s) => s.enabled), 'avvik');
   const [deviationPrefill, setDeviationPrefill] = useState(null);
+
+  const canSign = Boolean(user?.role) && user.role !== 'worker';
+  const [shareUrl, setShareUrl] = useState(null);
+  const [shareOpen, setShareOpen] = useState(false);
+  const [pdfBusy, setPdfBusy] = useState(false);
+
+  // The client link of the chosen project (read-only diary + PDF, no login).
+  useEffect(() => {
+    setShareUrl(null);
+    setShareOpen(false);
+    if (!projectFilter) return;
+    apiClient.get('/dagbok/share', { params: { projectId: projectFilter } })
+      .then(({ data }) => setShareUrl(data?.url || null))
+      .catch(() => {});
+  }, [projectFilter]);
+
+  const share = async () => {
+    try {
+      const { data } = shareUrl
+        ? { data: { url: shareUrl } }
+        : await apiClient.post('/dagbok/share', { projectId: projectFilter });
+      setShareUrl(data.url);
+      setShareOpen(true);
+      await navigator.clipboard?.writeText(data.url).catch(() => {});
+      message.success(t('Copied'));
+    } catch (err) {
+      message.error(formatApiError(err, t('Could not save')));
+    }
+  };
+
+  const stopSharing = async () => {
+    try {
+      await apiClient.delete('/dagbok/share', { params: { projectId: projectFilter } });
+      setShareUrl(null);
+      setShareOpen(false);
+    } catch (err) {
+      message.error(formatApiError(err, t('Could not save')));
+    }
+  };
+
+  const pdf = async ({ projectId, from, to }) => {
+    setPdfBusy(true);
+    try {
+      await downloadDagbokPdf({ projectId, from, to });
+    } catch (err) {
+      message.error(formatApiError(err, t('Could not create PDF')));
+    } finally {
+      setPdfBusy(false);
+    }
+  };
+
+  const toggleSign = async (record) => {
+    const id = getEntityId(record);
+    try {
+      const { data } = record.signedAt
+        ? await apiClient.delete(`/dagbok/${id}/sign`)
+        : await apiClient.post(`/dagbok/${id}/sign`);
+      useDagbokStore.setState((st) => ({
+        entries: st.entries.map((e) => (getEntityId(e) === id ? data : e)),
+      }));
+    } catch (err) {
+      message.error(formatApiError(err, t('Could not save')));
+    }
+  };
 
   const showModal = (record = null) => { setEditing(record); setModalOpen(true); };
   const closeModal = () => { setEditing(null); setModalOpen(false); };
@@ -85,6 +156,14 @@ export default function DagbokListPage() {
       render: (v) => (v?.length ? <Tag icon={<PictureOutlined />}>{v.length}</Tag> : '—'),
     },
     {
+      title: t('Signed'),
+      key: 'signed',
+      width: 150,
+      render: (_, r) => (r.signedAt ? (
+        <Tag className="pill-tag" color="green" icon={<CheckCircleOutlined />}>{r.signedByName || t('Signed')}</Tag>
+      ) : '—'),
+    },
+    {
       ...getActionsColumnProps(),
       key: 'actions',
       render: (_, record) => (
@@ -96,6 +175,18 @@ export default function DagbokListPage() {
               icon: <EditOutlined />,
               roles: ['superadmin', 'companyAdmin', 'projectAdmin'],
               onClick: () => showModal(record),
+            },
+            canSign && {
+              key: 'sign',
+              label: record.signedAt ? t('Remove signature') : t('Sign the day'),
+              icon: <CheckCircleOutlined />,
+              onClick: () => toggleSign(record),
+            },
+            {
+              key: 'pdf',
+              label: t('PDF for the day'),
+              icon: <FilePdfOutlined />,
+              onClick: () => pdf({ projectId: record.projectId, from: record.date, to: record.date }),
             },
             avvikEnabled && String(record.deviations || '').trim() && {
               key: 'deviation',
@@ -127,7 +218,7 @@ export default function DagbokListPage() {
         />
       ),
     },
-  ], [projectNames, remove, t, avvikEnabled]);
+  ], [projectNames, remove, t, avvikEnabled, canSign]); // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
     <>
@@ -144,6 +235,34 @@ export default function DagbokListPage() {
               value={projectFilter || undefined}
               onChange={(value) => setProjectFilter(value ?? null)}
             />
+            {projectFilter ? (
+              <>
+                <Button variant="secondary" onClick={() => pdf({ projectId: projectFilter })} disabled={pdfBusy}>
+                  <FilePdfOutlined /> PDF
+                </Button>
+                {canSign ? (
+                  <Popover
+                    open={shareOpen && Boolean(shareUrl)}
+                    onOpenChange={(v) => setShareOpen(v)}
+                    trigger="click"
+                    placement="bottomLeft"
+                    content={(
+                      <div className="dagbok-share">
+                        <p className="dagbok-share__hint">{t('The client sees this project’s diary and can download the PDF — no login.')}</p>
+                        <Input value={shareUrl || ''} readOnly onFocus={(e) => e.target.select()} />
+                        <button type="button" className="dagbok-share__stop" onClick={stopSharing}>
+                          {t('Stop sharing')}
+                        </button>
+                      </div>
+                    )}
+                  >
+                    <Button variant="secondary" onClick={share}>
+                      <LinkOutlined /> {t('Share with client')}
+                    </Button>
+                  </Popover>
+                ) : null}
+              </>
+            ) : null}
           </div>
         )}
         emptyState={{

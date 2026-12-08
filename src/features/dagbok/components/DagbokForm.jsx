@@ -9,6 +9,9 @@ import { resolveToolPhotoUrl } from '@/src/utils/toolPhotos';
 import { useT } from '@/src/i18n/LanguageProvider';
 import { formatApiError } from '@/src/utils/formError';
 import DateInput from '@/src/shared/components/DateInput';
+import { fetchPrefill, mergePrefill } from '@/src/features/dagbok/dagbokApi';
+import { formatAdminDateTime } from '@/src/utils/formatDateTime';
+import '../Dagbok.scss';
 
 const today = () => new Date().toISOString().slice(0, 10);
 
@@ -18,6 +21,11 @@ export default function DagbokForm({ onClose, entryToEdit = null, defaultProject
   const [projects, setProjects] = useState([]);
   const [photos, setPhotos] = useState(entryToEdit?.photoUrls || []);
   const [uploading, setUploading] = useState(false);
+  const [signed, setSigned] = useState(entryToEdit?.signedAt ? entryToEdit : null);
+  const [signing, setSigning] = useState(false);
+  const canSign = user?.role && user.role !== 'worker';
+  const watchProject = Form.useWatch('projectId', form);
+  const watchDate = Form.useWatch('date', form);
   const create = useDagbokStore((s) => s.create);
   const update = useDagbokStore((s) => s.update);
   const user = useAuthStore((s) => s.user);
@@ -45,6 +53,37 @@ export default function DagbokForm({ onClose, entryToEdit = null, defaultProject
     form.setFieldsValue({ date: today(), crewCount: 0, projectId: defaultProjectId || undefined });
     setPhotos([]);
   }, [form, entryToEdit, defaultProjectId]);
+
+  // New day: weather at the project address and who was on site (shifts) go
+  // into the fields that are still empty.
+  useEffect(() => {
+    if (entryToEdit || !watchProject || !watchDate) return undefined;
+    let alive = true;
+    fetchPrefill(watchProject, watchDate).then((data) => {
+      if (!alive || !data) return;
+      const patch = mergePrefill(form.getFieldsValue(['weather', 'temperature', 'personnel', 'crewCount']), data);
+      if (Object.keys(patch).length) form.setFieldsValue(patch);
+    });
+    return () => { alive = false; };
+  }, [entryToEdit, watchProject, watchDate, form]);
+
+  const toggleSign = async () => {
+    setSigning(true);
+    try {
+      const id = getEntityId(entryToEdit);
+      const { data } = signed
+        ? await apiClient.delete(`/dagbok/${id}/sign`)
+        : await apiClient.post(`/dagbok/${id}/sign`);
+      setSigned(data?.signedAt ? data : null);
+      useDagbokStore.setState((st) => ({
+        entries: st.entries.map((e) => (getEntityId(e) === id ? data : e)),
+      }));
+    } catch (err) {
+      message.error(formatApiError(err, t('Could not save')));
+    } finally {
+      setSigning(false);
+    }
+  };
 
   const uploadPhoto = async (file) => {
     if (!entryToEdit) {
@@ -164,6 +203,23 @@ export default function DagbokForm({ onClose, entryToEdit = null, defaultProject
           </Button>
         </Upload>
       </Form.Item>
+
+      {entryToEdit && (canSign || signed) ? (
+        <div className="dagbok-sign">
+          <span className={signed ? 'dagbok-sign__done' : 'dagbok-sign__todo'}>
+            {signed
+              ? t('Signed by {name}, {time}')
+                .replace('{name}', signed.signedByName || '')
+                .replace('{time}', formatAdminDateTime(signed.signedAt))
+              : t('Not signed')}
+          </span>
+          {canSign ? (
+            <Button onClick={toggleSign} loading={signing}>
+              {signed ? t('Remove signature') : t('Sign the day')}
+            </Button>
+          ) : null}
+        </div>
+      ) : null}
     </Form>
   );
 }
