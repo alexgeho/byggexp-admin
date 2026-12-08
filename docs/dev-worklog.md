@@ -2,6 +2,17 @@
 
 
 
+## 2026-12-08 — Dagbok «не хуже Byggdagboken» (HANDOFF — продолжать отсюда)
+Сравнение и план — `~/Desktop/byggexp-admin/DAGBOK-jamforelse-Byggdagboken-2026-12-08.docx`. У Byggdagboken нет пробного периода (только «Köp» и «Boka demo»).
+- НА ПРОДЕ 08.12: получатели писем владельцу (Profile → «Notiser till admin», backend 208d27d, admin 366a2984) и блоки Profile (перетащить/✕/«Anpassa»).
+- НА DEV: backend 798d265, 12e8cce, eef4074 — тариф «dagbok» (projects + dagbok, per-seat), `/dagbok/prefill` (Open-Meteo + смены), подпись `/dagbok/:id/sign`, `/dagbok/pdf`, ссылка заказчика `/dagbok/share` + `@Public /public/dagbok/:token(/pdf)`; исправлено: PUT стирал неприсланные поля. Admin 553c6478, ad4736db, cac9b440 — тариф в списке суперадмина, автозаполнение, подпись, PDF, «Dela med beställare», страница `/dagbok/<token>`.
+- Приложение: ветка `dagbok` (d7df5a8f), НЕ влито, без OTA. На телефоне не проверено.
+- Тестовые записи на dev в «Demo – Villa Ek»: 2026-11-25 (подписана) и одна без даты (заметка «ändrad 4») — след бага, можно удалить.
+### NÄSTA
+1. Владелец смотрит dev → «выкатывай»: backend cherry-pick 798d265 12e8cce eef4074 → main; admin 553c6478 ad4736db cac9b440 → main.
+2. После бэкенда на проде: приложение `dagbok` → main + OTA по команде; тест на телефоне.
+3. Цена тарифа Dagbok — Stripe STRIPE_PRICE_DAGBOK_MONTHLY/YEARLY (сейчас не заданы).
+
 ## 2026-11-29 — Км по GPS, как у Odoma (HANDOFF — продолжать отсюда)
 Владелец: заказчик хочет контроль, чтобы строители не обманывали с км. Вопрос владельцу — `~/Desktop/byggexp-admin/gps-km-2026-11-29.docx`.
 - ГОТОВО НА DEV: backend 067ae09 + aaca07e — у поездки `source` (gps|manual), `gpsKm`, `startedAt/endedAt`; `tripCheck` (gps / gps-over: км > gpsKm + max(1, 10 %) / manual); отчёт: колонка «Källa», итоги gpsKm/manualKm/overCount; `tripsGps: true` в serializeShift. Admin 79035f31 — в отчёте дня «· GPS / · GPS N km ↑ (жёлтым) / · Manuell», Integritetspolicy/DPA. Проверено на dev (смена 6b0a004edae28499f7354ffa: 3 поездки, 24,7 км GPS-подтверждено).
