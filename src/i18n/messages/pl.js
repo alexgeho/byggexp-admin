@@ -2056,4 +2056,11 @@ export const pl = {
   'Remove': 'Usuń',
   'Could not save': 'Nie udało się zapisać',
   'Hide': 'Ukryj',
+  // Registrations page: leads per week (superadmin, 08.12)
+  'Unconfirmed': 'Niepotwierdzone',
+  'Demo requests': 'Prośby o demo',
+  'Per week': 'Tygodniowo',
+  'Trial sign-ups': 'Nowe okresy próbne',
+  'Page': 'Strona',
+  'Came from': 'Skąd przyszedł',
 };

@@ -2044,4 +2044,11 @@ export const bs = {
   'Remove': 'Ukloni',
   'Could not save': 'Nije moguće sačuvati',
   'Hide': 'Sakrij',
+  // Registrations page: leads per week (superadmin, 08.12)
+  'Unconfirmed': 'Nepotvrđeni',
+  'Demo requests': 'Zahtjevi za demo',
+  'Per week': 'Po sedmicama',
+  'Trial sign-ups': 'Nove probne verzije',
+  'Page': 'Stranica',
+  'Came from': 'Odakle je došao',
 };

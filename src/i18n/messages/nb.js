@@ -2586,4 +2586,11 @@ export const nb = {
   'Admin notices': 'Varsler til admin',
   'Who gets an e-mail about new trials, demo requests and unanswered leads.': 'Hvem som får e-post om nye prøveperioder, demoforespørsler og ubesvarte leads.',
   'Hide': 'Skjul',
+  // Registrations page: leads per week (superadmin, 08.12)
+  'Unconfirmed': 'Ubekreftede',
+  'Demo requests': 'Demoforespørsler',
+  'Per week': 'Per uke',
+  'Trial sign-ups': 'Nye prøveperioder',
+  'Page': 'Side',
+  'Came from': 'Kom fra',
 };

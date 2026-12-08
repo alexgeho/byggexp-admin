@@ -2043,4 +2043,11 @@ export const lv = {
   'Remove': 'Noņemt',
   'Could not save': 'Neizdevās saglabāt',
   'Hide': 'Paslēpt',
+  // Registrations page: leads per week (superadmin, 08.12)
+  'Unconfirmed': 'Neapstiprinātie',
+  'Demo requests': 'Demo pieprasījumi',
+  'Per week': 'Pa nedēļām',
+  'Trial sign-ups': 'Jauni izmēģinājumi',
+  'Page': 'Lapa',
+  'Came from': 'No kurienes',
 };

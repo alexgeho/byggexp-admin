@@ -3030,4 +3030,11 @@ export const sv = {
   'Admin notices': 'Notiser till admin',
   'Who gets an e-mail about new trials, demo requests and unanswered leads.': 'Vem som får e-post om nya provperioder, demoförfrågningar och obesvarade leads.',
   'Hide': 'Dölj',
+  // Registrations page: leads per week (superadmin, 08.12)
+  'Unconfirmed': 'Obekräftade',
+  'Demo requests': 'Demoförfrågningar',
+  'Per week': 'Per vecka',
+  'Trial sign-ups': 'Nya provperioder',
+  'Page': 'Sida',
+  'Came from': 'Kom från',
 };

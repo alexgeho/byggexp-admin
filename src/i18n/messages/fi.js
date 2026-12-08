@@ -2056,4 +2056,11 @@ export const fi = {
   'Remove': 'Poista',
   'Could not save': 'Tallennus epäonnistui',
   'Hide': 'Piilota',
+  // Registrations page: leads per week (superadmin, 08.12)
+  'Unconfirmed': 'Vahvistamattomat',
+  'Demo requests': 'Demopyynnöt',
+  'Per week': 'Viikoittain',
+  'Trial sign-ups': 'Uudet kokeilut',
+  'Page': 'Sivu',
+  'Came from': 'Mistä tuli',
 };
