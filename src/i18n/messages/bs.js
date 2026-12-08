@@ -2043,4 +2043,5 @@ export const bs = {
   'Who gets an e-mail about new trials, demo requests and unanswered leads.': 'Ko dobija e-mail o novim probnim periodima, zahtjevima za demo i neodgovorenim upitima.',
   'Remove': 'Ukloni',
   'Could not save': 'Nije moguće sačuvati',
+  'Hide': 'Sakrij',
 };

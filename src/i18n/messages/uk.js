@@ -2055,4 +2055,5 @@ export const uk = {
   'Who gets an e-mail about new trials, demo requests and unanswered leads.': 'Хто отримує листи про нові пробні періоди, заявки на демо та лідів без відповіді.',
   'Remove': 'Видалити',
   'Could not save': 'Не вдалося зберегти',
+  'Hide': 'Сховати',
 };

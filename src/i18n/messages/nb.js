@@ -2580,4 +2580,5 @@ export const nb = {
   'Please enter the company name': 'Oppgi firmanavn',
   'Admin notices': 'Varsler til admin',
   'Who gets an e-mail about new trials, demo requests and unanswered leads.': 'Hvem som får e-post om nye prøveperioder, demoforespørsler og ubesvarte leads.',
+  'Hide': 'Skjul',
 };

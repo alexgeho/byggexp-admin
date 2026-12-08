@@ -2055,4 +2055,5 @@ export const pl = {
   'Who gets an e-mail about new trials, demo requests and unanswered leads.': 'Kto dostaje e-maile o nowych okresach próbnych, prośbach o demo i leadach bez odpowiedzi.',
   'Remove': 'Usuń',
   'Could not save': 'Nie udało się zapisać',
+  'Hide': 'Ukryj',
 };

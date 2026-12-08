@@ -2882,4 +2882,5 @@ export const ru = {
   'Upload signature': 'Загрузить подпись',
   'Admin notices': 'Уведомления админам',
   'Who gets an e-mail about new trials, demo requests and unanswered leads.': 'Кто получает письма о новых пробных периодах, заявках на демо и неотвеченных лидах.',
+  'Hide': 'Скрыть',
 };
