@@ -2880,4 +2880,6 @@ export const ru = {
   'Signature printed on employment contracts. A scan on white, PNG/JPG, up to 5 MB.': 'Подпись для трудовых договоров. Скан на белом фоне, PNG/JPG, до 5 МБ.',
   'Change signature': 'Заменить подпись',
   'Upload signature': 'Загрузить подпись',
+  'Admin notices': 'Уведомления админам',
+  'Who gets an e-mail about new trials, demo requests and unanswered leads.': 'Кто получает письма о новых пробных периодах, заявках на демо и неотвеченных лидах.',
 };

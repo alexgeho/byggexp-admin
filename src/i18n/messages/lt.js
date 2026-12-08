@@ -2038,4 +2038,8 @@ export const lt = {
   'Failed to create subcontractor': 'Nepavyko sukurti subrangovo',
   'Please enter the company name': 'Įveskite įmonės pavadinimą',
   'Trip (mileage log)': 'Kelionė (kelionių žurnalas)',
+  'Admin notices': 'Pranešimai administratoriams',
+  'Who gets an e-mail about new trials, demo requests and unanswered leads.': 'Kas gauna el. laišką apie naujus bandomuosius laikotarpius, demonstracijos užklausas ir neatsakytus potencialius klientus.',
+  'Remove': 'Pašalinti',
+  'Could not save': 'Nepavyko išsaugoti',
 };

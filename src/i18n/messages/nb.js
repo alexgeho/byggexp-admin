@@ -2578,4 +2578,6 @@ export const nb = {
   'Subcontractor created, but the invitation was not sent': 'Underentreprenøren er opprettet, men invitasjonen ble ikke sendt',
   'Failed to create subcontractor': 'Kunne ikke opprette underentreprenøren',
   'Please enter the company name': 'Oppgi firmanavn',
+  'Admin notices': 'Varsler til admin',
+  'Who gets an e-mail about new trials, demo requests and unanswered leads.': 'Hvem som får e-post om nye prøveperioder, demoforespørsler og ubesvarte leads.',
 };

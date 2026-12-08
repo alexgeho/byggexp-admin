@@ -168,3 +168,13 @@
   color: tokens.$color-primary; font-weight: 500; font-size: 14px;
 }
 .profile-page__legal-links a:hover { text-decoration: underline; }
+
+// Admin notices (superadmin): one row per recipient, ✕ on the right; the add
+// row is an input + button, both 40px.
+.notify-recipients__row {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 6px 0; border-top: 1px solid var(--border, #eef2f7);
+}
+.notify-recipients__email { font-size: 14px; font-weight: 500; overflow-wrap: anywhere; }
+.notify-recipients__add { display: flex; gap: 8px; margin-top: 12px; }
+.notify-recipients__add .ui-input { flex: 1; }

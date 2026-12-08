@@ -2051,4 +2051,8 @@ export const uk = {
   'Failed to create subcontractor': 'Не вдалося створити субпідрядника',
   'Please enter the company name': 'Вкажіть назву фірми',
   'Trip (mileage log)': 'Поїздка (журнал поїздок)',
+  'Admin notices': 'Сповіщення адмінам',
+  'Who gets an e-mail about new trials, demo requests and unanswered leads.': 'Хто отримує листи про нові пробні періоди, заявки на демо та лідів без відповіді.',
+  'Remove': 'Видалити',
+  'Could not save': 'Не вдалося зберегти',
 };
