@@ -1120,6 +1120,7 @@ export const nb = {
   'Work performed': 'Utført arbeid',
   'Deviations / obstacles': 'Avvik / hindringer',
   'ÄTA and delays': "Endringer og hindringer",
+  '+ New order': "+ Ny ordre",
   'Keep a daily site log — work done, ÄTA and delays — for documentation.': "Før en daglig byggdagbok — utført arbeid, endringer og hindringer — som dokumentasjon.",
   'Deliveries / materials': 'Leveranser / materiell',
   'Select a project': 'Velg et prosjekt',

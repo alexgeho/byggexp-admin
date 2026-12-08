@@ -1097,6 +1097,7 @@ export const ru = {
   'Work performed': 'Выполненные работы',
   'Deviations / obstacles': 'Отклонения / препятствия',
   'ÄTA and delays': "ÄTA (доп. работы) и помехи",
+  '+ New order': "+ Новый заказ",
   'Keep a daily site log — work done, ÄTA and delays — for documentation.': "Ежедневный журнал объекта — выполненные работы, ÄTA и помехи — для документации.",
   'Deliveries / materials': 'Поставки / материалы',
   'Select a project': 'Выберите проект',

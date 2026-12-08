@@ -995,6 +995,7 @@ export const et = {
   'Work performed': 'Tehtud töö',
   'Deviations / obstacles': 'Kõrvalekalded / takistused',
   'ÄTA and delays': "Lisatööd ja takistused",
+  '+ New order': "+ Uus tellimus",
   'Keep a daily site log — work done, ÄTA and delays — for documentation.': "Igapäevane ehituspäevik — tehtud tööd, lisatööd ja takistused — dokumenteerimiseks.",
   'Deliveries / materials': 'Tarned / materjalid',
   'Select a project': 'Vali projekt',

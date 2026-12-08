@@ -996,6 +996,7 @@ export const bs = {
   'Work performed': 'Obavljeni radovi',
   'Deviations / obstacles': 'Odstupanja / prepreke',
   'ÄTA and delays': "Dodatni radovi i prepreke",
+  '+ New order': "+ Novi nalog",
   'Keep a daily site log — work done, ÄTA and delays — for documentation.': "Dnevni građevinski dnevnik — urađeni radovi, dodatni radovi i prepreke — za dokumentaciju.",
   'Deliveries / materials': 'Isporuke / materijal',
   'Select a project': 'Izaberite projekat',

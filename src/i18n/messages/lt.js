@@ -995,6 +995,7 @@ export const lt = {
   'Work performed': 'Atliktas darbas',
   'Deviations / obstacles': 'Nukrypimai / kliūtys',
   'ÄTA and delays': "Papildomi darbai ir kliūtys",
+  '+ New order': "+ Naujas užsakymas",
   'Keep a daily site log — work done, ÄTA and delays — for documentation.': "Kasdienis statybos žurnalas — atlikti darbai, papildomi darbai ir kliūtys — dokumentavimui.",
   'Deliveries / materials': 'Pristatymai / medžiagos',
   'Select a project': 'Pasirinkite projektą',

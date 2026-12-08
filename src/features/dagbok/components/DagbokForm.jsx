@@ -15,6 +15,9 @@ import '../Dagbok.scss';
 
 const today = () => new Date().toISOString().slice(0, 10);
 
+
+// «+ Ny order» in the project select — the order is created on save.
+const NEW_ORDER = '__new__';
 export default function DagbokForm({ onClose, entryToEdit = null, defaultProjectId = null }) {
   const [form] = Form.useForm();
   const t = useT();
@@ -57,7 +60,7 @@ export default function DagbokForm({ onClose, entryToEdit = null, defaultProject
   // New day: who was on site (shifts) goes into the hidden crew fields, so the
   // day and its PDF carry it without a field to fill (owner 08.12).
   useEffect(() => {
-    if (entryToEdit || !watchProject || !watchDate) return undefined;
+    if (entryToEdit || !watchProject || watchProject === NEW_ORDER || !watchDate) return undefined;
     let alive = true;
     fetchPrefill(watchProject, watchDate).then((data) => {
       if (!alive || !data) return;
@@ -107,8 +110,19 @@ export default function DagbokForm({ onClose, entryToEdit = null, defaultProject
   };
 
   const onFinish = async (values) => {
-    const payload = { ...values, crewCount: Number(values.crewCount) || 0 };
+    const { site, ...rest } = values;
+    const payload = { ...rest, crewCount: Number(values.crewCount) || 0 };
     try {
+      // «+ Ny order» picked: the order is created from the address typed here
+      // (owner 08.12: choose an order or create a new one on this page).
+      if (!entryToEdit && payload.projectId === NEW_ORDER) {
+        const name = String(site || '').replace(/\s+/g, ' ').trim();
+        const { data: project } = await apiClient.post('/projects', {
+          name: name || `${t('Site diary')} ${payload.date || ''}`.trim(),
+          location: name || undefined,
+        });
+        payload.projectId = getEntityId(project);
+      }
       if (entryToEdit) {
         await update(getEntityId(entryToEdit), payload);
       } else {
@@ -134,9 +148,18 @@ export default function DagbokForm({ onClose, entryToEdit = null, defaultProject
             optionFilterProp="label"
             disabled={!!entryToEdit}
             placeholder={t('Select a project')}
-            options={projects.map((p) => ({ value: getEntityId(p), label: p.name }))}
+            options={[
+              ...(entryToEdit ? [] : [{ value: NEW_ORDER, label: t('+ New order') }]),
+              ...projects.map((p) => ({ value: getEntityId(p), label: p.name })),
+            ]}
           />
         </Form.Item>
+
+        {watchProject === NEW_ORDER ? (
+          <Form.Item name="site" label={t('Address')}>
+            <Input autoComplete="street-address" />
+          </Form.Item>
+        ) : null}
 
         <Form.Item name="date" label={t('Date')}>
           <DateInput />

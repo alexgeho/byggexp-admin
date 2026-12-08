@@ -995,6 +995,7 @@ export const lv = {
   'Work performed': 'Paveiktais darbs',
   'Deviations / obstacles': 'Novirzes / šķēršļi',
   'ÄTA and delays': "Papildu darbi un šķēršļi",
+  '+ New order': "+ Jauns pasūtījums",
   'Keep a daily site log — work done, ÄTA and delays — for documentation.': "Ikdienas būvdarbu žurnāls — paveiktais, papildu darbi un šķēršļi — dokumentācijai.",
   'Deliveries / materials': 'Piegādes / materiāli',
   'Select a project': 'Izvēlieties projektu',
