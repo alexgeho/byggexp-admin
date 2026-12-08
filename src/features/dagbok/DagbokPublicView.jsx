@@ -40,7 +40,7 @@ export default function DagbokPublicView() {
     <div className="dagbok-pub">
       <header className="dagbok-pub__head">
         <div>
-          <div className="dagbok-pub__kicker">{t('Site diary')} · {data.companyName}</div>
+          <div className="dagbok-pub__kicker">{[t('Site diary'), data.companyName].filter(Boolean).join(' · ')}</div>
           <h1>{data.projectName}</h1>
           {data.projectAddress ? <div className="dagbok-pub__addr">{data.projectAddress}</div> : null}
         </div>
