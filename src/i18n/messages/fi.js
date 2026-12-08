@@ -2051,4 +2051,8 @@ export const fi = {
   'Failed to create subcontractor': 'Aliurakoitsijan luonti epäonnistui',
   'Please enter the company name': 'Anna yrityksen nimi',
   'Trip (mileage log)': 'Matka (ajopäiväkirja)',
+  'Admin notices': 'Ilmoitukset ylläpitäjille',
+  'Who gets an e-mail about new trials, demo requests and unanswered leads.': 'Kuka saa sähköpostin uusista kokeilujaksoista, demopyynnöistä ja vastaamattomista liideistä.',
+  'Remove': 'Poista',
+  'Could not save': 'Tallennus epäonnistui',
 };

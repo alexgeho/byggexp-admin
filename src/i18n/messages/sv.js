@@ -3027,4 +3027,6 @@ export const sv = {
   'Signature printed on employment contracts. A scan on white, PNG/JPG, up to 5 MB.': 'Underskrift som skrivs ut på anställningsavtal. Skanna på vitt papper, PNG/JPG, högst 5 MB.',
   'Change signature': 'Byt underskrift',
   'Upload signature': 'Ladda upp underskrift',
+  'Admin notices': 'Notiser till admin',
+  'Who gets an e-mail about new trials, demo requests and unanswered leads.': 'Vem som får e-post om nya provperioder, demoförfrågningar och obesvarade leads.',
 };

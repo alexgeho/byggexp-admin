@@ -2039,4 +2039,8 @@ export const bs = {
   'Failed to create subcontractor': 'Kreiranje podizvođača nije uspjelo',
   'Please enter the company name': 'Unesite naziv firme',
   'Trip (mileage log)': 'Vožnja (putni nalog)',
+  'Admin notices': 'Obavještenja adminima',
+  'Who gets an e-mail about new trials, demo requests and unanswered leads.': 'Ko dobija e-mail o novim probnim periodima, zahtjevima za demo i neodgovorenim upitima.',
+  'Remove': 'Ukloni',
+  'Could not save': 'Nije moguće sačuvati',
 };

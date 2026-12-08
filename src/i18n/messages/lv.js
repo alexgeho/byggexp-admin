@@ -2038,4 +2038,8 @@ export const lv = {
   'Failed to create subcontractor': 'Neizdevās izveidot apakšuzņēmēju',
   'Please enter the company name': 'Ievadiet uzņēmuma nosaukumu',
   'Trip (mileage log)': 'Brauciens (braucienu žurnāls)',
+  'Admin notices': 'Paziņojumi administratoriem',
+  'Who gets an e-mail about new trials, demo requests and unanswered leads.': 'Kurš saņem e-pastu par jauniem izmēģinājuma periodiem, demo pieprasījumiem un neatbildētiem pieteikumiem.',
+  'Remove': 'Noņemt',
+  'Could not save': 'Neizdevās saglabāt',
 };

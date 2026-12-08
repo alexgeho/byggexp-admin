@@ -11,6 +11,7 @@ import { Button, Field, Input } from '@/src/ui-kit';
 import ManagerRemindersCard from '@/src/features/profile/ManagerRemindersCard';
 import ReportFieldsCard from '@/src/features/profile/ReportFieldsCard';
 import FortnoxCard from '@/src/features/profile/FortnoxCard';
+import NotifyRecipientsCard from '@/src/features/profile/NotifyRecipientsCard';
 import CompanyDetailsForm from '@/src/features/profile/CompanyDetailsForm';
 import { useAuthStore } from '@/src/store/authStore';
 import { useCompanyStore } from '@/src/store/companyStore';
@@ -189,6 +190,7 @@ export default function ProfilePage() {
         {/* RIGHT — reminders + legal, stacked as one column */}
         <div className="profile-page__col">
           {isCompanyAdmin || isSuperAdmin ? <ManagerRemindersCard /> : null}
+          {isSuperAdmin ? <NotifyRecipientsCard /> : null}
           {isCompanyAdmin ? <ReportFieldsCard /> : null}
           {canManageCompany && hasCompany ? <FortnoxCard /> : null}
 

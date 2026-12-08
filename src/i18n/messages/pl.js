@@ -2051,4 +2051,8 @@ export const pl = {
   'Failed to create subcontractor': 'Nie udało się utworzyć podwykonawcy',
   'Please enter the company name': 'Podaj nazwę firmy',
   'Trip (mileage log)': 'Trasa (ewidencja przebiegu)',
+  'Admin notices': 'Powiadomienia dla adminów',
+  'Who gets an e-mail about new trials, demo requests and unanswered leads.': 'Kto dostaje e-maile o nowych okresach próbnych, prośbach o demo i leadach bez odpowiedzi.',
+  'Remove': 'Usuń',
+  'Could not save': 'Nie udało się zapisać',
 };

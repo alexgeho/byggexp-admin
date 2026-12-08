@@ -2038,4 +2038,8 @@ export const et = {
   'Failed to create subcontractor': 'Alltöövõtja loomine ebaõnnestus',
   'Please enter the company name': 'Sisesta firma nimi',
   'Trip (mileage log)': 'Sõit (sõidupäevik)',
+  'Admin notices': 'Teavitused adminidele',
+  'Who gets an e-mail about new trials, demo requests and unanswered leads.': 'Kes saab e-kirja uutest prooviperioodidest, demopäringutest ja vastamata liididest.',
+  'Remove': 'Eemalda',
+  'Could not save': 'Salvestamine ebaõnnestus',
 };
