@@ -178,3 +178,12 @@
 .notify-recipients__email { font-size: 14px; font-weight: 500; overflow-wrap: anywhere; }
 .notify-recipients__add { display: flex; gap: 8px; margin-top: 12px; }
 .notify-recipients__add .ui-input { flex: 1; }
+
+// Right column = BlockGrid (owner 08.12): cards move by the grip, ✕ hides one,
+// «Customize» in the hero brings it back.
+.profile-page__blocks { align-content: flex-start; }
+.profile-page__blocks .profile-page__card { width: 100%; }
+.profile-page__hero-actions { margin-left: auto; align-self: flex-start; }
+@media (max-width: 480px) {
+  .profile-page__hero-actions { margin-left: 0; }
+}

@@ -2055,4 +2055,5 @@ export const fi = {
   'Who gets an e-mail about new trials, demo requests and unanswered leads.': 'Kuka saa sähköpostin uusista kokeilujaksoista, demopyynnöistä ja vastaamattomista liideistä.',
   'Remove': 'Poista',
   'Could not save': 'Tallennus epäonnistui',
+  'Hide': 'Piilota',
 };

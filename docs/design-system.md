@@ -457,3 +457,8 @@
 ## Получатели писем владельцу — Profile суперадмина (08.12)
 - Кому идут письма «Ny provperiod», «New demo request», «Obesvarade leads» — правит суперадмин в Profile, карточка «Notiser till admin» (`NotifyRecipientsCard`). Пока список не сохранён ни разу — берётся DEMO_REQUEST_RECIPIENTS из .env.
 - Добавить/удалить сохраняет сразу (без кнопки «Spara»); ряд «поле + Lägg till» — 40px оба.
+
+## Profile — блоки двигаются и закрываются (08.12)
+- Правая колонка Profile — общий `BlockGrid` + `BlockCustomizer` + `useBlockLayout` (как Обзор и обзор проекта), раскладка своя у каждой роли (localStorage `byggexp.profile.layout.v1.<роль>`). «Ваша информация» слева закреплена.
+- `BlockGrid closable` — ✕ при наведении (на телефоне виден всегда) скрывает блок; вернуть — «Anpassa». Без `closable` (Обзор, проект) крестика нет.
+- Суперадмину «Påminnelser» по умолчанию скрыты.

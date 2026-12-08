@@ -13,6 +13,9 @@ import ReportFieldsCard from '@/src/features/profile/ReportFieldsCard';
 import FortnoxCard from '@/src/features/profile/FortnoxCard';
 import NotifyRecipientsCard from '@/src/features/profile/NotifyRecipientsCard';
 import CompanyDetailsForm from '@/src/features/profile/CompanyDetailsForm';
+import BlockGrid from '@/src/shared/components/blocks/BlockGrid';
+import BlockCustomizer from '@/src/shared/components/blocks/BlockCustomizer';
+import { useBlockLayout } from '@/src/shared/components/blocks/useBlockLayout';
 import { useAuthStore } from '@/src/store/authStore';
 import { useCompanyStore } from '@/src/store/companyStore';
 import { useUserStore } from '@/src/store/userStore';
@@ -26,6 +29,21 @@ const ROLE_LABELS = {
   projectAdmin: 'Project Admin',
   worker: 'Worker',
 };
+
+// Right-column cards: dragged by the grip, hidden with ✕, back via «Customize»
+// (shared BlockGrid / BlockCustomizer). The superadmin needs no reminders, so
+// that block starts hidden for them (owner 08.12).
+const PROFILE_BLOCKS = [
+  { key: 'reminders', title: 'Reminders', size: 'full' },
+  { key: 'notices', title: 'Admin notices', size: 'full' },
+  { key: 'reportFields', title: 'Day report in the app', size: 'full' },
+  { key: 'fortnox', title: 'Fortnox', size: 'full' },
+  { key: 'legal', title: 'Legal', size: 'full' },
+];
+const PROFILE_BLOCK_KEYS = PROFILE_BLOCKS.map((b) => b.key);
+const PROFILE_BLOCK_MAP = Object.fromEntries(PROFILE_BLOCKS.map((b) => [b.key, b]));
+const SUPERADMIN_HIDDEN = ['reminders'];
+const NO_HIDDEN = [];
 
 const getRoleColor = (role) => {
   const colorMap = {
@@ -49,6 +67,11 @@ export default function ProfilePage() {
 
   const hasCompany = Boolean(user?.companyId);
   const canManageCompany = isCompanyAdmin || isSuperAdmin;
+  const layout = useBlockLayout({
+    blockKeys: PROFILE_BLOCK_KEYS,
+    storageKey: `byggexp.profile.layout.v1.${user?.role || 'user'}`,
+    defaultHidden: isSuperAdmin ? SUPERADMIN_HIDDEN : NO_HIDDEN,
+  });
 
   useEffect(() => {
     if (user?.companyId) {
@@ -75,6 +98,34 @@ export default function ProfilePage() {
     } catch (err) {
       message.error(formatApiError(err, t('Failed to update profile')));
     }
+  };
+
+  const visibleBlocks = PROFILE_BLOCKS.filter((b) => b.key !== 'notices' || isSuperAdmin)
+    .filter((b) => b.key !== 'reportFields' || isCompanyAdmin)
+    .filter((b) => b.key !== 'fortnox' || (canManageCompany && hasCompany))
+    .filter((b) => b.key !== 'reminders' || isCompanyAdmin || isSuperAdmin);
+  const rightBlocks = {
+    ...(isCompanyAdmin || isSuperAdmin ? { reminders: <ManagerRemindersCard /> } : {}),
+    ...(isSuperAdmin ? { notices: <NotifyRecipientsCard /> } : {}),
+    ...(isCompanyAdmin ? { reportFields: <ReportFieldsCard /> } : {}),
+    ...(canManageCompany && hasCompany ? { fortnox: <FortnoxCard /> } : {}),
+    legal: (
+      <div className="profile-page__card">
+        <div className="profile-page__card-header">
+          <FileProtectOutlined className="profile-page__card-icon" />
+          <div>
+            <h3 className="profile-page__card-title">{t('Legal')}</h3>
+            <p className="profile-page__card-subtitle">{t('Privacy & terms')}</p>
+          </div>
+        </div>
+        <div className="profile-page__legal-links">
+          <a href="/legal/integritetspolicy" target="_blank" rel="noreferrer">{t('Privacy policy')}</a>
+          <a href="/legal/villkor" target="_blank" rel="noreferrer">{t('Terms of use')}</a>
+          <a href="/legal/underbitraden" target="_blank" rel="noreferrer">{t('Subprocessors')}</a>
+          <a href="/legal/dpa" target="_blank" rel="noreferrer">{t('Data processing agreement')}</a>
+        </div>
+      </div>
+    ),
   };
 
   const displayName = user?.name || user?.email || 'User';
@@ -112,6 +163,10 @@ export default function ProfilePage() {
               </span>
             ) : null}
           </div>
+        </div>
+
+        <div className="profile-page__hero-actions">
+          <BlockCustomizer blocks={visibleBlocks} layout={{ ...layout, setSize: undefined }} />
         </div>
       </div>
 
@@ -187,29 +242,15 @@ export default function ProfilePage() {
           ) : null}
         </div>
 
-        {/* RIGHT — reminders + legal, stacked as one column */}
-        <div className="profile-page__col">
-          {isCompanyAdmin || isSuperAdmin ? <ManagerRemindersCard /> : null}
-          {isSuperAdmin ? <NotifyRecipientsCard /> : null}
-          {isCompanyAdmin ? <ReportFieldsCard /> : null}
-          {canManageCompany && hasCompany ? <FortnoxCard /> : null}
-
-          <div className="profile-page__card">
-          <div className="profile-page__card-header">
-            <FileProtectOutlined className="profile-page__card-icon" />
-            <div>
-              <h3 className="profile-page__card-title">{t('Legal')}</h3>
-              <p className="profile-page__card-subtitle">{t('Privacy & terms')}</p>
-            </div>
-          </div>
-          <div className="profile-page__legal-links">
-            <a href="/legal/integritetspolicy" target="_blank" rel="noreferrer">{t('Privacy policy')}</a>
-            <a href="/legal/villkor" target="_blank" rel="noreferrer">{t('Terms of use')}</a>
-            <a href="/legal/underbitraden" target="_blank" rel="noreferrer">{t('Subprocessors')}</a>
-            <a href="/legal/dpa" target="_blank" rel="noreferrer">{t('Data processing agreement')}</a>
-          </div>
-          </div>
-        </div>
+        {/* RIGHT — movable / closable cards (BlockGrid) */}
+        <BlockGrid
+          layout={layout}
+          blockMap={PROFILE_BLOCK_MAP}
+          content={rightBlocks}
+          className="dashboard-blocks profile-page__blocks"
+          gap={18}
+          closable
+        />
       </div>
     </div>
   );

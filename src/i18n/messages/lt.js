@@ -2042,4 +2042,5 @@ export const lt = {
   'Who gets an e-mail about new trials, demo requests and unanswered leads.': 'Kas gauna el. laišką apie naujus bandomuosius laikotarpius, demonstracijos užklausas ir neatsakytus potencialius klientus.',
   'Remove': 'Pašalinti',
   'Could not save': 'Nepavyko išsaugoti',
+  'Hide': 'Slėpti',
 };

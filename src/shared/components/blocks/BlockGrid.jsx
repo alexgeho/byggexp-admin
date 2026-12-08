@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { HolderOutlined } from '@ant-design/icons';
+import { CloseOutlined, HolderOutlined } from '@ant-design/icons';
 import {
   DndContext,
   DragOverlay,
@@ -29,7 +29,7 @@ import { useT } from '@/src/i18n/LanguageProvider';
 // third) as its flex-basis and `flex-grow` lets it stretch. So a half-block left
 // alone in a row grows to full width (no empty gap), while two halves stay 50/50
 // and three thirds stay at a third each.
-function SortableBlockItem({ id, size, gripLabel, children }) {
+function SortableBlockItem({ id, size, gripLabel, closeLabel, onClose, children }) {
   const {
     attributes, listeners, setNodeRef, transform, transition, isDragging,
   } = useSortable({ id });
@@ -51,6 +51,17 @@ function SortableBlockItem({ id, size, gripLabel, children }) {
         >
           <HolderOutlined />
         </span>
+        {onClose ? (
+          <button
+            type="button"
+            className="dash-block__close"
+            aria-label={closeLabel}
+            title={closeLabel}
+            onClick={() => onClose(id)}
+          >
+            <CloseOutlined />
+          </button>
+        ) : null}
         {children}
       </div>
     </div>
@@ -70,6 +81,7 @@ export default function BlockGrid({
   content,
   className = 'dashboard-blocks',
   gap = 30,
+  closable = false, // ✕ on hover hides the block (layout.toggle); back via BlockCustomizer
 }) {
   const t = useT();
   const [activeKey, setActiveKey] = useState(null);
@@ -99,7 +111,7 @@ export default function BlockGrid({
       <SortableContext items={visibleKeys} strategy={rectSortingStrategy}>
         <div className={className} style={{ gap: `${gap}px` }}>
           {visibleKeys.map((key) => (
-            <SortableBlockItem key={key} id={key} size={layout.sizeOf ? layout.sizeOf(key, blockMap[key]?.size) : blockMap[key]?.size} gripLabel={t('Drag to reorder')}>
+            <SortableBlockItem key={key} id={key} size={layout.sizeOf ? layout.sizeOf(key, blockMap[key]?.size) : blockMap[key]?.size} gripLabel={t('Drag to reorder')} closeLabel={t('Hide')} onClose={closable ? layout.toggle : undefined}>
               {content[key]}
             </SortableBlockItem>
           ))}

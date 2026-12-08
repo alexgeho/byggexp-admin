@@ -3029,4 +3029,5 @@ export const sv = {
   'Upload signature': 'Ladda upp underskrift',
   'Admin notices': 'Notiser till admin',
   'Who gets an e-mail about new trials, demo requests and unanswered leads.': 'Vem som får e-post om nya provperioder, demoförfrågningar och obesvarade leads.',
+  'Hide': 'Dölj',
 };

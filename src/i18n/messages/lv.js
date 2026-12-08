@@ -2042,4 +2042,5 @@ export const lv = {
   'Who gets an e-mail about new trials, demo requests and unanswered leads.': 'Kurš saņem e-pastu par jauniem izmēģinājuma periodiem, demo pieprasījumiem un neatbildētiem pieteikumiem.',
   'Remove': 'Noņemt',
   'Could not save': 'Neizdevās saglabāt',
+  'Hide': 'Paslēpt',
 };

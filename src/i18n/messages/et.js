@@ -2042,4 +2042,5 @@ export const et = {
   'Who gets an e-mail about new trials, demo requests and unanswered leads.': 'Kes saab e-kirja uutest prooviperioodidest, demopäringutest ja vastamata liididest.',
   'Remove': 'Eemalda',
   'Could not save': 'Salvestamine ebaõnnestus',
+  'Hide': 'Peida',
 };
