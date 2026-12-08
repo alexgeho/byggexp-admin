@@ -2043,4 +2043,11 @@ export const lt = {
   'Remove': 'Pašalinti',
   'Could not save': 'Nepavyko išsaugoti',
   'Hide': 'Slėpti',
+  // Registrations page: leads per week (superadmin, 08.12)
+  'Unconfirmed': 'Nepatvirtinti',
+  'Demo requests': 'Demo užklausos',
+  'Per week': 'Pagal savaites',
+  'Trial sign-ups': 'Nauji bandomieji',
+  'Page': 'Puslapis',
+  'Came from': 'Iš kur atėjo',
 };

@@ -2043,4 +2043,11 @@ export const et = {
   'Remove': 'Eemalda',
   'Could not save': 'Salvestamine ebaõnnestus',
   'Hide': 'Peida',
+  // Registrations page: leads per week (superadmin, 08.12)
+  'Unconfirmed': 'Kinnitamata',
+  'Demo requests': 'Demopäringud',
+  'Per week': 'Nädala kaupa',
+  'Trial sign-ups': 'Uued prooviperioodid',
+  'Page': 'Leht',
+  'Came from': 'Kust tuli',
 };

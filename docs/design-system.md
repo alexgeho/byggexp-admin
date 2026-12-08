@@ -462,3 +462,6 @@
 - Правая колонка Profile — общий `BlockGrid` + `BlockCustomizer` + `useBlockLayout` (как Обзор и обзор проекта), раскладка своя у каждой роли (localStorage `byggexp.profile.layout.v1.<роль>`). «Ваша информация» слева закреплена.
 - `BlockGrid closable` — ✕ при наведении (на телефоне виден всегда) скрывает блок; вернуть — «Anpassa». Без `closable` (Обзор, проект) крестика нет.
 - Суперадмину «Påminnelser» по умолчанию скрыты.
+
+## Лиды — на странице Registreringsförfrågningar (08.12)
+- Одна таблица `AdminTable`, три вида через `Segmented` слева в ряду (40px): «Obekräftade» (неподтверждённые регистрации) / «Demoförfrågningar» (формы демо с сайта, `GET /admin/leads`) / «Per vecka» (12 недель: Vecka · понедельник | Nya provperioder | Demoförfrågningar, внизу строка «Totalt» жирным). Провпериоды — новые компании без метки own/test.

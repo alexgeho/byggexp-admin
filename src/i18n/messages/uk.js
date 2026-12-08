@@ -2056,4 +2056,11 @@ export const uk = {
   'Remove': 'Видалити',
   'Could not save': 'Не вдалося зберегти',
   'Hide': 'Сховати',
+  // Registrations page: leads per week (superadmin, 08.12)
+  'Unconfirmed': 'Непідтверджені',
+  'Demo requests': 'Заявки на демо',
+  'Per week': 'По тижнях',
+  'Trial sign-ups': 'Нові пробні',
+  'Page': 'Сторінка',
+  'Came from': 'Звідки прийшов',
 };
