@@ -148,13 +148,14 @@ export default function ProjectPaymentPlanTab({ projectId, project }) {
       title: t('Stage'),
       dataIndex: 'subProjectId',
       key: 'subProjectId',
-      width: 200,
+      width: 240,
       render: (v, r, i) => (
         <Select
           allowClear
           value={v || undefined}
           placeholder={t('Stage')}
           style={{ width: '100%' }}
+          popupMatchSelectWidth={false}
           options={stages.map((st) => ({ value: getEntityId(st), label: st.name }))}
           onChange={(id) => {
             const st = stages.find((x) => getEntityId(x) === id);
