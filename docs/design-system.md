@@ -477,3 +477,8 @@
 ## Регистрация /register — страница пробного периода (01.12)
 - Сверху тёмный логотип `src/assets/byggexp-logo-dark.svg` (136×17), под ним H1 «Prova ByggExp gratis i 14 dagar» и список `.register-terms` из трёх строк с синей галочкой: «Alla funktioner ingår.» / «Inget kort behövs.» / «Efter 14 dagar väljer du paket, från 299 kr/mån, eller avslutar utan kostnad.» Кнопка — «Starta 14 dagar gratis». Почему: на страницу приходят с кнопки сайта «Prova gratis i 14 dagar» (R90 на byggexp.se); безымянная форма не напоминала, куда человек попал.
 - Title вкладки — шведский (`app/register/layout.jsx`), поле почты `type="email"`.
+
+## Gantt заказа (09.12)
+- Один Gantt — вкладка «Mål» → Timeline (`ProjectGoalsTab`, `goalTimeline.js`). Второй не делаем.
+- Шкала — недели ISO: подписи «V 50» над дорожками, тонкая линия на границе недели; границы шкалы — с понедельника по воскресенье.
+- Этапы заказа — по профессиям: Anläggning, Murning, Trä, Måleri; UE: VVS, El, Plåt (подсказки в поле названия, у UE пометка «UE»).

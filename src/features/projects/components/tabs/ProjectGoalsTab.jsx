@@ -14,7 +14,7 @@ import { useT } from '@/src/i18n/LanguageProvider';
 import { useTaskStore } from '@/src/store/taskStore';
 import { getProjectGoal, updateProjectGoal } from '@/src/api/goals';
 import { formatApiError } from '@/src/utils/formError';
-import { criticalPath, stageBar, timelineBounds } from './goalTimeline';
+import { criticalPath, stageBar, timelineBounds, weekBounds, weekColumns, STAGE_PRESETS, UE_PRESETS } from './goalTimeline';
 import './ProjectGoalsTab.scss';
 import DateInput from '@/src/shared/components/DateInput';
 
@@ -135,7 +135,8 @@ export default function ProjectGoalsTab({ projectId }) {
   const [view, setView] = useState('roadmap');
 
   const critical = useMemo(() => criticalPath(stages), [stages]);
-  const bounds = useMemo(() => timelineBounds(stages), [stages]);
+  const bounds = useMemo(() => weekBounds(timelineBounds(stages)), [stages]);
+  const weeks = useMemo(() => weekColumns(bounds), [bounds]);
 
   useEffect(() => {
     void fetchAllAccessible().catch(() => {});
@@ -394,14 +395,22 @@ export default function ProjectGoalsTab({ projectId }) {
                 <p className="goals-timeline__empty">{t('Set start and end dates on stages (in Roadmap) to see the timeline.')}</p>
               ) : (
                 <div className="goals-timeline__rows">
+                  <div className="goals-tl-row goals-tl-row--weeks">
+                    <div className="goals-tl-row__name" />
+                    <div className="goals-tl-row__weeks">
+                      {weeks.map((w) => (
+                        <span key={w.left} style={{ left: `${w.left}%`, width: `${w.width}%` }}>V {w.week}</span>
+                      ))}
+                    </div>
+                  </div>
                   {stages.map((stage, idx) => {
                     const bar = stageBar(stage, bounds);
                     const crit = critical.has(idx);
                     const info = stageInfo.rows[idx] || { status: 'upcoming' };
                     return (
                       <div key={stage.key} className="goals-tl-row">
-                        <div className="goals-tl-row__name">{idx + 1}. {stage.title || `${t('Stage')} ${idx + 1}`}</div>
-                        <div className="goals-tl-row__track">
+                        <div className="goals-tl-row__name">{idx + 1}. {stage.title || `${t('Stage')} ${idx + 1}`}{UE_PRESETS.includes(stage.title) ? <span className="goals-tl-row__ue">UE</span> : null}</div>
+                        <div className="goals-tl-row__track" style={{ backgroundSize: `${weeks.length ? 100 / weeks.length : 100}% 100%` }}>
                           {bar ? (
                             <div
                               className={`goals-tl-bar goals-tl-bar--${info.status}${crit ? ' goals-tl-bar--crit' : ''}`}
@@ -421,6 +430,9 @@ export default function ProjectGoalsTab({ projectId }) {
             </div>
           ) : (
           <div className="goals-roadmap">
+            <datalist id="goals-stage-presets">
+              {STAGE_PRESETS.map((p) => <option key={p} value={p}>{UE_PRESETS.includes(p) ? 'UE' : ''}</option>)}
+            </datalist>
             {stages.map((stage, idx) => {
               const info = stageInfo.rows[idx] || { stageTasks: [], done: 0, total: 0, status: 'upcoming' };
               return (
@@ -433,6 +445,7 @@ export default function ProjectGoalsTab({ projectId }) {
                     <div className="goals-stage__head">
                       <input
                         className="goals-stage__title"
+                        list="goals-stage-presets"
                         value={stage.title}
                         placeholder={`${t('Stage')} ${idx + 1}`}
                         onChange={(e) => renameStage(idx, e.target.value)}

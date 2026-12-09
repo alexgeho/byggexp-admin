@@ -231,7 +231,11 @@
 .goals-timeline__rows { display: flex; flex-direction: column; gap: 8px; }
 .goals-tl-row { display: grid; grid-template-columns: 190px 1fr; align-items: center; gap: 12px; }
 .goals-tl-row__name { font-size: 13px; font-weight: 600; color: var(--g-navy); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.goals-tl-row__track { position: relative; height: 30px; background: repeating-linear-gradient(90deg, #f6f8fb, #f6f8fb 13px, #eef2f7 13px, #eef2f7 14px); border-radius: 8px; }
+.goals-tl-row__track { position: relative; height: 30px; background-color: #f6f8fb; background-image: linear-gradient(90deg, transparent calc(100% - 1px), #e3e9f1 calc(100% - 1px)); border-radius: 8px; }
+.goals-tl-row--weeks { align-items: end; }
+.goals-tl-row__weeks { position: relative; height: 18px; }
+.goals-tl-row__weeks span { position: absolute; top: 0; text-align: center; font-size: 11px; font-weight: 700; color: var(--g-muted); font-variant-numeric: tabular-nums; }
+.goals-tl-row__ue { margin-left: 6px; padding: 0 5px; border-radius: 4px; background: #eef2f7; color: var(--g-muted); font-size: 10px; font-weight: 700; vertical-align: 1px; }
 .goals-tl-row__unscheduled { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); font-size: 12px; color: #a9b6c4; }
 .goals-tl-bar {
   position: absolute; top: 4px; bottom: 4px; min-width: 6px; border-radius: 6px;
