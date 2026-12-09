@@ -431,7 +431,6 @@ export default function ProjectGoalsTab({ projectId }) {
                               style={{ left: `${bar.left}%`, width: `${bar.width}%` }}
                               title={`${stage.startDate} → ${stage.endDate || stage.startDate}`}
                             >
-                              <span className="goals-tl-bar__lbl">{stage.startDate} → {stage.endDate || stage.startDate}</span>
                             </div>
                           ) : <span className="goals-tl-row__unscheduled">{t('Unscheduled')}</span>}
                         </div>
