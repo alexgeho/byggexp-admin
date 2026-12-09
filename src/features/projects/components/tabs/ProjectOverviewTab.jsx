@@ -128,7 +128,6 @@ export default function ProjectOverviewTab({
     .filter((row) => row.status === 'invoiced')
     .reduce((sum, row) => sum + planRowAmount(row), 0);
   const planLeft = Math.max(0, planTotal - planBilled);
-  const nextMilestone = planRows.find((row) => row.status !== 'invoiced') || null;
 
   // Financial plan: expected (plan) vs actual so far vs projected final.
   // Planned labour is valued at the blended rate observed so far (actual labour
@@ -303,18 +302,15 @@ export default function ProjectOverviewTab({
               <strong>{formatMoney(planLeft, currency, { decimals: false })}</strong>
             </div>
           </div>
-          {nextMilestone ? (
-            <div className="project-miniplan__next">
-              <span className="project-miniplan__next-label">{t('Next')}</span>
-              <span className="project-miniplan__next-value">
-                {(nextMilestone.description || t('Milestone'))} · {formatMoney(planRowAmount(nextMilestone), currency, { decimals: false })}
-              </span>
-            </div>
-          ) : (
-            <div className="project-miniplan__next project-miniplan__next--done">
-              {t('All milestones invoiced')}
-            </div>
-          )}
+          {/* Every step with its amount (owner 09.12), not only the next one. */}
+          <div className="project-miniplan__list">
+            {planRows.map((row, i) => (
+              <div key={row._id || i} className={`project-miniplan__row${row.status === 'invoiced' ? ' is-done' : ''}`}>
+                <span>{row.status === 'invoiced' ? '✓ ' : ''}{row.description || t('Milestone')}</span>
+                <strong>{formatMoney(planRowAmount(row), currency, { decimals: false })}</strong>
+              </div>
+            ))}
+          </div>
           <LinkButton onClick={() => onNavigateTab?.('payment-plan')}>
             {t('Open payment plan')} →
           </LinkButton>

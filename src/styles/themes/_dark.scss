@@ -473,6 +473,8 @@ $muted: #93a4bd;
   .project-miniplan__row strong { color: $text; }
   .project-miniplan__row--accent span { color: $text; }
   .project-miniplan__next-value { color: $text; }
+  .project-miniplan__list { background: rgba(255,255,255,.04); }
+  .project-miniplan__list .project-miniplan__row span { color: $text; }
   .project-minitasks__title { color: $text; }
   .project-finance__ratefoot strong { color: $text; }
   .project-finance__row-v { color: $text; }
