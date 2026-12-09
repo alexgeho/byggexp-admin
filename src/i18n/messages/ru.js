@@ -1640,6 +1640,7 @@ export const ru = {
   '{n} people': '{n} чел.',
   'Photos from the site': 'Фото с объекта',
   '{n} photos': '{n} фото',
+  'Planned invoice': 'Запланированная фактура',
   'Share schedule': 'Поделиться графиком',
   'For the client': 'Для клиента',
   'For the crew': 'Для строителей',

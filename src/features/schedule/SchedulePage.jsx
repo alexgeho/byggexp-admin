@@ -28,6 +28,8 @@ import Timeline, {
 import { IconButton, PeriodNav, Segmented } from '@/src/ui-kit';
 import { useAuthStore } from '@/src/store/authStore';
 import { useProjectStore } from '@/src/store/projectStore';
+import { usePaymentPlanStore } from '@/src/store/paymentPlanStore';
+import { formatAmount } from '@/src/utils/formatCurrency';
 import { useShiftStore } from '@/src/store/shiftStore';
 import { useTaskStore } from '@/src/store/taskStore';
 import { useSubcontractorStore } from '@/src/store/subcontractorStore';
@@ -67,6 +69,24 @@ export default function SchedulePage({ parentProjectId = null, onProjectClick = 
       .sort((a, b) => String(a.beginningDate || '').localeCompare(String(b.beginningDate || '')))
     : storeProjects), [embedded, storeProjects, parentProjectId]);
   const [mode, setMode] = useState(embedded ? 'projects' : 'employees');
+  // Inside an order: its payment plan, so a stage's invoice shows on its bar (owner 09.12).
+  const paymentPlans = usePaymentPlanStore((s) => s.plans);
+  useEffect(() => {
+    if (embedded) void usePaymentPlanStore.getState().fetchByProject(parentProjectId);
+  }, [embedded, parentProjectId]);
+  const invoiceByStage = useMemo(() => {
+    const m = new Map();
+    if (!embedded) return m;
+    paymentPlans
+      .filter((plan) => String(plan.projectId?._id || plan.projectId) === String(parentProjectId))
+      .forEach((plan) => (plan.rows || []).forEach((row) => {
+        if (!row.subProjectId) return;
+        const amount = Number(row.amount) || ((Number(row.percent) || 0) * (Number(plan.contractAmount) || 0)) / 100;
+        const prev = m.get(String(row.subProjectId)) || { amount: 0, invoiced: true };
+        m.set(String(row.subProjectId), { amount: prev.amount + amount, invoiced: prev.invoiced && row.status === 'invoiced' });
+      }));
+    return m;
+  }, [embedded, paymentPlans, parentProjectId]);
   // Period model mirrors Shifts: 2 weeks / Month / Custom, navigated by offset.
   const [periodMode, setPeriodMode] = useState('2w'); // '1w' | '2w' | 'month' | 'custom' — always opens on 2 weeks (owner, 12.11)
   // Open on the view the user picked last time (per browser).
@@ -656,6 +676,7 @@ export default function SchedulePage({ parentProjectId = null, onProjectClick = 
           group: projectId,
           title: project.name || 'Untitled project',
           subtitle: peopleLabel(project),
+          invoice: invoiceByStage.get(projectId) || null,
           start_time: dates.start,
           end_time: dates.end,
           canMove: false,
@@ -683,7 +704,7 @@ export default function SchedulePage({ parentProjectId = null, onProjectClick = 
     });
     const shown = new Set(shownEmployees.map((r) => String(r.id)));
     return [...assignmentBars, ...extra].filter((it) => shown.has(String(it.group)));
-  }, [mode, projects, assignmentBars, employeeRows, shownEmployees, periodRange, absentCells, hoursByCell, t, peopleLabel]);
+  }, [mode, projects, assignmentBars, employeeRows, shownEmployees, periodRange, absentCells, hoursByCell, t, peopleLabel, invoiceByStage]);
 
   // Week / 2 weeks = Google-Calendar view (hours on the left); Month / Custom = timeline (owner 12.11: back to Google view).
   const showCalendar = mode === 'employees' && (periodMode === '1w' || periodMode === '2w');
@@ -1039,6 +1060,11 @@ export default function SchedulePage({ parentProjectId = null, onProjectClick = 
         ) : null}
         <div className="schedule-page__task-content" style={{ maxHeight: itemContext.dimensions.height }}>
           <span className="schedule-page__task-title">{item.title}</span>
+          {item.invoice ? (
+            <span className={`schedule-page__task-invoice${item.invoice.invoiced ? ' is-invoiced' : ''}`} title={item.invoice.invoiced ? t('Invoiced') : t('Planned invoice')}>
+              {item.invoice.invoiced ? '✓ ' : ''}{formatAmount(Math.round(item.invoice.amount))} kr
+            </span>
+          ) : null}
           <span className="schedule-page__task-subtitle">{item.subtitle}</span>
         </div>
       </div>

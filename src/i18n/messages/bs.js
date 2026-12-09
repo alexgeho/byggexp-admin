@@ -1538,6 +1538,7 @@ export const bs = {
   '{n} people': '{n} os.',
   'Photos from the site': 'Fotografije s gradilišta',
   '{n} photos': '{n} fotografija',
+  'Planned invoice': 'Planirana faktura',
   'Share schedule': 'Podijeli raspored',
   'For the client': 'Za klijenta',
   'For the crew': 'Za radnike',

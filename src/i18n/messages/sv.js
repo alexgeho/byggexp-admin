@@ -1664,6 +1664,7 @@ export const sv = {
   '{n} people': '{n} pers.',
   'Photos from the site': 'Foton från bygget',
   '{n} photos': '{n} foton',
+  'Planned invoice': 'Planerad faktura',
   'Share schedule': 'Dela tidplan',
   'For the client': 'Till kunden',
   'For the crew': 'Till personalen',

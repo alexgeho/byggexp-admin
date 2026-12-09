@@ -1663,6 +1663,7 @@ export const nb = {
   '{n} people': '{n} pers.',
   'Photos from the site': 'Bilder fra byggeplassen',
   '{n} photos': '{n} bilder',
+  'Planned invoice': 'Planlagt faktura',
   'Share schedule': 'Del fremdriftsplan',
   'For the client': 'Til kunden',
   'For the crew': 'Til mannskapet',

@@ -1550,6 +1550,7 @@ export const fi = {
   '{n} people': '{n} hlö',
   'Photos from the site': 'Kuvat työmaalta',
   '{n} photos': '{n} kuvaa',
+  'Planned invoice': 'Suunniteltu lasku',
   'Share schedule': 'Jaa aikataulu',
   'For the client': 'Asiakkaalle',
   'For the crew': 'Työntekijöille',

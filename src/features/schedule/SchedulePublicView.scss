@@ -77,6 +77,14 @@
   transform: translateY(-50%);
 }
 
+.plan-pub__invoice {
+  margin-left: 8px;
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.3);
+  font-size: 11px;
+}
+
 @media (max-width: 600px) {
   .plan-pub__grid { grid-template-columns: 150px calc(var(--days) * var(--day)); }
 }

@@ -6,8 +6,7 @@ import StatIcon from '@/src/shared/components/StatIcon';
 import { formatClientName } from '@/src/utils/clientName';
 import { useShiftStore } from '@/src/store/shiftStore';
 import { usePaymentPlanStore } from '@/src/store/paymentPlanStore';
-import { useProjectStore } from '@/src/store/projectStore';
-import { useAuthStore } from '@/src/store/authStore';
+import useOrderStages from '@/src/features/projects/hooks/useOrderStages';
 import { getEntityId } from '@/src/utils/entityId';
 import { formatAmount, formatMoney } from '@/src/utils/formatCurrency';
 import { useCompanyCurrency } from '@/src/hooks/useActiveCompany';
@@ -39,25 +38,8 @@ export default function ProjectOverviewTab({
   const { shifts, fetchAllAccessible } = useShiftStore();
   const { plans: paymentPlans, fetchByProject: fetchPaymentPlan } = usePaymentPlanStore();
   // Sub-orders' people count in «Total workers» too (owner 09.12).
-  const storeProjects = useProjectStore((s) => s.projects);
-  const user = useAuthStore((s) => s.user);
-  // Opened straight on an order the store may hold no other orders yet: load them once.
-  useEffect(() => {
-    const store = useProjectStore.getState();
-    if (store.projects.some((p) => p.parentProjectId)) return;
-    if (user?.role === 'superadmin') void store.fetchAll();
-    else if (user?.companyId) void store.fetchByCompany(user.companyId);
-    else void store.fetchMy();
-  }, [user?.role, user?.companyId]);
-  const subIds = useMemo(
-    () => storeProjects
-      .filter((p) => {
-        const parent = p.parentProjectId && typeof p.parentProjectId === 'object' ? getEntityId(p.parentProjectId) : p.parentProjectId;
-        return parent && String(parent) === String(projectId);
-      })
-      .map((p) => String(getEntityId(p))),
-    [storeProjects, projectId],
-  );
+  const stages = useOrderStages(projectId);
+  const subIds = useMemo(() => stages.map((p) => String(getEntityId(p))), [stages]);
   const { invoicedTotal, supplierCost, orderedMaterialCost, expenseCost, approvedAta, laborCost, teamCount } = useProjectOverviewData(projectId, subIds);
 
   useEffect(() => {

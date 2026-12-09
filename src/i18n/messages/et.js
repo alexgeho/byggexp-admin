@@ -1537,6 +1537,7 @@ export const et = {
   '{n} people': '{n} in.',
   'Photos from the site': 'Fotod objektilt',
   '{n} photos': '{n} fotot',
+  'Planned invoice': 'Planeeritud arve',
   'Share schedule': 'Jaga ajakava',
   'For the client': 'Kliendile',
   'For the crew': 'Töötajatele',

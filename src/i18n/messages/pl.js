@@ -1550,6 +1550,7 @@ export const pl = {
   '{n} people': '{n} os.',
   'Photos from the site': 'Zdjęcia z budowy',
   '{n} photos': '{n} zdjęć',
+  'Planned invoice': 'Planowana faktura',
   'Share schedule': 'Udostępnij harmonogram',
   'For the client': 'Dla klienta',
   'For the crew': 'Dla ekipy',

@@ -1550,6 +1550,7 @@ export const uk = {
   '{n} people': '{n} ос.',
   'Photos from the site': 'Фото з об\'єкта',
   '{n} photos': '{n} фото',
+  'Planned invoice': 'Запланований рахунок',
   'Share schedule': 'Поділитися графіком',
   'For the client': 'Для клієнта',
   'For the crew': 'Для будівельників',

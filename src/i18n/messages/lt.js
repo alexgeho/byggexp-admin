@@ -1537,6 +1537,7 @@ export const lt = {
   '{n} people': '{n} žm.',
   'Photos from the site': 'Nuotraukos iš objekto',
   '{n} photos': '{n} nuotr.',
+  'Planned invoice': 'Planuojama sąskaita',
   'Share schedule': 'Dalintis grafiku',
   'For the client': 'Klientui',
   'For the crew': 'Darbuotojams',

@@ -1537,6 +1537,7 @@ export const lv = {
   '{n} people': '{n} cilv.',
   'Photos from the site': 'Foto no objekta',
   '{n} photos': '{n} foto',
+  'Planned invoice': 'Plānotais rēķins',
   'Share schedule': 'Kopīgot grafiku',
   'For the client': 'Klientam',
   'For the crew': 'Darbiniekiem',
