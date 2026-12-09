@@ -1171,7 +1171,7 @@ export default function SchedulePage({ parentProjectId = null, onProjectClick = 
           {/* Same people column as in Månad: header cell level with the date header, list below (owner 12.11). */}
           <div className="schedule-cal-people__title">
             <span className="schedule-corner__month">{monthLabel}</span>
-            <span>{`${t('Staff')} (${employeeRows.length})`}</span>
+            <span className="schedule-corner__count">{`${t('Staff')} (${employeeRows.length})`}</span>
           </div>
           {employeeRows.map((r) => {
             const id = String(r.id);
@@ -1235,7 +1235,7 @@ export default function SchedulePage({ parentProjectId = null, onProjectClick = 
                   {({ getRootProps }) => (
                     <div {...getRootProps({ className: 'schedule-page__sidebar-header' })}>
                       <span className="schedule-corner__month">{monthLabel}</span>
-                      <span>{`${mode === 'employees' ? t('Staff') : embedded ? t('Sub-projects') : t('Projects')} (${groups.length})`}</span>
+                      <span className="schedule-corner__count">{`${mode === 'employees' ? t('Staff') : embedded ? t('Sub-projects') : t('Projects')} (${groups.length})`}</span>
                     </div>
                   )}
                 </SidebarHeader>

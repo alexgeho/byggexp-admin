@@ -741,6 +741,9 @@
 .schedule-page .schedule-cal-people__row:hover { background: transparent; }
 
 /* Corner of Planering (timeline and calendar): month + year on top, «Personal (N)» below (owner 12.11). */
+/* «Sub-orders (3)» / «Orders (N)» / «Staff (N)» in the corner: grey, like the dates under the names (owner 09.12). */
+.schedule-page .schedule-corner__count,
+.schedule-page .react-calendar-timeline .rct-header-root > div:first-child span.schedule-corner__count { font-size: 13px; font-weight: 400; color: rgba(5, 45, 80, 0.68); }
 .schedule-page .schedule-corner__month,
 .schedule-page .react-calendar-timeline .rct-header-root > div:first-child span.schedule-corner__month { font-size: 12px; font-weight: 700; color: rgba(5, 45, 80, 0.66); text-transform: capitalize; }
 
