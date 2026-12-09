@@ -1537,6 +1537,7 @@ export const lv = {
   '{n} people': '{n} cilv.',
   'Photos from the site': 'Foto no objekta',
   '{n} photos': '{n} foto',
+  'Sum of the stages’ budgets': 'Posmu budžetu summa',
   'Stage delays': 'Posmu kavējumi',
   'working days': 'darba d.',
   'Delays total': 'Kavējumi kopā',

@@ -1663,6 +1663,7 @@ export const nb = {
   '{n} people': '{n} pers.',
   'Photos from the site': 'Bilder fra byggeplassen',
   '{n} photos': '{n} bilder',
+  'Sum of the stages’ budgets': 'Summen av etappenes budsjetter',
   'Stage delays': 'Forsinkelser per etappe',
   'working days': 'arbeidsdager',
   'Delays total': 'Forsinkelser totalt',

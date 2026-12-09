@@ -23,6 +23,7 @@ import LocationSelectButton from '@/src/features/projects/components/LocationSel
 import WizardStepBar from '@/src/shared/components/WizardStepBar';
 import { STATUS_OPTIONS, clientOptionLabel, normalizeAmount } from '@/src/features/projects/components/projectFormUtils';
 import { DATE_PLACEMENTS } from '@/src/shared/components/DateInput';
+import useOrderStages from '@/src/features/projects/hooks/useOrderStages';
 
 // Create is a short guided wizard (mirrors add-employee / add-client): the
 // basics first, then who works it, then schedule & money. Edit stays a single
@@ -67,6 +68,9 @@ export default function ProjectCreateForm({ onClose, projectToEdit = null, showS
   // A sub-project works at its parent's address (owner 09.12): no address
   // field, so a wrong one can't be picked; the parent's place is kept as is.
   const isSub = Boolean(defaults?.parentProjectId || projectToEdit?.parentProjectId);
+  // An order with stages: its budget is the sum of the stages' budgets (owner 09.12).
+  const editStages = useOrderStages(isSub ? null : (projectToEdit?._id || projectToEdit?.id || null));
+  const budgetFromStages = editStages.length > 0;
   const [toPickerOpen, setToPickerOpen] = useState(false);
   const [clientModalOpen, setClientModalOpen] = useState(false);
   const [userModalOpen, setUserModalOpen] = useState(false);
@@ -670,8 +674,12 @@ export default function ProjectCreateForm({ onClose, projectToEdit = null, showS
         <section className="admin-modal-form__section">
           <h3 className="admin-modal-form__section-title">{t('Budget & resources')}</h3>
           <div className="admin-modal-form__grid">
-            <Field name="budget" label={t('Total budget (SEK)')}>
-              <AmountInput min={0} controls={false} placeholder="0" />
+            <Field
+              name="budget"
+              label={t('Total budget (SEK)')}
+              extra={budgetFromStages ? t('Sum of the stages’ budgets') : undefined}
+            >
+              <AmountInput min={0} controls={false} placeholder="0" disabled={budgetFromStages} />
             </Field>
 
             <Field name="plannedHours" label={t('Planned hours')}>

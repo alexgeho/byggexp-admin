@@ -1550,6 +1550,7 @@ export const pl = {
   '{n} people': '{n} os.',
   'Photos from the site': 'Zdjęcia z budowy',
   '{n} photos': '{n} zdjęć',
+  'Sum of the stages’ budgets': 'Suma budżetów etapów',
   'Stage delays': 'Opóźnienia etapów',
   'working days': 'dni rob.',
   'Delays total': 'Opóźnienia razem',

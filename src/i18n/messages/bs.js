@@ -1538,6 +1538,7 @@ export const bs = {
   '{n} people': '{n} os.',
   'Photos from the site': 'Fotografije s gradilišta',
   '{n} photos': '{n} fotografija',
+  'Sum of the stages’ budgets': 'Zbir budžeta faza',
   'Stage delays': 'Kašnjenja faza',
   'working days': 'radnih dana',
   'Delays total': 'Kašnjenja ukupno',

@@ -1664,6 +1664,7 @@ export const sv = {
   '{n} people': '{n} pers.',
   'Photos from the site': 'Foton från bygget',
   '{n} photos': '{n} foton',
+  'Sum of the stages’ budgets': 'Summan av etappernas budgetar',
   'Stage delays': 'Förseningar per etapp',
   'working days': 'arbetsdagar',
   'Delays total': 'Förseningar totalt',

@@ -1550,6 +1550,7 @@ export const fi = {
   '{n} people': '{n} hlö',
   'Photos from the site': 'Kuvat työmaalta',
   '{n} photos': '{n} kuvaa',
+  'Sum of the stages’ budgets': 'Vaiheiden budjettien summa',
   'Stage delays': 'Vaiheiden viivästykset',
   'working days': 'työpäivää',
   'Delays total': 'Viivästykset yhteensä',

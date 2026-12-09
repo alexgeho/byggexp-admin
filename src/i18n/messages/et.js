@@ -1537,6 +1537,7 @@ export const et = {
   '{n} people': '{n} in.',
   'Photos from the site': 'Fotod objektilt',
   '{n} photos': '{n} fotot',
+  'Sum of the stages’ budgets': 'Etappide eelarvete summa',
   'Stage delays': 'Etappide hilinemised',
   'working days': 'tööpäeva',
   'Delays total': 'Hilinemised kokku',

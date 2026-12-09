@@ -1550,6 +1550,7 @@ export const uk = {
   '{n} people': '{n} ос.',
   'Photos from the site': 'Фото з об\'єкта',
   '{n} photos': '{n} фото',
+  'Sum of the stages’ budgets': 'Сума бюджетів етапів',
   'Stage delays': 'Затримки етапів',
   'working days': 'роб. дн.',
   'Delays total': 'Затримки разом',

@@ -1537,6 +1537,7 @@ export const lt = {
   '{n} people': '{n} žm.',
   'Photos from the site': 'Nuotraukos iš objekto',
   '{n} photos': '{n} nuotr.',
+  'Sum of the stages’ budgets': 'Etapų biudžetų suma',
   'Stage delays': 'Etapų vėlavimai',
   'working days': 'darbo d.',
   'Delays total': 'Vėlavimai iš viso',
