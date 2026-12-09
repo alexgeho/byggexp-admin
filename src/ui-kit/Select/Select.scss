@@ -114,6 +114,18 @@
   min-height: calc(#{tokens.$select-height} - 2px);
 }
 
+// Picked people: white chips with a 6px gap between them, as before (owner 09.12).
+.ui-select.ant-select-multiple .ant-select-content {
+  flex-wrap: wrap;
+  gap: 4px 6px;
+}
+
+.ui-select.ant-select-multiple .ant-select-content-item .ant-select-selection-item {
+  margin: 0;
+  border: 0;
+  background: transparent;
+}
+
 .ui-select.ant-select-multiple .ant-select-content-item {
   border: 1px solid tokens.$color-field-border;
   border-radius: 6px;
