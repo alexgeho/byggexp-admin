@@ -53,6 +53,7 @@ export default function ProjectFinanceTab({ project, projectId, onRefresh, onNav
 
   const [costRate, setCostRate] = useState(num(project?.costRatePerHour));
   const [billRate, setBillRate] = useState(num(project?.billRatePerHour));
+  const [budget, setBudget] = useState(num(project?.budget));
   const [saving, setSaving] = useState(false);
 
   useEffect(() => { if (projectId) fetchAllAccessible({ projectId }); }, [fetchAllAccessible, projectId]);
@@ -61,6 +62,8 @@ export default function ProjectFinanceTab({ project, projectId, onRefresh, onNav
     setCostRate(num(project?.costRatePerHour));
     setBillRate(num(project?.billRatePerHour));
   }, [project?.costRatePerHour, project?.billRatePerHour]);
+
+  useEffect(() => { setBudget(num(project?.budget)); }, [project?.budget]);
 
   useEffect(() => {
     if (!projectId) return undefined;
@@ -111,12 +114,16 @@ export default function ProjectFinanceTab({ project, projectId, onRefresh, onNav
   const delays = useMemo(() => stageDelays(stages, costRate), [stages, costRate]);
   const delayTotal = delays.reduce((sum, d) => sum + d.cost, 0);
 
+  const budgetFromStages = !project?.parentProjectId && stages.length > 0;
+
   const saveRates = async () => {
     setSaving(true);
     try {
       await apiClient.put(`/projects/${projectId}`, {
         costRatePerHour: num(costRate),
         billRatePerHour: num(billRate),
+        // Budget is edited here too (owner 09.12); an order with stages sums them.
+        ...(budgetFromStages ? {} : { budget: num(budget) }),
       });
       message.success(t('Rates saved'));
       onRefresh?.();
@@ -130,8 +137,23 @@ export default function ProjectFinanceTab({ project, projectId, onRefresh, onNav
   return (
     <div className="project-finance">
       <div className="project-finance__top">
-        <Card className="dashboard-section-card" title={t('Hourly rates')}>
+        <Card className="dashboard-section-card" title={`${t('Budget')} · ${t('Hourly rates')}`}>
           <div className="project-finance__rates">
+            <label className="project-finance__rate project-finance__rate--wide">
+              <span>{t('Budget')}{budgetFromStages ? <em> {t('Sum of the stages’ budgets')}</em> : null}</span>
+              <InputNumber
+                min={0}
+                controls={false}
+                value={budget}
+                onChange={setBudget}
+                onFocus={(e) => e.target.select()}
+                disabled={budgetFromStages}
+                formatter={(v) => String(v ?? '').replace(/\B(?=(\d{3})+(?!\d))/g, ' ')}
+                parser={(v) => String(v ?? '').replace(/\s/g, '')}
+                addonAfter="kr"
+                style={{ width: '100%' }}
+              />
+            </label>
             <label className="project-finance__rate project-finance__rate--cost">
               <span>{t('Cost rate / hour')} <em>{t('(självkostnad)')}</em></span>
               <InputNumber min={0} controls={false} value={costRate} onChange={setCostRate} addonAfter="kr" style={{ width: '100%' }} />
