@@ -79,7 +79,6 @@ export default function SchedulePublicView() {
                   </div>
                   <div className="plan-pub__muted">{s.beginningDate && s.endDate ? formatAdminDateRange(s.beginningDate, s.endDate, ' – ') : ''}</div>
                   {show.names && s.people?.length ? <div className="plan-pub__muted plan-pub__names">{s.people.join(', ')}</div> : null}
-                  {show.budget && s.budget ? <div className="plan-pub__muted">{t('Budget')}: {formatAmount(s.budget)} kr</div> : null}
                 </div>
                 <div className="plan-pub__track">
                   {range.weeks.map((w) => <span key={w.format('YYYY-MM-DD')} className="plan-pub__line" style={{ left: x(w) }} />)}
@@ -94,6 +93,9 @@ export default function SchedulePublicView() {
                       }}
                     >
                       {s.name}
+                      {show.budget && s.budget ? (
+                        <span className="plan-pub__invoice">{t('Budget')} {formatAmount(s.budget, { decimals: false })} kr</span>
+                      ) : null}
                       {show.invoices && s.invoices?.length ? (
                         <span className="plan-pub__invoice">
                           {s.invoices.every((inv) => inv.status === 'invoiced') ? '✓ ' : ''}
