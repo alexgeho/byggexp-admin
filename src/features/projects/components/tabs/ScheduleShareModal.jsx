@@ -55,7 +55,7 @@ export default function ScheduleShareModal({ projectId, open, onClose }) {
       open={open}
       onCancel={onClose}
       footer={<Button variant="primary" onClick={onClose}>{t('Done')}</Button>}
-      width={640}
+      width={700}
       destroyOnHidden
     >
       <div className="schedule-share">
