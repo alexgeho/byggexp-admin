@@ -251,7 +251,6 @@ export default function ProjectDetailPage() {
     <div className="project-detail-page">
       <ProjectDetailHeader
         project={currentProject}
-        owner={owner}
         manager={manager}
       />
 

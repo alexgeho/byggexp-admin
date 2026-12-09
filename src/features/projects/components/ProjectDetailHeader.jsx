@@ -2,7 +2,6 @@ import { Avatar } from 'antd';
 import {
   CalendarOutlined,
   EnvironmentOutlined,
-  UserOutlined,
 } from '@ant-design/icons';
 import StatusTag from '@/src/shared/components/StatusTag';
 import {
@@ -26,11 +25,9 @@ const resolveAvatarUrl = (url) => {
 
 export default function ProjectDetailHeader({
   project,
-  owner,
   manager,
 }) {
   const t = useT();
-  const ownerPerson = owner || resolveProjectPerson(project?.ownerId);
   const managerPerson = manager || resolveProjectPerson(project?.projectManagerId);
   const dateRange = formatProjectDateRange(project?.beginningDate, project?.endDate);
   const managerAvatarUrl = resolveAvatarUrl(managerPerson?.avatarUrl);
@@ -57,13 +54,7 @@ export default function ProjectDetailHeader({
           </div>
         ) : null}
 
-        {ownerPerson?.name ? (
-          <div className="project-detail-header__meta-item">
-            <UserOutlined className="project-detail-header__meta-icon" />
-            <span>{t('Owner')}: {ownerPerson.name}</span>
-          </div>
-        ) : null}
-
+        {/* No «Owner: …» in the header (owner 09.12: «это не надо»). */}
         {managerPerson?.name ? (
           <div className="project-detail-header__meta-item project-detail-header__meta-item--manager">
             <span>{t('Project manager')}:</span>
