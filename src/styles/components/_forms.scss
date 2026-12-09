@@ -202,20 +202,16 @@
   inset-inline-end: 0;
 }
 
-.admin-create-form .ant-select-multiple .ant-select-selection-wrap,
-.admin-modal-form .ant-select-multiple .ant-select-selection-wrap {
+.admin-create-form .ant-select-multiple .ant-select-selection-wrap {
   padding-block: 4px;
   padding-inline-end: 24px;
 }
 
-.admin-create-form .ant-select-multiple .ant-select-selection-overflow,
-.admin-modal-form .ant-select-multiple .ant-select-selection-overflow {
+.admin-create-form .ant-select-multiple .ant-select-selection-overflow {
   gap: 6px;
 }
 
-// Same light-blue chips in every form, modal forms included (owner 09.12).
-.admin-create-form .ant-select-multiple .ant-select-selection-item,
-.admin-modal-form .ant-select-multiple .ant-select-selection-item {
+.admin-create-form .ant-select-multiple .ant-select-selection-item {
   height: 28px;
   margin: 0;
   padding: 0 10px;
@@ -228,8 +224,7 @@
   font-weight: 500;
 }
 
-.admin-create-form .ant-select-multiple .ant-select-selection-item-remove,
-.admin-modal-form .ant-select-multiple .ant-select-selection-item-remove {
+.admin-create-form .ant-select-multiple .ant-select-selection-item-remove {
   color: #052d50;
 }
 
