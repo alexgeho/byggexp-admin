@@ -93,7 +93,7 @@ export default function SchedulePublicView() {
                       }}
                     >
                       {s.name}
-                      {show.budget && s.budget ? (
+                      {show.budget && s.budget && !(show.invoices && s.invoices?.length) ? (
                         <span className="plan-pub__invoice">{t('Budget')} {formatAmount(s.budget, { decimals: false })} kr</span>
                       ) : null}
                       {show.invoices && s.invoices?.length ? (

@@ -787,3 +787,6 @@
   text-transform: capitalize;
   color: rgba(5, 45, 80, 0.66);
 }
+
+// Pills on a bar keep their full text; the people count gives way first (owner 09.12).
+.schedule-page__task-invoice { flex: 0 0 auto; }

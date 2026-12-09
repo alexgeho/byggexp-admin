@@ -17,18 +17,19 @@ export const ZOOM_OUT_FACTOR = 1 / ZOOM_IN_FACTOR;
 // colour; all cool-toned — cool pink, cool yellow (olive-lime), raspberry are fine,
 // no warm orange. Ordered so neighbours differ most. Dark enough for white text.
 export const EVENT_COLORS = [
-  '#2f6fd0', // blue
-  '#c2408f', // cool pink / magenta
-  '#1f9e6e', // emerald
-  '#6d4fe0', // violet
-  '#8f9a1a', // cool yellow (olive-lime)
-  '#0e9fb3', // cyan
-  '#c43d6b', // raspberry
-  '#4b5bd6', // indigo
-  '#0b7f99', // petrol
-  '#b04fc4', // orchid
-  '#5e8f2e', // cool green
-  '#7a6a9e', // slate lavender
+  // Same hues, a shade colder (owner 09.12).
+  '#2a63c4', // blue
+  '#9f4a9c', // magenta, colder
+  '#16907e', // emerald → teal-green
+  '#5a52d4', // violet
+  '#4f8a6c', // olive → sage
+  '#1192b4', // cyan
+  '#9a4a80', // raspberry, colder
+  '#4557c6', // indigo
+  '#0e7196', // petrol
+  '#8a56bd', // orchid
+  '#3c8763', // green, colder
+  '#646f9e', // slate lavender
 ];
 
 // All day keys (YYYY-MM-DD) in an inclusive range.

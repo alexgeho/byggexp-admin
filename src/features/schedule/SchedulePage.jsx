@@ -685,8 +685,6 @@ export default function SchedulePage({ parentProjectId = null, onProjectClick = 
           title: project.name || 'Untitled project',
           subtitle: peopleLabel(project),
           people: peopleNames(project),
-          // The stage's own budget (owner 09.12: set in the stage form, seen on its bar).
-          budget: embedded ? Number(project.budget) || 0 : 0,
           invoice: invoiceByStage.get(projectId) || null,
           start_time: dates.start,
           end_time: dates.end,
@@ -715,7 +713,7 @@ export default function SchedulePage({ parentProjectId = null, onProjectClick = 
     });
     const shown = new Set(shownEmployees.map((r) => String(r.id)));
     return [...assignmentBars, ...extra].filter((it) => shown.has(String(it.group)));
-  }, [mode, projects, assignmentBars, employeeRows, shownEmployees, periodRange, absentCells, hoursByCell, t, peopleLabel, invoiceByStage, peopleNames, embedded]);
+  }, [mode, projects, assignmentBars, employeeRows, shownEmployees, periodRange, absentCells, hoursByCell, t, peopleLabel, invoiceByStage, peopleNames]);
 
   // Week / 2 weeks = Google-Calendar view (hours on the left); Month / Custom = timeline (owner 12.11: back to Google view).
   const showCalendar = mode === 'employees' && (periodMode === '1w' || periodMode === '2w');
@@ -1055,6 +1053,10 @@ export default function SchedulePage({ parentProjectId = null, onProjectClick = 
     } : {};
     const isCopySource = !!item.meta?.ids && item.meta.ids.some((x) => copyIds.has(String(x)));
     if (item.people?.length) delete itemProps.title;
+    // A picked bar keeps its own colour (the timeline's default turns it yellow — owner 09.12).
+    if (itemContext.selected && item.color) {
+      itemProps.style = { ...itemProps.style, background: item.color, backgroundColor: item.color, borderColor: item.color, color: '#fff' };
+    }
     return (
       <PeopleTip key={key} names={item.people}>
       <div {...itemProps} {...moveProps} className={`${itemProps.className || ''}${isCopySource ? ' is-copy-source' : ''}`}>
@@ -1073,11 +1075,6 @@ export default function SchedulePage({ parentProjectId = null, onProjectClick = 
         ) : null}
         <div className="schedule-page__task-content" style={{ maxHeight: itemContext.dimensions.height }}>
           <span className="schedule-page__task-title">{item.title}</span>
-          {item.budget ? (
-            <span className="schedule-page__task-invoice" title={t('Budget')}>
-              {t('Budget')} {formatAmount(item.budget, { decimals: false })} kr
-            </span>
-          ) : null}
           {item.invoice ? (
             <span className={`schedule-page__task-invoice${item.invoice.invoiced ? ' is-invoiced' : ''}`} title={item.invoice.invoiced ? t('Invoiced') : t('Planned invoice')}>
               {item.invoice.invoiced ? '✓ ' : ''}{formatAmount(item.invoice.amount, { decimals: false })} kr
