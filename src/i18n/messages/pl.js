@@ -1547,6 +1547,7 @@ export const pl = {
   'Split': 'Podziel',
   'N': 'N',
   'Add stage': 'Dodaj etap',
+  '{n} people': '{n} os.',
   'Sub-projects': 'Podprojekty',
   'Sub-project': 'Podprojekt',
   'Move': 'Przesuń',

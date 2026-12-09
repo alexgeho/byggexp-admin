@@ -1547,6 +1547,7 @@ export const fi = {
   'Split': 'Jaa',
   'N': 'N',
   'Add stage': 'Lisää vaihe',
+  '{n} people': '{n} hlö',
   'Sub-projects': 'Osaprojektit',
   'Sub-project': 'Osaprojekti',
   'Move': 'Siirrä',

@@ -1534,6 +1534,7 @@ export const lt = {
   'Split': 'Padalyti',
   'N': 'N',
   'Add stage': 'Pridėti etapą',
+  '{n} people': '{n} žm.',
   'Sub-projects': 'Subprojektai',
   'Sub-project': 'Subprojektas',
   'Move': 'Perkelti',

@@ -1637,6 +1637,7 @@ export const ru = {
   'Split': 'Разделить',
   'N': 'N',
   'Add stage': 'Добавить этап',
+  '{n} people': '{n} чел.',
   'Sub-projects': 'Подзаказы',
   'Sub-project': 'Подзаказ',
   'Move': 'Сдвинуть',

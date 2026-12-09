@@ -1534,6 +1534,7 @@ export const et = {
   'Split': 'Jaga',
   'N': 'N',
   'Add stage': 'Lisa etapp',
+  '{n} people': '{n} in.',
   'Sub-projects': 'Alamprojektid',
   'Sub-project': 'Alamprojekt',
   'Move': 'Nihuta',

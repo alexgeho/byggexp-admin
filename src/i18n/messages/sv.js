@@ -1661,6 +1661,7 @@ export const sv = {
   'Split': 'Dela',
   'N': 'N',
   'Add stage': 'Lägg till etapp',
+  '{n} people': '{n} pers.',
   'Sub-projects': 'Delprojekt',
   'Sub-project': 'Delprojekt',
   'Move': 'Flytta',

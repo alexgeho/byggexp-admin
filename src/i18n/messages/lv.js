@@ -1534,6 +1534,7 @@ export const lv = {
   'Split': 'Sadalīt',
   'N': 'N',
   'Add stage': 'Pievienot posmu',
+  '{n} people': '{n} cilv.',
   'Sub-projects': 'Apakšprojekti',
   'Sub-project': 'Apakšprojekts',
   'Move': 'Pārbīdīt',

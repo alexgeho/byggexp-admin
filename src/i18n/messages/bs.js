@@ -1535,6 +1535,7 @@ export const bs = {
   'Split': 'Podijeli',
   'N': 'N',
   'Add stage': 'Dodaj etapu',
+  '{n} people': '{n} os.',
   'Sub-projects': 'Podprojekti',
   'Sub-project': 'Podprojekt',
   'Move': 'Pomjeri',

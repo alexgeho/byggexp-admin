@@ -1660,6 +1660,7 @@ export const nb = {
   'Split': 'Del',
   'N': 'N',
   'Add stage': 'Legg til etappe',
+  '{n} people': '{n} pers.',
   'Sub-projects': 'Delprosjekter',
   'Sub-project': 'Delprosjekt',
   'Move': 'Flytt',

@@ -1547,6 +1547,7 @@ export const uk = {
   'Split': 'Розділити',
   'N': 'N',
   'Add stage': 'Додати етап',
+  '{n} people': '{n} ос.',
   'Sub-projects': 'Підзамовлення',
   'Sub-project': 'Підзамовлення',
   'Move': 'Зсунути',

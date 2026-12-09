@@ -319,6 +319,12 @@ export default function SchedulePage({ parentProjectId = null, onProjectClick = 
     }, {});
   }, [users]);
 
+  // «3 pers.» — the order's team: workers and project admins.
+  const peopleLabel = useCallback((project) => {
+    const n = new Set([...(project?.workers || []), ...(project?.projectAdmins || [])].map(normalizeId).filter(Boolean)).size;
+    return t('{n} people').replace('{n}', n);
+  }, [t]);
+
   const projectRows = useMemo(() => {
     return projects.map((project) => {
       const id = normalizeId(project);
@@ -328,12 +334,13 @@ export default function SchedulePage({ parentProjectId = null, onProjectClick = 
       return {
         id,
         title: project.name || 'Untitled project',
-        subtitle: project.status || project.location || 'Project',
+        // Orders show how many people work them, not the status (owner 09.12).
+        subtitle: peopleLabel(project),
         rangeLabel: formatAdminDateRange(startDate, endDate, ' - ') || '-',
         height: LINE_HEIGHT,
       };
     }).filter((group) => group.id);
-  }, [projects]);
+  }, [projects, peopleLabel]);
 
   const employeeRows = useMemo(() => {
     const workerIds = new Set();
@@ -650,7 +657,7 @@ export default function SchedulePage({ parentProjectId = null, onProjectClick = 
           id: `project-${projectId}`,
           group: projectId,
           title: project.name || 'Untitled project',
-          subtitle: project.location || project.status || 'Project',
+          subtitle: peopleLabel(project),
           start_time: dates.start,
           end_time: dates.end,
           canMove: false,
@@ -678,7 +685,7 @@ export default function SchedulePage({ parentProjectId = null, onProjectClick = 
     });
     const shown = new Set(shownEmployees.map((r) => String(r.id)));
     return [...assignmentBars, ...extra].filter((it) => shown.has(String(it.group)));
-  }, [mode, projects, assignmentBars, employeeRows, shownEmployees, periodRange, absentCells, hoursByCell, t]);
+  }, [mode, projects, assignmentBars, employeeRows, shownEmployees, periodRange, absentCells, hoursByCell, t, peopleLabel]);
 
   // Week / 2 weeks = Google-Calendar view (hours on the left); Month / Custom = timeline (owner 12.11: back to Google view).
   const showCalendar = mode === 'employees' && (periodMode === '1w' || periodMode === '2w');
