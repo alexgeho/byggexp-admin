@@ -489,10 +489,11 @@
   gap: 16px;
 }
 
-/* Toolbar above the overview grid holding the Customize control. */
+/* Toolbar above the overview grid holding the Customize control (and «Add
+   sub-order»): the button's bottom sits on the tab labels' text line (owner 09.12). */
 .project-overview-tab__toolbar {
   position: absolute;
-  top: -62px;
+  top: -72px;
   right: 0;
   z-index: 2;
   display: flex;
