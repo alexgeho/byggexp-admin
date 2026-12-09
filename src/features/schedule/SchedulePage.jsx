@@ -1061,9 +1061,12 @@ export default function SchedulePage({ parentProjectId = null, onProjectClick = 
         );
       })() : (
         <>
-          <span className="schedule-page__resource-name">{group.title}</span>
-          {/* Order dates next to the team size (owner 09.12). */}
-          <span className="schedule-page__resource-role">{[group.rangeLabel !== '-' ? group.rangeLabel : '', group.subtitle].filter(Boolean).join(' · ')}</span>
+          {/* Name with the team size on its line, the order's dates under it (owner 09.12). */}
+          <span className="schedule-page__resource-name">
+            {group.title}
+            <span className="schedule-page__resource-count">{group.subtitle}</span>
+          </span>
+          <span className="schedule-page__resource-role">{group.rangeLabel !== '-' ? group.rangeLabel : ''}</span>
         </>
       )}
     </div>

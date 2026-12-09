@@ -377,6 +377,13 @@
   white-space: nowrap;
 }
 
+.schedule-page__resource-count {
+  margin-left: 8px;
+  color: rgba(5, 45, 80, 0.68);
+  font-size: 13px;
+  font-weight: 400;
+}
+
 .schedule-page__resource-role {
   overflow: hidden;
   color: rgba(5, 45, 80, 0.68);
