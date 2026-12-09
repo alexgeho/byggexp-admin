@@ -311,7 +311,7 @@
 // grid separators. react-calendar-timeline renders the two header rows as the
 // two direct children of .rct-calendar-header (the cells carry no primary/
 // secondary class), so the line goes on the first (week) row's bottom edge.
-.schedule-page .react-calendar-timeline .rct-calendar-header > div:first-child {
+.schedule-page .react-calendar-timeline .rct-calendar-header > div:not(:last-child) {
   border-bottom: 1px solid rgba(185, 207, 225, 0.85);
 }
 
@@ -773,3 +773,11 @@
 .schedule-assign-option__row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .schedule-assign-option__row small { color: #687898; font-size: 12px; white-space: nowrap; }
 .schedule-assign-option--dim:not(.ant-select-item-option-selected) { opacity: 0.45; }
+
+// Month row of the timeline header: month name over its weeks (owner 09.12).
+.schedule-page .react-calendar-timeline .rct-calendar-header > div:first-child .rct-dateHeader {
+  justify-content: flex-start;
+  padding-left: 10px;
+  text-transform: capitalize;
+  color: rgba(5, 45, 80, 0.66);
+}

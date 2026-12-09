@@ -88,3 +88,16 @@
   outline: none;
   cursor: pointer;
 }
+
+// The date inside the From/To field is plain text, not a second boxed input
+// (owner 09.12: as before DateInput replaced the native date input).
+.gwh-datefield .ant-picker {
+  width: 112px !important;
+  height: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  cursor: pointer;
+}
+.gwh-datefield .ant-picker .ant-picker-suffix { margin-left: 6px; }

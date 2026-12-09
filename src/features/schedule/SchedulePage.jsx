@@ -1260,14 +1260,19 @@ export default function SchedulePage({ parentProjectId = null, onProjectClick = 
                 <SidebarHeader>
                   {({ getRootProps }) => (
                     <div {...getRootProps({ className: 'schedule-page__sidebar-header' })}>
-                      <span className="schedule-corner__month">{monthLabel}</span>
                       <span className="schedule-corner__count">{`${mode === 'employees' ? t('Staff') : embedded ? t('Sub-projects') : t('Projects')} (${groups.length})`}</span>
                     </div>
                   )}
                 </SidebarHeader>
+                {/* Month sits over its weeks in the timeline, not in the corner (owner 09.12). */}
+                <DateHeader
+                  unit="month"
+                  height={30}
+                  labelFormat={([startTime]) => new Date(startTime.valueOf()).toLocaleDateString(lang, { month: 'long', year: 'numeric' })}
+                />
                 <DateHeader
                   unit="week"
-                  height={34}
+                  height={30}
                   labelFormat={([startTime]) => `${t('Week')} ${getWeekNumber(new Date(startTime.valueOf()))}`}
                 />
                 <DateHeader
