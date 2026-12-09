@@ -790,3 +790,6 @@
 
 // Pills on a bar keep their full text; the people count gives way first (owner 09.12).
 .schedule-page__task-invoice { flex: 0 0 auto; }
+
+// PeopleTip: the head (stage budget) on top, a gap, then the names (owner 09.12).
+.people-tip__head { font-weight: 600; margin-bottom: 8px; }

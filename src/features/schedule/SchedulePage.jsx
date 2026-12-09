@@ -686,6 +686,7 @@ export default function SchedulePage({ parentProjectId = null, onProjectClick = 
           subtitle: peopleLabel(project),
           people: peopleNames(project),
           invoice: invoiceByStage.get(projectId) || null,
+          budget: embedded ? Number(project.budget) || 0 : 0,
           start_time: dates.start,
           end_time: dates.end,
           canMove: false,
@@ -713,7 +714,7 @@ export default function SchedulePage({ parentProjectId = null, onProjectClick = 
     });
     const shown = new Set(shownEmployees.map((r) => String(r.id)));
     return [...assignmentBars, ...extra].filter((it) => shown.has(String(it.group)));
-  }, [mode, projects, assignmentBars, employeeRows, shownEmployees, periodRange, absentCells, hoursByCell, t, peopleLabel, invoiceByStage, peopleNames]);
+  }, [mode, projects, assignmentBars, employeeRows, shownEmployees, periodRange, absentCells, hoursByCell, t, peopleLabel, invoiceByStage, peopleNames, embedded]);
 
   // Week / 2 weeks = Google-Calendar view (hours on the left); Month / Custom = timeline (owner 12.11: back to Google view).
   const showCalendar = mode === 'employees' && (periodMode === '1w' || periodMode === '2w');
@@ -1052,13 +1053,13 @@ export default function SchedulePage({ parentProjectId = null, onProjectClick = 
       onContextMenu: (e) => { e.preventDefault(); e.stopPropagation(); setMenu({ x: e.clientX, y: e.clientY, ids: item.meta.ids }); },
     } : {};
     const isCopySource = !!item.meta?.ids && item.meta.ids.some((x) => copyIds.has(String(x)));
-    if (item.people?.length) delete itemProps.title;
+    if (item.people?.length || item.budget) delete itemProps.title;
     // A picked bar keeps its own colour (the timeline's default turns it yellow — owner 09.12).
     if (itemContext.selected && item.color) {
       itemProps.style = { ...itemProps.style, background: item.color, backgroundColor: item.color, borderColor: item.color, color: '#fff' };
     }
     return (
-      <PeopleTip key={key} names={item.people}>
+      <PeopleTip key={key} names={item.people} head={item.budget ? `${t('Budget')} ${formatAmount(item.budget, { decimals: false })} kr` : null}>
       <div {...itemProps} {...moveProps} className={`${itemProps.className || ''}${isCopySource ? ' is-copy-source' : ''}`}>
         {item.meta?.ids && !copySrc ? (
           <span
