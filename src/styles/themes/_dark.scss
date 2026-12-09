@@ -318,6 +318,9 @@ $muted: #93a4bd;
   .ui-periodnav__center { color: $text; }
   .ui-periodnav__label:hover { background: #223049; }
   .ui-periodnav__label .anticon { color: $muted; }
+  .project-suborders__name { color: $text; }
+  .project-suborders__row { border-color: rgba(255,255,255,0.08); }
+  .project-suborders__row:hover { background: #223049; }
   .gwh-datefield,
   .gwh-date,
   .hours-date { color: $text; }

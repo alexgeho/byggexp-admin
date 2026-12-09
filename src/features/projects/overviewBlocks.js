@@ -4,6 +4,8 @@
 // by useBlockLayout (src/shared/components/blocks).
 export const OVERVIEW_BLOCKS = [
   { key: 'resources', title: 'Budget & resources', size: 'full' },
+  // Owner 09.12: the order's sub-orders seen straight from the overview.
+  { key: 'suborders', title: 'Sub-projects', size: 'full' },
   { key: 'paymentplan', title: 'Payment plan', size: 'half' },
   { key: 'taskdeadlines', title: 'Tasks & deadlines', size: 'half' },
   // Owner 07.12: «Tasks» duplicated «Tasks & deadlines» — removed.
