@@ -23,6 +23,7 @@ import ProjectExpensesTab from '@/src/features/projects/components/tabs/ProjectE
 import ProjectPaymentPlanTab from '@/src/features/projects/components/tabs/ProjectPaymentPlanTab';
 import ProjectPhotosTab from '@/src/features/projects/components/tabs/ProjectPhotosTab';
 import ProjectDocumentsTab from '@/src/features/projects/components/tabs/ProjectDocumentsTab';
+import ProjectSubprojectsTab from '@/src/features/projects/components/tabs/ProjectSubprojectsTab';
 import ProjectSettingsTab from '@/src/features/projects/components/tabs/ProjectSettingsTab';
 import ProjectMaterialTab from '@/src/features/materialOrders/ProjectMaterialTab';
 import ProjectDeviationsTab from '@/src/features/avvik/ProjectDeviationsTab';
@@ -33,7 +34,7 @@ import { resolveProjectPerson } from '@/src/features/projects/utils/projectDetai
 // a dropdown of their tabs, single-tab groups act as a direct tab. `labelKey`
 // is translated at render; `tabs` keys must match the tab item keys built below.
 const TAB_GROUPS = [
-  { key: 'general', labelKey: 'General', tabs: ['overview', 'team', 'tasks', 'avvik', 'goals'] },
+  { key: 'general', labelKey: 'General', tabs: ['overview', 'subprojects', 'team', 'tasks', 'avvik', 'goals'] },
   { key: 'economy', labelKey: 'Economy', tabs: ['finance', 'expenses', 'material', 'ata', 'payment-plan'] },
   { key: 'time', labelKey: 'Time & staff', tabs: ['shifts', 'personalliggare'] },
   { key: 'files', labelKey: 'Files', tabs: ['photos', 'documents'] },
@@ -153,6 +154,12 @@ export default function ProjectDetailPage() {
         label: t('Team'),
         children: <ProjectTeamTab projectId={id} onRefresh={refreshProject} />,
       },
+      // Sub-projects only on a top-level order (owner 09.12).
+      ...(!currentProject?.parentProjectId ? [{
+        key: 'subprojects',
+        label: t('Sub-projects'),
+        children: <ProjectSubprojectsTab project={currentProject} projectId={id} />,
+      }] : []),
       {
         key: 'tasks',
         label: t('Tasks'),
