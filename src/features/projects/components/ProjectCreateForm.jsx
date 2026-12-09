@@ -347,7 +347,7 @@ export default function ProjectCreateForm({ onClose, projectToEdit = null, showS
     .filter((item) => ['worker', 'projectAdmin'].includes(item.role) && getEntityId(item) !== myId)
     .map((item) => ({
       value: getEntityId(item),
-      label: item.role === 'projectAdmin' ? `${item.name} · ${t('Project admin')}` : item.name,
+      label: item.name,
     }));
 
   const userOptions = users.map((item) => ({
