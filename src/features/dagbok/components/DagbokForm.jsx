@@ -9,15 +9,26 @@ import { resolveToolPhotoUrl } from '@/src/utils/toolPhotos';
 import { useT } from '@/src/i18n/LanguageProvider';
 import { formatApiError } from '@/src/utils/formError';
 import DateInput from '@/src/shared/components/DateInput';
+import { fetchPrefill, mergePrefill } from '@/src/features/dagbok/dagbokApi';
+import { formatAdminDateTime } from '@/src/utils/formatDateTime';
+import '../Dagbok.scss';
 
 const today = () => new Date().toISOString().slice(0, 10);
 
+
+// «+ Ny order» in the project select — the order is created on save.
+const NEW_ORDER = '__new__';
 export default function DagbokForm({ onClose, entryToEdit = null, defaultProjectId = null }) {
   const [form] = Form.useForm();
   const t = useT();
   const [projects, setProjects] = useState([]);
   const [photos, setPhotos] = useState(entryToEdit?.photoUrls || []);
   const [uploading, setUploading] = useState(false);
+  const [signed, setSigned] = useState(entryToEdit?.signedAt ? entryToEdit : null);
+  const [signing, setSigning] = useState(false);
+  const canSign = user?.role && user.role !== 'worker';
+  const watchProject = Form.useWatch('projectId', form);
+  const watchDate = Form.useWatch('date', form);
   const create = useDagbokStore((s) => s.create);
   const update = useDagbokStore((s) => s.update);
   const user = useAuthStore((s) => s.user);
@@ -46,6 +57,37 @@ export default function DagbokForm({ onClose, entryToEdit = null, defaultProject
     setPhotos([]);
   }, [form, entryToEdit, defaultProjectId]);
 
+  // New day: who was on site (shifts) goes into the hidden crew fields, so the
+  // day and its PDF carry it without a field to fill (owner 08.12).
+  useEffect(() => {
+    if (entryToEdit || !watchProject || watchProject === NEW_ORDER || !watchDate) return undefined;
+    let alive = true;
+    fetchPrefill(watchProject, watchDate).then((data) => {
+      if (!alive || !data) return;
+      const patch = mergePrefill(form.getFieldsValue(['personnel', 'crewCount']), data);
+      if (Object.keys(patch).length) form.setFieldsValue(patch);
+    });
+    return () => { alive = false; };
+  }, [entryToEdit, watchProject, watchDate, form]);
+
+  const toggleSign = async () => {
+    setSigning(true);
+    try {
+      const id = getEntityId(entryToEdit);
+      const { data } = signed
+        ? await apiClient.delete(`/dagbok/${id}/sign`)
+        : await apiClient.post(`/dagbok/${id}/sign`);
+      setSigned(data?.signedAt ? data : null);
+      useDagbokStore.setState((st) => ({
+        entries: st.entries.map((e) => (getEntityId(e) === id ? data : e)),
+      }));
+    } catch (err) {
+      message.error(formatApiError(err, t('Could not save')));
+    } finally {
+      setSigning(false);
+    }
+  };
+
   const uploadPhoto = async (file) => {
     if (!entryToEdit) {
       message.info(t('Save the entry first, then attach photos'));
@@ -68,8 +110,19 @@ export default function DagbokForm({ onClose, entryToEdit = null, defaultProject
   };
 
   const onFinish = async (values) => {
-    const payload = { ...values, crewCount: Number(values.crewCount) || 0 };
+    const { site, ...rest } = values;
+    const payload = { ...rest, crewCount: Number(values.crewCount) || 0 };
     try {
+      // «+ Ny order» picked: the order is created from the address typed here
+      // (owner 08.12: choose an order or create a new one on this page).
+      if (!entryToEdit && payload.projectId === NEW_ORDER) {
+        const name = String(site || '').replace(/\s+/g, ' ').trim();
+        const { data: project } = await apiClient.post('/projects', {
+          name: name || `${t('Site diary')} ${payload.date || ''}`.trim(),
+          location: name || undefined,
+        });
+        payload.projectId = getEntityId(project);
+      }
       if (entryToEdit) {
         await update(getEntityId(entryToEdit), payload);
       } else {
@@ -95,44 +148,41 @@ export default function DagbokForm({ onClose, entryToEdit = null, defaultProject
             optionFilterProp="label"
             disabled={!!entryToEdit}
             placeholder={t('Select a project')}
-            options={projects.map((p) => ({ value: getEntityId(p), label: p.name }))}
+            options={[
+              ...(entryToEdit ? [] : [{ value: NEW_ORDER, label: t('+ New order') }]),
+              ...projects.map((p) => ({ value: getEntityId(p), label: p.name })),
+            ]}
           />
         </Form.Item>
+
+        {watchProject === NEW_ORDER ? (
+          <Form.Item name="site" label={t('Address')}>
+            <Input autoComplete="street-address" />
+          </Form.Item>
+        ) : null}
 
         <Form.Item name="date" label={t('Date')}>
           <DateInput />
         </Form.Item>
 
-        <Form.Item name="weather" label={t('Weather')}>
-          <Input placeholder={t('e.g. Cloudy, light rain')} />
-        </Form.Item>
-
-        <Form.Item name="temperature" label={t('Temperature')}>
-          <Input placeholder="+18°C" />
-        </Form.Item>
-
-        <Form.Item name="crewCount" label={t('Crew on site')}>
-          <InputNumber min={0} style={{ width: '100%' }} />
-        </Form.Item>
-
-        <Form.Item name="personnel" label={t('Personnel')}>
-          <Input placeholder={t('Who was on site')} />
-        </Form.Item>
+        <Form.Item name="crewCount" hidden><InputNumber /></Form.Item>
       </div>
+
+      {/* Filled from the day's shifts, editable (owner 08.12: «и часы»). */}
+      <Form.Item name="personnel" label={t('Crew and hours')}>
+        <Input.TextArea rows={2} />
+      </Form.Item>
 
       <Form.Item name="workPerformed" label={t('Work performed')}>
         <Input.TextArea rows={3} />
       </Form.Item>
 
-      <Form.Item name="deviations" label={t('Deviations / obstacles')}>
+      {/* ÄTA and Hinder apart (owner 08.12). */}
+      <Form.Item name="deviations" label={t('ÄTA (changes and additional work)')}>
         <Input.TextArea rows={2} />
       </Form.Item>
 
-      <Form.Item name="materials" label={t('Deliveries / materials')}>
-        <Input.TextArea rows={2} />
-      </Form.Item>
-
-      <Form.Item name="notes" label={t('Notes')}>
+      <Form.Item name="hinder" label={t('Hinder')}>
         <Input.TextArea rows={2} />
       </Form.Item>
 
@@ -164,6 +214,23 @@ export default function DagbokForm({ onClose, entryToEdit = null, defaultProject
           </Button>
         </Upload>
       </Form.Item>
+
+      {entryToEdit && (canSign || signed) ? (
+        <div className="dagbok-sign">
+          <span className={signed ? 'dagbok-sign__done' : 'dagbok-sign__todo'}>
+            {signed
+              ? t('Signed by {name}, {time}')
+                .replace('{name}', signed.signedByName || '')
+                .replace('{time}', formatAdminDateTime(signed.signedAt))
+              : t('Not signed')}
+          </span>
+          {canSign ? (
+            <Button onClick={toggleSign} loading={signing}>
+              {signed ? t('Remove signature') : t('Sign the day')}
+            </Button>
+          ) : null}
+        </div>
+      ) : null}
     </Form>
   );
 }

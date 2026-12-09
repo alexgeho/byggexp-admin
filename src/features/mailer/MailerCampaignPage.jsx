@@ -20,6 +20,7 @@ import MailerEventsTable from './MailerEventsTable';
 import { useCampaignOptions } from './MailerCampaignsPage';
 import './mailer.scss';
 import { Select as UiSelect } from '@/src/ui-kit';
+import { DATE_PLACEMENTS } from '@/src/shared/components/DateInput';
 
 function Stat({ label, value, sub }) {
   return (
@@ -238,7 +239,7 @@ export default function MailerCampaignPage() {
         onOk={async () => { if (await act(() => mailerApi.startCampaign(id, when?.toISOString()), t('Campaign scheduled'))) setScheduleOpen(false); }}
         onCancel={() => setScheduleOpen(false)}
       >
-        <DatePicker showTime={{ format: 'HH:mm', minuteStep: 5 }} format="YYYY-MM-DD HH:mm" value={when} onChange={setWhen} disabledDate={(d) => d && d < dayjs().startOf('day')} style={{ width: '100%' }} />
+        <DatePicker builtinPlacements={DATE_PLACEMENTS} showTime={{ format: 'HH:mm', minuteStep: 5 }} format="YYYY-MM-DD HH:mm" value={when} onChange={setWhen} disabledDate={(d) => d && d < dayjs().startOf('day')} style={{ width: '100%' }} />
         <p className="mailer-muted" style={{ marginTop: 8 }}>{t('Recipients are picked when sending starts, so addresses imported before then are included.')}</p>
       </Modal>
     </div>

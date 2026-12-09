@@ -11,7 +11,7 @@ import { MODULE_GROUPS, MODULE_LABELS } from '@/src/shared/config/modules';
 import './CompanyModulesModal.scss';
 
 // Current plan names are brands, identical in every language.
-const PLAN_NAMES = { faktura: 'Faktura', projekt: 'Projekt', komplett: 'Komplett' };
+const PLAN_NAMES = { faktura: 'Faktura', projekt: 'Projekt', komplett: 'Komplett', dagbok: 'Dagbok' };
 
 // Shared module-visibility editor. Used by the superadmin modal (full control)
 // and the companyAdmin settings page (restricted: hide/show within the plan
@@ -135,6 +135,8 @@ export default function CompanyModulesPanel({ companyId, restricted = false, onS
               { value: 'faktura', label: 'Faktura' },
               { value: 'projekt', label: 'Projekt' },
               { value: 'komplett', label: 'Komplett' },
+              // Only the site diary (owner 08.12).
+              { value: 'dagbok', label: 'Dagbok' },
               // Legacy plans (sold before 2026-09-26), kept for companies that have one.
               { value: 'start', label: t('start') },
               { value: 'tillvaxt', label: t('tillvaxt') },

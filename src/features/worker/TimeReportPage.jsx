@@ -5,6 +5,7 @@ import { useT } from '@/src/i18n/LanguageProvider';
 import apiClient from '@/src/api/apiClient';
 import { useAuthStore } from '@/src/store/authStore';
 import { useProjectStore } from '@/src/store/projectStore';
+import { DATE_PLACEMENTS } from '@/src/shared/components/DateInput';
 
 const { TextArea } = Input;
 
@@ -63,7 +64,7 @@ export default function TimeReportPage() {
             label={t('Date')}
             rules={[{ required: true, message: t('Please select a date') }]}
           >
-            <DatePicker style={{ width: '100%' }} format="YYYY-MM-DD" />
+            <DatePicker builtinPlacements={DATE_PLACEMENTS} style={{ width: '100%' }} format="YYYY-MM-DD" />
           </Form.Item>
 
           <Form.Item

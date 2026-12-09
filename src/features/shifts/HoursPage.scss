@@ -202,3 +202,16 @@
 .hours--readonly .hours-grid .day .cbx { display: none; }
 .hours--readonly .hours-grid .name-c,
 .hours--readonly .hours-grid th.day { cursor: default; }
+
+// The date inside the From/To field is plain text, not a second boxed input
+// (owner 09.12: as before DateInput replaced the native date input).
+.hours-field .ant-picker {
+  width: 112px !important;
+  height: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  cursor: pointer;
+}
+.hours-field .ant-picker .ant-picker-suffix { margin-left: 6px; }

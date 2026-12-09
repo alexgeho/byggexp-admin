@@ -8,10 +8,12 @@ import { useInvoiceStore } from '@/src/store/invoiceStore';
 import { getEntityId } from '@/src/utils/entityId';
 import { useLanguage } from '@/src/i18n/LanguageProvider';
 import { formatAmount } from '@/src/utils/formatCurrency';
-import { AmountInput } from '@/src/ui-kit';
+import { AmountInput, Select } from '@/src/ui-kit';
+import useOrderStages from '@/src/features/projects/hooks/useOrderStages';
 import DateInput from '@/src/shared/components/DateInput';
 
-const emptyRow = () => ({ description: '', percent: 0, amount: 0, plannedDate: '', status: 'planned', invoiceNumber: null });
+const emptyRow = () => ({ description: '', percent: 0, amount: 0, plannedDate: '', status: 'planned', invoiceNumber: null, subProjectId: null });
+const dayOf = (v) => (v ? String(v).slice(0, 10) : '');
 
 const effAmount = (row, contract) => {
   const amount = Number(row.amount) || 0;
@@ -29,6 +31,9 @@ export default function ProjectPaymentPlanTab({ projectId, project }) {
   const { pathname } = useLocation();
 
   const plan = plans[0] || null;
+  // The order's stages (sub-orders): a payment can bill one stage and then
+  // shows on the schedule at its end (owner 09.12).
+  const stages = useOrderStages(projectId);
   const [contract, setContract] = useState(0);
   const [rows, setRows] = useState([]);
 
@@ -139,6 +144,30 @@ export default function ProjectPaymentPlanTab({ projectId, project }) {
         />
       ),
     },
+    ...(stages.length ? [{
+      title: t('Stage'),
+      dataIndex: 'subProjectId',
+      key: 'subProjectId',
+      width: 240,
+      render: (v, r, i) => (
+        <Select
+          allowClear
+          value={v || undefined}
+          placeholder={t('Stage')}
+          style={{ width: '100%' }}
+          popupMatchSelectWidth={false}
+          options={stages.map((st) => ({ value: getEntityId(st), label: st.name }))}
+          onChange={(id) => {
+            const st = stages.find((x) => getEntityId(x) === id);
+            setRow(i, {
+              subProjectId: id || null,
+              // A stage's payment falls due when the stage ends.
+              ...(st && !r.plannedDate ? { plannedDate: dayOf(st.endDate) } : {}),
+            });
+          }}
+        />
+      ),
+    }] : []),
     {
       title: t('Planned date'),
       dataIndex: 'plannedDate',

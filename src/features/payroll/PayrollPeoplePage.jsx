@@ -26,6 +26,7 @@ import { fetchFortnoxStatus, sendPayrollToFortnox } from '@/src/features/fortnox
 import {
   defaultSelection, lastMonth, monthRange, summarizeWorker, workedOnProject, workerStatus,
 } from './payrollPeopleUtils';
+import { DATE_PLACEMENTS } from '@/src/shared/components/DateInput';
 
 const qty = (value, unit) => (value
   ? `${new Intl.NumberFormat('sv-SE', { maximumFractionDigits: 2 }).format(value)} ${unit}`
@@ -220,7 +221,7 @@ export default function PayrollPeoplePage() {
         }}
         projectFilter={<ProjectFilterSelect value={projectId} onChange={setProjectId} />}
         toolbarStart={(
-          <DatePicker
+          <DatePicker builtinPlacements={DATE_PLACEMENTS}
             picker="month"
             size="large"
             style={{ width: 180 }}

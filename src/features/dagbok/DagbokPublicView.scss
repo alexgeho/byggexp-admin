@@ -1,0 +1,37 @@
+// Client's diary page: always light (like the sign-in pages), one column.
+.dagbok-pub {
+  min-height: 100vh;
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 32px 20px 48px;
+  background: #fff;
+  color: #0f172a;
+  color-scheme: light;
+  font-family: Inter, Arial, sans-serif;
+}
+.dagbok-pub__center { min-height: 60vh; display: flex; align-items: center; justify-content: center; color: #48607f; }
+.dagbok-pub__head {
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 16px;
+  padding-bottom: 16px; margin-bottom: 20px; border-bottom: 2px solid #0f172a;
+}
+.dagbok-pub__head h1 { margin: 4px 0; font-size: 26px; }
+.dagbok-pub__kicker { font-size: 13px; font-weight: 600; color: #48607f; text-transform: uppercase; letter-spacing: .04em; }
+.dagbok-pub__addr { color: #48607f; }
+.dagbok-pub__pdf {
+  display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 16px;
+  border-radius: 10px; background: #0c77fd; color: #fff; font-weight: 600; white-space: nowrap;
+}
+.dagbok-pub__pdf:hover { background: #0a63d4; color: #fff; }
+.dagbok-pub__day { border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px 18px; margin-bottom: 14px; }
+.dagbok-pub__day h2 { margin: 0 0 10px; font-size: 17px; }
+.dagbok-pub__day dl { margin: 0; }
+.dagbok-pub__day dl > div { display: grid; grid-template-columns: 180px 1fr; gap: 12px; padding: 5px 0; border-top: 1px solid #f1f5f9; }
+.dagbok-pub__day dt { color: #48607f; font-weight: 600; }
+.dagbok-pub__day dd { margin: 0; white-space: pre-wrap; }
+.dagbok-pub__photos { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.dagbok-pub__photos img { width: 120px; height: 90px; object-fit: cover; border-radius: 8px; }
+.dagbok-pub__photos a:hover img { opacity: .85; }
+.dagbok-pub__sign { margin: 12px 0 0; color: #166534; font-weight: 600; }
+@media (max-width: 600px) {
+  .dagbok-pub__day dl > div { grid-template-columns: 1fr; gap: 2px; }
+}

@@ -1,0 +1,14 @@
+/* Sub-projects tab (owner 09.12): the add button sits in the tab row (shared
+   .project-overview-tab__toolbar), Planering fills the tab below. */
+.subprojects-tab { position: relative; }
+.subprojects-tab__empty { margin: 0; font-size: 14px; color: var(--g-muted); }
+
+/* «Share» window: two links (client / crew), switches save at once. */
+.subprojects-tab__actions { display: flex; gap: 8px; }
+.schedule-share { display: flex; flex-direction: column; gap: 24px; }
+.schedule-share__block { display: flex; flex-direction: column; gap: 12px; }
+.schedule-share__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.schedule-share__head .admin-modal-form__section-title { margin: 0; }
+.schedule-share__link { display: flex; gap: 8px; }
+.schedule-share__show { display: flex; flex-wrap: wrap; gap: 12px 20px; }
+.schedule-share__switch { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; cursor: pointer; }

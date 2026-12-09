@@ -104,8 +104,26 @@
   height: 16px;
 }
 
+// 38px content + 1px borders = 40px, like every other field in the row:
+// antd's own 1px vertical padding made the multi-select 42px (owner 09.12).
+.ui-select.ant-select-multiple {
+  padding-block: 0;
+}
+
 .ui-select.ant-select-multiple .ant-select-content {
   min-height: calc(#{tokens.$select-height} - 2px);
+}
+
+// Picked people: white chips with a 6px gap between them, as before (owner 09.12).
+.ui-select.ant-select-multiple .ant-select-content {
+  flex-wrap: wrap;
+  gap: 4px 6px;
+}
+
+.ui-select.ant-select-multiple .ant-select-content-item .ant-select-selection-item {
+  margin: 0;
+  border: 0;
+  background: transparent;
 }
 
 .ui-select.ant-select-multiple .ant-select-content-item {

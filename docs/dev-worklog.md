@@ -1,6 +1,84 @@
 # Dev worklog — byggexp-admin (+ ByggExp-BackEnd)
 
 
+
+## 2026-12-08 — Dagbok «не хуже Byggdagboken» (HANDOFF — продолжать отсюда)
+Сравнение и план — `~/Desktop/byggexp-admin/DAGBOK-jamforelse-Byggdagboken-2026-12-08.docx`. У Byggdagboken нет пробного периода (только «Köp» и «Boka demo»).
+- НА ПРОДЕ 08.12: получатели писем владельцу (Profile → «Notiser till admin», backend 208d27d, admin 366a2984) и блоки Profile (перетащить/✕/«Anpassa»).
+- НА DEV: backend 798d265, 12e8cce, eef4074 — тариф «dagbok» (projects + dagbok, per-seat), `/dagbok/prefill` (Open-Meteo + смены), подпись `/dagbok/:id/sign`, `/dagbok/pdf`, ссылка заказчика `/dagbok/share` + `@Public /public/dagbok/:token(/pdf)`; исправлено: PUT стирал неприсланные поля. Admin 553c6478, ad4736db, cac9b440 — тариф в списке суперадмина, автозаполнение, подпись, PDF, «Dela med beställare», страница `/dagbok/<token>`.
+- Приложение: ветка `dagbok` (d7df5a8f), НЕ влито, без OTA. На телефоне не проверено.
+- Тестовые записи на dev в «Demo – Villa Ek»: 2026-11-25 (подписана) и одна без даты (заметка «ändrad 4») — след бага, можно удалить.
+### NÄSTA
+1. Владелец смотрит dev → «выкатывай»: backend cherry-pick 798d265 12e8cce eef4074 → main; admin 553c6478 ad4736db cac9b440 → main.
+2. После бэкенда на проде: приложение `dagbok` → main + OTA по команде; тест на телефоне.
+3. Цена тарифа Dagbok — Stripe STRIPE_PRICE_DAGBOK_MONTHLY/YEARLY (сейчас не заданы).
+
+## 2026-11-29 — Км по GPS, как у Odoma (HANDOFF — продолжать отсюда)
+Владелец: заказчик хочет контроль, чтобы строители не обманывали с км. Вопрос владельцу — `~/Desktop/byggexp-admin/gps-km-2026-11-29.docx`.
+- ГОТОВО НА DEV: backend 067ae09 + aaca07e — у поездки `source` (gps|manual), `gpsKm`, `startedAt/endedAt`; `tripCheck` (gps / gps-over: км > gpsKm + max(1, 10 %) / manual); отчёт: колонка «Källa», итоги gpsKm/manualKm/overCount; `tripsGps: true` в serializeShift. Admin 79035f31 — в отчёте дня «· GPS / · GPS N km ↑ (жёлтым) / · Manuell», Integritetspolicy/DPA. Проверено на dev (смена 6b0a004edae28499f7354ffa: 3 поездки, 24,7 км GPS-подтверждено).
+- Приложение (ветка odoma, b2b96012 + c343f157, jest 516 зелёные, НЕ на телефоне, без OTA): кнопка «Starta resa (GPS)» в Dagens rapport, задача `byggexp-trip-gps` (src/tasks/tripGpsTask.js, src/utils/tripDistance.js, tripGps.js, tripGpsState.js), хранит только сумму метров; фильтры: точность >50 м, >200 км/ч, старые и mock-точки (mock → поездка Manuell); авто-конец через 12 ч; выход из аккаунта останавливает; поездка принадлежит смене, где начата; нужна точная геолокация.
+- ВАЖНО (критик): на Android expo-location `LocationTaskConsumer.sLastTimestamp` общий для всех задач → второй поток «съедает» точки геозоны. Сейчас: пока работает поток геозоны, GPS-поездка на Android не стартует. Готовы хуки в src/utils/tripGpsState.js (`feedTripFixes`, `beforeShiftStreamStart`, `afterShiftStreamStop`, флаг `SHIFT_STREAM_FEEDS_TRIPS=false`) — 3 строки в shiftLocationUpdatesTask.js и backgroundGeofence.js ждут «да» владельца (агенту правку геозоны запретила проверка разрешений).
+- 29.11 владелец ответил «да»: хуки вставлены (app 1baebcd2): shiftLocationUpdatesTask кормит поездку (таймаут 2 с), backgroundGeofence — beforeShiftStreamStart / afterShiftStreamStop, `SHIFT_STREAM_FEEDS_TRIPS = true`. jest 516 зелёные.
+- 29.11 вечер: на «делай» пытался выкатить на прод — push в main backend ЗАПРЕТИЛА проверка разрешений (нужно дословное «выкатывай»). Обход не делал. Прод-ветки собирались cherry-pick в scratchpad (может быть стёрт) — пересоздать так:
+  - backend: worktree от origin/main → `git cherry-pick a46666c 9f166a6 67c731c bee30b1 067ae09 aaca07e` (без конфликтов; jest shifts/users/payroll 102 зелёные) → `git push origin HEAD:main`.
+  - admin: worktree от origin/main → `git cherry-pick 9390ad4c 014b7697 79035f31` (конфликты только docs/PRAVKI.md, design-system.md, DpaPage.jsx — брать версию dev, `--theirs`; vitest 363 зелёные) → push main.
+- OTA НЕ делал ни на iPhone, ни на Android (владелец думал, что сделал — объяснил).
+- Симулятор: на этом Mac нет Xcode (ставит владелец из App Store под своим Apple ID), нет Android SDK/Java/brew. Место освободил: OneDrive держал 297 ГБ файлов локально → все 15 349 файлов переведены «только в облаке» (Swift `FileManager.evictUbiquitousItem`, скрипт в scratchpad evict.swift; файлы остались в облаке). Свободно 320 ГБ (в «About» цифра обновляется с задержкой).
+### NÄSTA
+1. Владелец: дословно «выкатывай» → пересоздать прод-ветки (см. выше), push backend main, потом admin main; на проде: `GET /shifts/korjournal` → 401 (маршрут есть), меню «⋯» в Löner, отчёт дня.
+2. Ждёт ответа владельца: ставить эмулятор Android (Android SDK + JDK 17 + system image, сборка `cd android && ./gradlew assembleDebug`, НЕ prebuild; приложение с `EXPO_PUBLIC_API_URL=https://dev-api.byggexp.se`) — или тестовая сборка в облаке EAS (preview, только по команде «собирай»). Для iPhone-симулятора владелец ставит Xcode.
+3. Проверка на Android (эмулятор/телефон, logcat): геозона ловит уход с объекта во время GPS-поездки, км растут, после конца поездки автоотметка как раньше. Внимание: в эмуляторе координаты могут считаться «поддельными» → поездка станет Manuell.
+4. После проверки: merge `odoma` → main приложения и OTA production (только после бэкенда на проде и по команде владельца).
+5. Следующая сборка в сторы: поменять текст iOS «Always» в app.json (сейчас «exact location is not tracked or stored»).
+6. Ждёт «ок/нет»: общий помощник скачивания файлов в админке.
+
+## 2026-11-27/28 — Körjournal (идеи Odoma) на dev (HANDOFF — продолжать отсюда)
+Задачи владельца: `~/Desktop/byggexp-admin/ZADACHI.md` (всё [x]), таблица `~/Desktop/byggexp-admin/odoma-zadachi-2026-11-27-v3.xlsx`, инструкция `~/Desktop/byggexp-admin/körjournal-instruktion-2026-11-27.docx` (копии в OneDrive). Правила — docs/design-system.md «Körjournal (27.11, идеи Odoma)», пункты — docs/PRAVKI.md 27.11; приложение — ~/byggexp-app/docs/DESIGN-SYSTEM.md §20.
+- ГОТОВО НА DEV, проверено на https://dev-admin.byggexp.se:
+  - Backend (ветка dev, коммиты a46666c, 9f166a6, 67c731c, bee30b1; worktree был в scratchpad, основной /Users/alex/byggexp-backend на main с чужими правками подрядчиков — не трогать): `Shift.trips[]` (from/to/purpose/km/odometer), travelKm = сумма поездок (`src/shifts/korjournal.ts` reconcileTrips; совпадение до целого км не стирает поездки); `GET /shifts/korjournal` (+ `/pdf`, `/xlsx`) — только Completed-смены, ≤366 дней, работник своей фирмы (иначе 404), CO₂ из `User.carCo2GPerKm`, kvitton тех же дней (свои деньги, SEK, не отклонённые), дни без поездок помечены *. `User.carRegNumber`/`carCo2GPerKm` (+ в `/users/:id/detail`). CORS отдаёт Content-Disposition.
+  - Admin (коммиты 9390ad4c, 014b7697): поездки в `DayReport` (`tripText`), Löner → человек → «⋯» → Körjournal PDF/Excel (`src/features/payroll/korjournalDownload.js`), поля машины в `UserCreateForm`, Integritetspolicy/DPA (автовход/выход по геозоне в фоне, körjournal, 7 лет). i18n 10 языков. vitest 362 зелёные.
+  - Приложение (~/byggexp-app, ветка `odoma`, коммиты c92dd928, 7d164707, запушено, НЕ влито, OTA/сборки НЕТ): поездки в DayReportScreen (показываются только если сервер отдаёт `shift.trips`), км дня с поездками только для чтения, машина и Körjournal PDF в MyAccount (не для подрядчиков). jest 468 зелёные.
+  - Демо только на dev (суперадмин Admin 69d74e583b1e56d25a94350d): заказ «Demo – Villa Ek», смены 24.11 (2 поездки, 24,7 км) и 25.11 (36 км), машина ABC123 / 118 г/км. Смены не утверждены (утверждение заблокировал авто-режим) → таблица дней в Löner у демо пустая.
+### NÄSTA
+1. Владелец смотрит dev и инструкцию → «выкатывай».
+2. По «выкатывай»: backend dev → main (только коммиты körjournal выше, cherry-pick через worktree от origin/main), потом admin 9390ad4c + 014b7697 → main; проверить на проде `GET /shifts/korjournal` (401 = маршрут есть) и меню «⋯» в Löner.
+3. Только ПОСЛЕ бэкенда на проде: приложение — merge `odoma` → main, OTA (production) по команде владельца; тестовая сборка → скриншот экрана поездок в Word-инструкцию.
+4. Ждёт «ок/нет»: общий помощник скачивания файлов в админке (blob-код повторяется ~15 раз).
+5. Мелочи, не трогал (одной строкой владельцу): «Авто 25 km» вместо 24,7 в карточке смены (старое округление до целого км).
+
+## 2026-11-26 — Nyhetsbrev: общий ряд фильтров, выкачено на прод (HANDOFF — продолжать отсюда)
+- ГОТОВО (dev + ПРОД): `MailerToolbar` (`src/features/mailer/mailerUi.jsx`) — один ряд фильтров на Tratt и Kampanjer: `FirmSelect` всегда первым (220px, даже при одной фирме), фильтры страницы, кнопки справа. На Kampanjer ряд поднят из карточки таблицы, «+ Ny kampanj» в ряду справа (useAddButton убран), поиск остался в карточке. 40px везде (antd `controlHeight: 40`).
+- ПРОД 26.11 по «выкладывай»: в admin `main` перенесены cherry-pick только коммиты рассылки и высоты: ec574555, c5726bd9, a80d34f6, f5729d50, bd7b42e8, 500de6ff. Backend `main`: cherry-pick 749e585 (PUT `/mailer/funnel/hidden-brands`) — на проде отвечает 401 (маршрут есть).
+- НЕ ПРОВЕРЕНО ГЛАЗАМИ на проде: в Chrome-профиле Claude нет входа в админку (страница /unauthorized).
+- Правила: docs/design-system.md — «БЕЗ ПРЫЖКОВ МЕЖДУ СТРАНИЦАМИ» (строка 9) и «Ряд фильтров Nyhetsbrev — MailerToolbar»; пункты — docs/PRAVKI.md 26.11.
+### NÄSTA
+1. Владелец входит в https://admin.byggexp.se → открыть Tratt и Kampanjer, JS-ом померить `.mailer-bar` (все 40px, FirmSelect x/y одинаковые на обеих страницах), светлая и тёмная темы.
+2. На dev, НЕ на проде (ждут «выкатывай»): admin — 4edb28c9 единое окно заказа, 31aa3dc4 строки оферты/фактуры (артикул меняет описание), доки. Backend — 44d2bc9 чтение faktura@ по IMAP (перед продом проверить IMAP-доступы в prod .env), ca7d84f фикс dev-деплоя. Даты YYYY-MM-DD и светлый вход на проде уже есть.
+3. Деплой без `gh` на этом Mac: прод проверял curl-ом (API — код ответа маршрута, админка — класс в CSS-чанке). Перенос на прод — через worktree от origin/main + cherry-pick, конфликты только в docs (брать версию dev).
+4. Владельцу: перевыпустить токен Replicate (с 21.11).
+
+## 2026-11-21 — Kampanjer: выбор фирмы; материалы SMM; превью byggexp.se (HANDOFF — продолжать отсюда)
+- ГОТОВО НА DEV, НЕ ПРОВЕРЕНО ВИЗУАЛЬНО (коммит ec574555): Nyhetsbrev → Kampanjer — выпадающий список «Alla företag» слева от вкладок (`src/features/mailer/MailerCampaignsPage.jsx`): фирма = первое слово названия кампании (`campaignFirm`), число кампаний в скобках, выбор помнится в localStorage `byggexp.mailer.campaigns.firm`. Правило — docs/design-system.md «Nyhetsbrev → Kampanjer — фирма (21.11)».
+- ГОТОВО: папка для SMM-агентства `~/Documents/ByggExp-SMM` (+ OneDrive): посты по функциям, обложки соцсетей, видео + ссылки YouTube, отчёты и «Офферы - что зашло и что нет.docx», дизайн-система SMM. Маркетологу отправлены (владельцем) два письма-оффера: первый не зашёл, последний зашёл; рассылки начали в октябре, сначала электрикам.
+- ГОТОВО (сайт ByggExp-NextJs, live): картинка превью ссылки og-cover-v6.jpg — монеты kr·$·€ вместо секундомера; подробности — ~/ByggExp-NextJs/docs/worklog.md (21.11) и DESIGN-SYSTEM.md R60.
+### NÄSTA
+1. Проверить список фирм на https://dev-admin.byggexp.se/admin/mailer/campaigns под суперадмином (вход — владелец), обе темы; можно прогнать eslint/vitest (node есть: ~/.local/node).
+2. По «выкатывай» — merge dev → main (вместе с пунктами NÄSTA от 20.11).
+3. Владельцу: перевыпустить токен Replicate.
+
+## 2026-11-20 — DEV-среда, единое окно заказа, почта для фактур, светлый вход (HANDOFF — продолжать отсюда)
+Правила — docs/design-system.md («Единое окно создания заказа», «Страницы входа всегда светлые (20.11)»), пункты — docs/PRAVKI.md.
+- ГОТОВО (DEV-среда, 19.11): ветка `dev` в обоих репо сама выкатывается на https://dev-admin.byggexp.se (PM2 byggexp-admin-dev :5176, /opt/byggexp-admin-dev) и https://dev-api.byggexp.se (PM2 byggexp-api-dev :3005, /opt/byggexp-api-dev, .env в shared). База — docker `byggexp-mongo-dev` (mongo:7, 127.0.0.1:27018, база ByggExp_dev). С прода скопированы только users (48) и companies (16) — входы те же. Прод (`main`) — только по «выкатывай».
+- ГОТОВО НА DEV, НЕ ПРОВЕРЕНО ВЛАДЕЛЬЦЕМ (коммит 4edb28c9): одно окно создания заказа везде — «Lägg till order» в Order, онбординг и Planering открывают «Ny bokning» (`OrderQuickModal` + `NewOrderModal` + `orderCreate.js`); поля старого «Skapa order» (Plats с картой, Verktyg, Ordertyp, Arbetstyp, Skiftschema) — в свёрнутом разделе «Mer». Старая форма — только для правки.
+- ГОТОВО НА DEV (backend, коммит 44d2bc9 в ветке dev): сборщик почты фактур. Логика: у каждой компании свой адрес faktura+<код>@byggexp.se (код — `Company.inboundCode`, кнопка «Новый адрес»); catch-all в Inleed складывает всё в ящик faktura@byggexp.se; `src/inbound-invoices/inbound-mailbox.service.ts` раз в 2 мин читает ящик по IMAP (prime6.inleed.net:993 — у mail.byggexp.se чужой сертификат), берёт код из To/Cc/Delivered-To, кладёт PDF/фото в «Счета на закупку» этой компании через `InboundInvoicesService.ingest` (OCR, лимит 20 писем/сутки). Письма не удаляются: каждая среда ставит свою IMAP-метку (`INBOUND_IMAP_FLAG`: dev = ByggexpDev), поэтому dev и прод читают один ящик независимо. На dev-сервере в .env: INBOUND_IMAP_HOST/PORT/USER/FLAG + PASS (вводил владелец). Вход в ящик проверен, ящик был пуст.
+- ГОТОВО НА ПРОДЕ (20.11, cherry-pick 0aa8cbec в main): вход/регистрация/приглашение всегда светлые — белые поля с тёмным текстом и в тёмной теме телефона.
+
+### NÄSTA
+1. Почта фактур: владелец шлёт письмо с PDF на faktura+kp32c5f75c@byggexp.se (его компания) → через 2–3 мин проверить https://dev-admin.byggexp.se/company/invoicing/supplier-invoices и логи `/var/log/byggexp-api-dev` («Invoice mail for company …»).
+2. Владелец проверяет единое окно заказа на dev («Lägg till order», «Mer»).
+3. По «выкатывай»: admin — merge dev → main (в main уже есть cherry-pick 0aa8cbec, возможен конфликт в docs/PRAVKI.md — оставить все строки); backend — merge dev → main, затем в /opt/byggexp-api/shared/.env добавить INBOUND_IMAP_HOST=prime6.inleed.net, INBOUND_IMAP_PORT=993, INBOUND_IMAP_USER=faktura@byggexp.se, INBOUND_IMAP_FLAG=ByggexpProd и пароль (вводит только владелец, команда с `read -rsp` через ssh), рестарт byggexp-api. Проверить, что deploy.yml (upsert_env) не затирает эти ключи.
+4. Предложения, ждут «ок»: запятая как десятичный разделитель в суммах; таблица оферт в 1090px; своя простая e-подпись; выбор BankID-провайдера — за владельцем; скопировать на dev ещё projects/clients/articles (это данные клиентов — спросить).
+
 ## 2026-11-18 — Underentreprenörer (подрядчики): первый выпуск (HANDOFF)
 Макет: `~/Desktop/underentreprenorer-maket-2026-11-18.png`. Решения владельца: часы никто не утверждает; про оплату подрядчику ничего не делаем. Правила — docs/design-system.md, раздел «Underentreprenörer».
 - ГОТОВО (backend, `/Users/alex/byggexp-backend`): `src/subcontractors` (схема, CRUD, `create` приглашает контактное лицо через `usersService.createUserPendingApproval` с ролью `subcontractor`); `User.subcontractorId`; роль `UserRole.Subcontractor` (права по умолчанию: `shifts.viewAll`, `employees.manage`); область видимости подрядчика — `users.service` (`findManageableUsers`, `canViewUser`, `canEditUser` → `isOwnSubcontractorWorker`), `users.controller` POST /users (роль worker, своя фирма, без ордеров и зарплатных полей), `hours.service` (`accessibleProjects`, фильтр `subcontractorId` = own | id, поле `subcontractorId` у строки), `shifts.service buildAccessibleShiftFilter` (+ роль в GET /shifts/list), `projects/my` → `findForSubcontractor` (только имена ордеров); `Project.workType`. Тест `src/subcontractors/subcontractor-scope.spec.ts`.

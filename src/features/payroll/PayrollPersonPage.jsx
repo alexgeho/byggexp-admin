@@ -26,6 +26,7 @@ import { downloadKorjournal } from './korjournalDownload';
 import {
   dayRows, groupItems, monthRange, parseMonth, summarizeWorker, workerStatus,
 } from './payrollPeopleUtils';
+import { DATE_PLACEMENTS } from '@/src/shared/components/DateInput';
 
 const qty = (value, unit) => (value
   ? `${new Intl.NumberFormat('sv-SE', { maximumFractionDigits: 2 }).format(value)} ${unit}`
@@ -205,7 +206,7 @@ export default function PayrollPersonPage() {
     <div className="invoice-create-page">
       <Space className="invoice-create-page__toolbar" align="center" wrap>
         <Button size="large" icon={<ArrowLeftOutlined />} onClick={() => navigate('/company/invoicing/payroll')}>{t('Payroll')}</Button>
-        <DatePicker picker="month" size="large" style={{ width: 180 }} value={month} allowClear={false} format="MMMM YYYY" onChange={changeMonth} />
+        <DatePicker builtinPlacements={DATE_PLACEMENTS} picker="month" size="large" style={{ width: 180 }} value={month} allowClear={false} format="MMMM YYYY" onChange={changeMonth} />
         <Button
           type="primary"
           size="large"

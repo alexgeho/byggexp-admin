@@ -13,17 +13,32 @@ import dayjs from 'dayjs';
 // 'YYYY-MM-DD' strings like on the native input.
 export const DATE_FORMAT = 'YYYY-MM-DD';
 
+// The calendar always opens downward and slides to stay inside the window,
+// never cut off (owner 09.12: opened upward, the month header with the arrows
+// was hidden above the window edge). Used by every date picker in the admin.
+// No flip and no vertical shift: DatePickerRoom scrolls the field up instead.
+const fit = { adjustX: 1, adjustY: 0, shiftX: true, shiftY: false };
+export const DATE_PLACEMENTS = {
+  bottomLeft: { points: ['tl', 'bl'], offset: [0, 4], overflow: fit },
+  bottomRight: { points: ['tr', 'br'], offset: [0, 4], overflow: fit },
+  topLeft: { points: ['bl', 'tl'], offset: [0, -4], overflow: fit },
+  topRight: { points: ['br', 'tr'], offset: [0, -4], overflow: fit },
+};
+
 export default function DateInput({ value, onChange, min, max, style, ...rest }) {
   const parsed = value ? dayjs(value, DATE_FORMAT) : null;
   const disabledDate = (d) =>
     Boolean((min && d.isBefore(dayjs(min, DATE_FORMAT), 'day')) || (max && d.isAfter(dayjs(max, DATE_FORMAT), 'day')));
   return (
     <DatePicker
+      builtinPlacements={DATE_PLACEMENTS}
       {...rest}
       format={DATE_FORMAT}
       value={parsed && parsed.isValid() ? parsed : null}
       onChange={(d) => onChange?.({ target: { value: d ? d.format(DATE_FORMAT) : '' } })}
       disabledDate={min || max ? disabledDate : undefined}
+      // An empty «to» field opens on its «from» month, not on today (owner 09.12).
+      defaultPickerValue={!parsed && min ? dayjs(min, DATE_FORMAT) : undefined}
       placeholder="ÅÅÅÅ-MM-DD"
       style={{ width: '100%', ...style }}
     />

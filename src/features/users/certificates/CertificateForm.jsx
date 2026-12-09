@@ -6,6 +6,7 @@ import { Field, Input, Textarea, Button } from '@/src/ui-kit';
 import apiClient from '@/src/api/apiClient';
 import { resolveUrl } from '@/src/utils/resolveUrl';
 import { useT } from '@/src/i18n/LanguageProvider';
+import { DATE_PLACEMENTS } from '@/src/shared/components/DateInput';
 
 // Common Swedish construction certificates/behörigheter offered as suggestions;
 // the name field stays free-text so anything else can be typed in.
@@ -215,7 +216,7 @@ export default function CertificateForm({ userId, certificate = null, onSubmit }
           </Field>
 
           <Field name="issuedAt" label={t('Issued')}>
-            <DatePicker format="YYYY-MM-DD" placeholder={t('Select date')} style={{ width: '100%' }} />
+            <DatePicker builtinPlacements={DATE_PLACEMENTS} format="YYYY-MM-DD" placeholder={t('Select date')} style={{ width: '100%' }} />
           </Field>
 
           <Field
@@ -225,7 +226,7 @@ export default function CertificateForm({ userId, certificate = null, onSubmit }
             validateStatus={expiryMissing ? 'warning' : undefined}
             help={expiryMissing ? t("Couldn't be read — please fill in") : undefined}
           >
-            <DatePicker format="YYYY-MM-DD" placeholder={t('Select date')} style={{ width: '100%' }} />
+            <DatePicker builtinPlacements={DATE_PLACEMENTS} format="YYYY-MM-DD" placeholder={t('Select date')} style={{ width: '100%' }} />
           </Field>
 
           <Field name="notes" label={t('Notes')} className="admin-modal-form__grid-item--full">

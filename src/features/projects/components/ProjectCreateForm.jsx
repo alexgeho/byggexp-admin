@@ -22,6 +22,8 @@ import { AmountInput } from '@/src/ui-kit';
 import LocationSelectButton from '@/src/features/projects/components/LocationSelectButton';
 import WizardStepBar from '@/src/shared/components/WizardStepBar';
 import { STATUS_OPTIONS, clientOptionLabel, normalizeAmount } from '@/src/features/projects/components/projectFormUtils';
+import { DATE_PLACEMENTS } from '@/src/shared/components/DateInput';
+import useOrderStages from '@/src/features/projects/hooks/useOrderStages';
 
 // Create is a short guided wizard (mirrors add-employee / add-client): the
 // basics first, then who works it, then schedule & money. Edit stays a single
@@ -33,7 +35,11 @@ const STEPS = [
   { key: 'plan', label: 'Schedule & budget' },
 ];
 
-export default function ProjectCreateForm({ onClose, projectToEdit = null, showSubmitButton = false, guided = false }) {
+// defaults: prefill for a new order (a sub-project gets its parent's place,
+// client and the next free day, plus parentProjectId — owner 09.12: a
+// sub-project is created with the same form as any order).
+// onSaved(project): called with the saved order after create / update.
+export default function ProjectCreateForm({ onClose, projectToEdit = null, showSubmitButton = false, guided = false, defaults = null, onSaved = null }) {
   const t = useT();
   const [form] = Form.useForm();
   const isCreate = !projectToEdit;
@@ -59,6 +65,12 @@ export default function ProjectCreateForm({ onClose, projectToEdit = null, showS
   // Route control (owner 05.12): a trip order («Resa») has Från (its place),
   // Till and an allowed deviation; the server turns them into the road.
   const isTrip = projectToEdit?.orderType === 'trip';
+  // A sub-project works at its parent's address (owner 09.12): no address
+  // field, so a wrong one can't be picked; the parent's place is kept as is.
+  const isSub = Boolean(defaults?.parentProjectId || projectToEdit?.parentProjectId);
+  // An order with stages: its budget is the sum of the stages' budgets (owner 09.12).
+  const editStages = useOrderStages(isSub ? null : (projectToEdit?._id || projectToEdit?.id || null));
+  const budgetFromStages = editStages.length > 0;
   const [toPickerOpen, setToPickerOpen] = useState(false);
   const [clientModalOpen, setClientModalOpen] = useState(false);
   const [userModalOpen, setUserModalOpen] = useState(false);
@@ -69,6 +81,7 @@ export default function ProjectCreateForm({ onClose, projectToEdit = null, showS
   const watchedRadius = Form.useWatch('locationRadiusMeters', form);
   const useLocationAsName = Form.useWatch('useLocationAsName', form);
   const watchedClientId = Form.useWatch('clientId', form);
+  const watchedBeginning = Form.useWatch('beginningDate', form);
   const watchedToLocation = Form.useWatch('tripToLocation', form);
   const watchedToLatitude = Form.useWatch('tripToLatitude', form);
   const watchedToLongitude = Form.useWatch('tripToLongitude', form);
@@ -199,16 +212,17 @@ export default function ProjectCreateForm({ onClose, projectToEdit = null, showS
         workDayEndTime: dayjs('16:00', 'HH:mm'),
         startGraceMinutes: 20,
         endGraceMinutes: 20,
+        ...(defaults || {}),
       });
     }
-  }, [projectToEdit, form, isCompanyAdmin, user]);
+  }, [projectToEdit, form, isCompanyAdmin, user]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
-    if (useLocationAsName && watchedLocation) {
+    if (useLocationAsName && watchedLocation && !isSub) {
       // A trip is named «Från → Till», as in the app.
       form.setFieldValue('name', isTrip && watchedToLocation ? `${watchedLocation} → ${watchedToLocation}` : watchedLocation);
     }
-  }, [form, useLocationAsName, watchedLocation, isTrip, watchedToLocation]);
+  }, [form, useLocationAsName, watchedLocation, isTrip, watchedToLocation, isSub]);
 
   const onFinish = async (values) => {
     // In the create wizard, submitting (Next / Enter) just advances a step until
@@ -288,13 +302,15 @@ export default function ProjectCreateForm({ onClose, projectToEdit = null, showS
         if (!projectId) {
           throw new Error('Project id is missing');
         }
-        await updateProject(projectId, payload);
+        const updated = await updateProject(projectId, payload);
         if (values.toolIds?.length) {
           await attachToolsToProject(projectId, values.toolIds);
         }
+        onSaved?.(updated);
         message.success(t('Project updated'));
       } else {
-        const createdProject = await create(payload);
+        const createdProject = await create(defaults?.parentProjectId ? { ...payload, parentProjectId: defaults.parentProjectId } : payload);
+        onSaved?.(createdProject);
         const projectId = getEntityId(createdProject);
         if (values.toolIds?.length && projectId) {
           await attachToolsToProject(projectId, values.toolIds);
@@ -335,7 +351,7 @@ export default function ProjectCreateForm({ onClose, projectToEdit = null, showS
     .filter((item) => ['worker', 'projectAdmin'].includes(item.role) && getEntityId(item) !== myId)
     .map((item) => ({
       value: getEntityId(item),
-      label: item.role === 'projectAdmin' ? `${item.name} · ${t('Project admin')}` : item.name,
+      label: item.name,
     }));
 
   const userOptions = users.map((item) => ({
@@ -412,6 +428,7 @@ export default function ProjectCreateForm({ onClose, projectToEdit = null, showS
         <section className="admin-modal-form__section">
           <h3 className="admin-modal-form__section-title">{t('General')}</h3>
           <div className="admin-modal-form__grid">
+            {isSub ? null : (
             <div className="admin-modal-form__grid-item--full">
               <Field
                 name="location"
@@ -438,6 +455,7 @@ export default function ProjectCreateForm({ onClose, projectToEdit = null, showS
                 <LocationSelectButton onOpen={() => setLocationPickerOpen(true)} />
               </Field>
             </div>
+            )}
 
             {isTrip ? (
               <>
@@ -452,11 +470,13 @@ export default function ProjectCreateForm({ onClose, projectToEdit = null, showS
               </>
             ) : null}
 
+            {isSub ? null : (
             <div className="admin-modal-form__grid-item--full">
               <Field name="useLocationAsName" label={t('Use location as name')} valuePropName="checked">
                 <Switch />
               </Field>
             </div>
+            )}
 
             <Field
               name="name"
@@ -465,7 +485,7 @@ export default function ProjectCreateForm({ onClose, projectToEdit = null, showS
             >
               <UiInput
                 placeholder={t('Project name')}
-                readOnly={useLocationAsName}
+                readOnly={useLocationAsName && !isSub}
                 onFocus={() => {
                   // Clicking into the name field means the user wants a custom
                   // name: stop mirroring the location and clear the mirrored
@@ -634,11 +654,17 @@ export default function ProjectCreateForm({ onClose, projectToEdit = null, showS
           <h3 className="admin-modal-form__section-title">{t('Dates')}</h3>
           <div className="admin-modal-form__grid">
             <Field name="beginningDate" label={t('Start date')}>
-              <DatePicker format="YYYY-MM-DD" placeholder={t('Select date')} />
+              <DatePicker builtinPlacements={DATE_PLACEMENTS} format="YYYY-MM-DD" placeholder={t('Select date')} />
             </Field>
 
+            {/* The end calendar opens on the start month and starts there (owner 09.12: no paging forward). */}
             <Field name="endDate" label={t('End date')}>
-              <DatePicker format="YYYY-MM-DD" placeholder={t('Select date')} />
+              <DatePicker builtinPlacements={DATE_PLACEMENTS}
+                format="YYYY-MM-DD"
+                placeholder={t('Select date')}
+                defaultPickerValue={watchedBeginning || undefined}
+                disabledDate={(d) => Boolean(watchedBeginning && d.isBefore(watchedBeginning, 'day'))}
+              />
             </Field>
           </div>
         </section>
@@ -648,8 +674,12 @@ export default function ProjectCreateForm({ onClose, projectToEdit = null, showS
         <section className="admin-modal-form__section">
           <h3 className="admin-modal-form__section-title">{t('Budget & resources')}</h3>
           <div className="admin-modal-form__grid">
-            <Field name="budget" label={t('Total budget (SEK)')}>
-              <AmountInput min={0} controls={false} placeholder="0" />
+            <Field
+              name="budget"
+              label={t('Total budget (SEK)')}
+              extra={budgetFromStages ? t('Sum of the stages’ budgets') : undefined}
+            >
+              <AmountInput min={0} controls={false} placeholder="0" disabled={budgetFromStages} />
             </Field>
 
             <Field name="plannedHours" label={t('Planned hours')}>

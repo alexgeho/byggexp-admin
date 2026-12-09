@@ -11,6 +11,7 @@ import { useLanguage } from '@/src/i18n/LanguageProvider';
 import { formatAmount } from '@/src/utils/formatCurrency';
 import { formatAdminDate } from '@/src/utils/formatDateTime';
 import { getEntityId } from '@/src/utils/entityId';
+import { DATE_PLACEMENTS } from '@/src/shared/components/DateInput';
 
 const REASON_LABELS = {
   initial: 'Starting wage',
@@ -107,7 +108,7 @@ export default function WageHistoryDrawer({ worker, open, onClose, onChanged }) 
         ]}
       />
       <Space wrap style={{ marginTop: 16 }}>
-        <DatePicker value={from} onChange={(v) => v && setFrom(v)} allowClear={false} format="YYYY-MM-DD" />
+        <DatePicker builtinPlacements={DATE_PLACEMENTS} value={from} onChange={(v) => v && setFrom(v)} allowClear={false} format="YYYY-MM-DD" />
         <InputNumber min={0} step={0.01} value={rate} onChange={setRate} placeholder="kr/h" />
         <Button icon={<PlusOutlined />} onClick={add} loading={saving}>{t('Add wage from date')}</Button>
       </Space>

@@ -489,10 +489,11 @@
   gap: 16px;
 }
 
-/* Toolbar above the overview grid holding the Customize control. */
+/* Toolbar above the overview grid holding the Customize control (and «Add
+   sub-order»): the button's bottom sits on the tab labels' text line (owner 09.12). */
 .project-overview-tab__toolbar {
   position: absolute;
-  top: -62px;
+  top: -72px;
   right: 0;
   z-index: 2;
   display: flex;
@@ -1028,6 +1029,8 @@
   gap: 8px;
   min-width: 0;
 }
+/* «+» that folds out the sub-projects, after the order name (owner 09.12). */
+.project-name-cell .project-subs-toggle { float: none; flex: none; margin: 0; }
 .project-pin-btn {
   display: inline-flex;
   align-items: center;
@@ -1049,4 +1052,31 @@
 }
 .project-pin-btn--active {
   color: #0c77fd;
+}
+
+// Overview «Sub-orders» block (owner 09.12): one row per stage, one grid so
+// the columns line up; the whole row is clickable.
+.project-suborders { display: flex; flex-direction: column; }
+.project-suborders__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.2fr) minmax(0, 0.6fr) auto;
+  align-items: center;
+  gap: 16px;
+  min-height: 48px;
+  padding: 0 12px;
+  border: 0;
+  border-bottom: 1px solid #eef2f7;
+  background: transparent;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  border-radius: 8px;
+}
+.project-suborders__row:last-child { border-bottom: 0; }
+.project-suborders__row:hover { background: #f2f5f8; }
+.project-suborders__name { font-weight: 600; color: #0b2545; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.project-suborders__muted { color: #64748b; font-size: 14px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+@media (max-width: 700px) {
+  .project-suborders__row { grid-template-columns: minmax(0, 1fr) auto; padding: 8px 12px; row-gap: 2px; }
+  .project-suborders__row > :nth-child(3) { display: none; }
 }

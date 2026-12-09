@@ -8,6 +8,8 @@ import { formatMoney } from '@/src/utils/formatCurrency';
 import { useCompanyCurrency } from '@/src/hooks/useActiveCompany';
 import { useT } from '@/src/i18n/LanguageProvider';
 import { materialOrdersApi } from '@/src/features/materialOrders/materialOrdersApi';
+import useOrderStages from '@/src/features/projects/hooks/useOrderStages';
+import { stageDelays } from './stageDelays';
 
 const MS_PER_HOUR = 3600000;
 const num = (v) => Number(v) || 0;
@@ -104,6 +106,11 @@ export default function ProjectFinanceTab({ project, projectId, onRefresh, onNav
   const laborMargin = laborBilled - laborCost;
   const marginPerHour = billRate - costRate;
 
+  // Late stages (owner 09.12): weekdays past the first planned end × people × 8 h × cost rate.
+  const stages = useOrderStages(projectId);
+  const delays = useMemo(() => stageDelays(stages, costRate), [stages, costRate]);
+  const delayTotal = delays.reduce((sum, d) => sum + d.cost, 0);
+
   const saveRates = async () => {
     setSaving(true);
     try {
@@ -176,6 +183,21 @@ export default function ProjectFinanceTab({ project, projectId, onRefresh, onNav
         <div className="project-finance__sep" />
         <Row label={t('Total cost')} value={formatMoney(totalCost, currency, { decimals: false })} tone="cost" />
       </Card>
+
+      {delays.length ? (
+        <Card className="dashboard-section-card" title={t('Stage delays')}>
+          {delays.map((d) => (
+            <Row
+              key={d.id}
+              label={`${d.name} · +${d.days} ${t('working days')} × ${t('{n} people').replace('{n}', d.people)} × 8 h`}
+              value={`≈ ${formatMoney(d.cost, currency, { decimals: false })}`}
+              tone="over"
+            />
+          ))}
+          <div className="project-finance__sep" />
+          <Row label={t('Delays total')} value={`≈ ${formatMoney(delayTotal, currency, { decimals: false })}`} tone="over" />
+        </Card>
+      ) : null}
 
       <Card className="dashboard-section-card" title={t('Result')}>
         <Row label={t('Invoiced')} value={formatMoney(invoiced, currency, { decimals: false })} tone="bill" />

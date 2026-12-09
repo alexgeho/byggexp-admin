@@ -7,6 +7,7 @@ import TeamAssignModal from '@/src/features/schedule/components/TeamAssignModal'
 import TeamManagerModal from '@/src/features/schedule/components/TeamManagerModal';
 import ScheduleCalendar from '@/src/features/schedule/components/ScheduleCalendar';
 import OrderQuickModal from '@/src/features/schedule/components/OrderQuickModal';
+import { createOrderFromBooking } from '@/src/features/schedule/orderCreate';
 import { appMessage } from '@/src/utils/appMessage';
 import { bookingDay, dayDeltaOf, planMove } from '@/src/features/schedule/moveBookings';
 import apiClient from '@/src/api/apiClient';
@@ -27,6 +28,8 @@ import Timeline, {
 import { IconButton, PeriodNav, Segmented } from '@/src/ui-kit';
 import { useAuthStore } from '@/src/store/authStore';
 import { useProjectStore } from '@/src/store/projectStore';
+import { usePaymentPlanStore } from '@/src/store/paymentPlanStore';
+import { formatAmount } from '@/src/utils/formatCurrency';
 import { useShiftStore } from '@/src/store/shiftStore';
 import { useTaskStore } from '@/src/store/taskStore';
 import { useSubcontractorStore } from '@/src/store/subcontractorStore';
@@ -35,16 +38,19 @@ import { formatAdminDateRange } from '@/src/utils/formatDateTime';
 import {
   SIDEBAR_WIDTH, LINE_HEIGHT, MIN_VISIBLE_RANGE_MS, MAX_VISIBLE_RANGE_MS,
   ZOOM_IN_FACTOR, ZOOM_OUT_FACTOR, EVENT_COLORS, enumerateDays,
-  normalizeId, formatDayLabel, getWeekNumber, getProjectDate,
+  normalizeId, formatDayLabel, getWeekNumber,
   getProjectTimelineDates, getWorkerIdsForProject,
 } from '@/src/features/schedule/scheduleUtils';
 import DateInput from '@/src/shared/components/DateInput';
+import PeopleTip from '@/src/shared/components/PeopleTip';
 
-export default function SchedulePage() {
+// parentProjectId (owner 09.12): the same Planering, inside an order's
+// «Sub-projects» tab — orders mode only, showing that order's sub-projects.
+export default function SchedulePage({ parentProjectId = null, onProjectClick = null } = {}) {
   const { loading: tasksLoading, fetchAllAccessible } = useTaskStore();
   const { loading: shiftsLoading, fetchAllAccessible: fetchShifts } = useShiftStore();
   const {
-    projects,
+    projects: storeProjects,
     loading: projectsLoading,
     fetchAll,
     fetchByCompany: fetchProjectsByCompany,
@@ -58,22 +64,46 @@ export default function SchedulePage() {
   } = useUserStore();
   const user = useAuthStore((state) => state.user);
 
-  const [mode, setMode] = useState('employees');
+  const embedded = Boolean(parentProjectId);
+  const projects = useMemo(() => (embedded
+    ? storeProjects.filter((p) => normalizeId(p.parentProjectId) === String(parentProjectId))
+      .sort((a, b) => String(a.beginningDate || '').localeCompare(String(b.beginningDate || '')))
+    : storeProjects), [embedded, storeProjects, parentProjectId]);
+  const [mode, setMode] = useState(embedded ? 'projects' : 'employees');
+  // Inside an order: its payment plan, so a stage's invoice shows on its bar (owner 09.12).
+  const paymentPlans = usePaymentPlanStore((s) => s.plans);
+  useEffect(() => {
+    if (embedded) void usePaymentPlanStore.getState().fetchByProject(parentProjectId);
+  }, [embedded, parentProjectId]);
+  const invoiceByStage = useMemo(() => {
+    const m = new Map();
+    if (!embedded) return m;
+    paymentPlans
+      .filter((plan) => String(plan.projectId?._id || plan.projectId) === String(parentProjectId))
+      .forEach((plan) => (plan.rows || []).forEach((row) => {
+        if (!row.subProjectId) return;
+        const amount = Number(row.amount) || ((Number(row.percent) || 0) * (Number(plan.contractAmount) || 0)) / 100;
+        const prev = m.get(String(row.subProjectId)) || { amount: 0, invoiced: true };
+        m.set(String(row.subProjectId), { amount: prev.amount + amount, invoiced: prev.invoiced && row.status === 'invoiced' });
+      }));
+    return m;
+  }, [embedded, paymentPlans, parentProjectId]);
   // Period model mirrors Shifts: 2 weeks / Month / Custom, navigated by offset.
   const [periodMode, setPeriodMode] = useState('2w'); // '1w' | '2w' | 'month' | 'custom' — always opens on 2 weeks (owner, 12.11)
   // Open on the view the user picked last time (per browser).
   const [viewPrefReady, setViewPrefReady] = useState(false);
   useEffect(() => {
+    if (embedded) return;
     try {
       const saved = JSON.parse(window.localStorage.getItem('planering-view') || '{}');
       if (['employees', 'projects'].includes(saved.mode)) setMode(saved.mode);
     } catch { /* storage blocked — keep defaults */ }
     setViewPrefReady(true); // batched with the restored values above
-  }, []);
+  }, [embedded]);
   useEffect(() => {
-    if (!viewPrefReady) return;
+    if (!viewPrefReady || embedded) return;
     try { window.localStorage.setItem('planering-view', JSON.stringify({ periodMode, mode })); } catch { /* ignore */ }
-  }, [periodMode, mode, viewPrefReady]);
+  }, [periodMode, mode, viewPrefReady, embedded]);
   const [periodOffset, setPeriodOffset] = useState(0);
   const [customRange, setCustomRange] = useState(() => ({
     from: dayjs().startOf('month'),
@@ -99,6 +129,21 @@ export default function SchedulePage() {
     const anchor = dayjs().add(periodOffset, 'month');
     return { from: anchor.startOf('month'), to: anchor.endOf('month') };
   }, [periodMode, periodOffset, customRange]);
+
+  // Inside an order: open on the whole span of its sub-projects at once (owner
+  // 09.12 «зайти — увидеть сразу»), as a custom period; later steps are the user's.
+  const spanSet = useRef(false);
+  useEffect(() => {
+    if (!embedded || spanSet.current || !projects.length) return;
+    const starts = projects.map((p) => p.beginningDate).filter(Boolean).map((d) => dayjs(d));
+    const ends = projects.map((p) => p.endDate || p.beginningDate).filter(Boolean).map((d) => dayjs(d));
+    if (!starts.length) return;
+    spanSet.current = true;
+    const from = starts.reduce((m, d) => (d.isBefore(m) ? d : m));
+    const to = ends.reduce((m, d) => (d.isAfter(m) ? d : m), from);
+    setCustomRange({ from: from.startOf('day'), to: to.endOf('day') });
+    setPeriodMode('custom');
+  }, [embedded, projects]);
 
   const { lang } = useLanguage();
   // Month + year of the shown period — sits above «Personal (N)» in the corner (owner 12.11).
@@ -295,21 +340,33 @@ export default function SchedulePage() {
     }, {});
   }, [users]);
 
+  // «3 pers.» — the order's team: workers and project admins.
+  const peopleLabel = useCallback((project) => {
+    const n = new Set([...(project?.workers || []), ...(project?.projectAdmins || [])].map(normalizeId).filter(Boolean)).size;
+    return t('{n} people').replace('{n}', n);
+  }, [t]);
+
+  // Names of the order's team, for the hover on its row and bar (owner 09.12).
+  const peopleNames = useCallback((project) => {
+    const ids = new Set([...(project?.workers || []), ...(project?.projectAdmins || [])].map(normalizeId).filter(Boolean));
+    return [...ids].map((id) => userMap[id]?.name).filter(Boolean).sort((a, b) => a.localeCompare(b));
+  }, [userMap]);
+
   const projectRows = useMemo(() => {
     return projects.map((project) => {
       const id = normalizeId(project);
-      const startDate = getProjectDate(project, 'beginningDate', 'createdAt');
-      const endDate = getProjectDate(project, 'endDate', 'updatedAt');
-
       return {
         id,
         title: project.name || 'Untitled project',
-        subtitle: project.status || project.location || 'Project',
-        rangeLabel: formatAdminDateRange(startDate, endDate, ' - ') || '-',
+        // Orders show how many people work them, not the status (owner 09.12).
+        subtitle: peopleLabel(project),
+        people: peopleNames(project),
+        // Only the order's own dates — no created/updated fallback in the label.
+        rangeLabel: project.beginningDate && project.endDate ? formatAdminDateRange(project.beginningDate, project.endDate, ' – ') : '-',
         height: LINE_HEIGHT,
       };
     }).filter((group) => group.id);
-  }, [projects]);
+  }, [projects, peopleLabel, peopleNames]);
 
   const employeeRows = useMemo(() => {
     const workerIds = new Set();
@@ -489,6 +546,11 @@ export default function SchedulePage() {
 
   const barDragged = useRef(false); // a bar was just dropped — the click that follows is not a click
   const handleItemClick = useCallback((itemId) => {
+    // Inside an order a sub-project bar opens that order's form (owner 09.12).
+    if (mode === 'projects' && onProjectClick && String(itemId).startsWith('project-')) {
+      onProjectClick(String(itemId).slice('project-'.length));
+      return;
+    }
     if (mode !== 'employees' || barDragged.current) return;
     if (String(itemId).startsWith('ph|')) {
       // Free day → handled on mouse-up (click = one day, drag = a range of days).
@@ -497,7 +559,7 @@ export default function SchedulePage() {
     const bar = barsById.get(itemId);
     if (!bar) return;
     setEditBar({ ...bar.meta, workerName: userMap[bar.meta.workerId]?.name || 'Employee' });
-  }, [mode, barsById, userMap]);
+  }, [mode, barsById, userMap, onProjectClick]);
 
   const handleSaveBar = useCallback(async ({ projectId, from, to }) => {
     if (!editBar) return;
@@ -621,7 +683,11 @@ export default function SchedulePage() {
           id: `project-${projectId}`,
           group: projectId,
           title: project.name || 'Untitled project',
-          subtitle: project.location || project.status || 'Project',
+          subtitle: peopleLabel(project),
+          people: peopleNames(project),
+          // The stage's own budget (owner 09.12: set in the stage form, seen on its bar).
+          budget: embedded ? Number(project.budget) || 0 : 0,
+          invoice: invoiceByStage.get(projectId) || null,
           start_time: dates.start,
           end_time: dates.end,
           canMove: false,
@@ -649,7 +715,7 @@ export default function SchedulePage() {
     });
     const shown = new Set(shownEmployees.map((r) => String(r.id)));
     return [...assignmentBars, ...extra].filter((it) => shown.has(String(it.group)));
-  }, [mode, projects, assignmentBars, employeeRows, shownEmployees, periodRange, absentCells, hoursByCell, t]);
+  }, [mode, projects, assignmentBars, employeeRows, shownEmployees, periodRange, absentCells, hoursByCell, t, peopleLabel, invoiceByStage, peopleNames, embedded]);
 
   // Week / 2 weeks = Google-Calendar view (hours on the left); Month / Custom = timeline (owner 12.11: back to Google view).
   const showCalendar = mode === 'employees' && (periodMode === '1w' || periodMode === '2w');
@@ -675,31 +741,20 @@ export default function SchedulePage() {
 
   // Create or edit a work order from the calendar: client (existing or new),
   // order fields, then the workers' bookings for every day of the range.
-  const handleOrderSave = useCallback(async ({ existingId, title, order = {}, clientId, newClient, from, to, weekdaysOnly, start, hours, workerIds, address, rows, note = '', files = [] }) => {
+  const handleOrderSave = useCallback(async (values) => {
+    const { title, order = {}, clientId, newClient, from, to, weekdaysOnly, start, hours, workerIds, address, rows, note = '' } = values;
     const noteField = note ? { note } : {};
-    // Documents / photos from the booking window go to the order's documents (owner 12.11).
-    const uploadFiles = async (pid) => {
-      if (!pid || !files.length) return;
-      const fd = new FormData();
-      files.forEach((f) => fd.append('documents', f));
-      await apiClient.post(`/projects/${pid}/documents`, fd).catch(() => appMessage.error(t('Could not save')));
-    };
     try {
-      // Add this booking (time, crew, articles) to an order that already exists.
-      if (existingId && !orderInit?.projectId) {
-        const days = enumerateDays(from, to).filter((d) => !weekdaysOnly || ![0, 6].includes(dayjs(d).day()));
-        const upd = {};
-        if (rows.length) upd.orderRows = [...(projectMap[existingId]?.orderRows || []), ...rows];
-        if ((order.littera || '') !== (projectMap[existingId]?.littera || '')) upd.littera = order.littera || '';
-        if (Object.keys(upd).length) await apiClient.put(`/projects/${existingId}`, upd);
-        const created = await Promise.all(workerIds.flatMap((userId) => days.map((date) => (
-          createAssignment({ userId, projectId: existingId, date, hours, startTime: start, ...noteField }).catch(() => null)
-        ))));
-        await uploadFiles(existingId);
-        recordUndo(t('Saved'), [], created.filter(Boolean).map((c) => c._id || c.id));
+      let projectId = orderInit?.projectId;
+      if (!projectId) {
+        // New order or a booking added to an existing one: the same code as the
+        // Order list and onboarding (owner 19.11 — one way to create an order).
+        const made = await createOrderFromBooking(values, { orders: projects, createAssignment });
+        recordUndo(t(made.added ? 'Saved' : 'Order created'), [], made.createdIds, [], made.added ? undefined : { projectId: made.projectId, clientId: made.clientId });
         setOrderInit(null);
         reloadProjects();
         refetchAssignments();
+        if (!made.added) appMessage.success(t('Order created'));
         return;
       }
       let cid = clientId;
@@ -713,59 +768,44 @@ export default function SchedulePage() {
       }
       const { toolIds = [], ...orderFields } = order;
       const cleanOrder = Object.fromEntries(Object.entries(orderFields).filter(([, v]) => v !== '' && v !== null && v !== undefined));
-      const payload = {
-        ...cleanOrder,
-        name: title,
-        beginningDate: from,
-        endDate: to,
-        workers: workerIds,
-        location: address,
-        orderRows: rows,
-        clientId: cid || null,
-      };
-      let projectId = orderInit?.projectId;
       const wanted = enumerateDays(from, to).filter((d) => !weekdaysOnly || ![0, 6].includes(dayjs(d).day()));
-      if (projectId) {
-        // Editing: only the order's own fields — never rewrite a project's team or dates from one booking.
-        await apiClient.put(`/projects/${projectId}`, { ...cleanOrder, name: title, location: address, orderRows: rows, clientId: cid || null });
-        // Change only the difference: removed people / days out of range go,
-        // new people / days come, kept bookings get the new time.
-        const oldDocs = docsOf(orderInit.assignmentIds);
-        const dayOf = (a) => (typeof a.date === 'string' ? a.date.slice(0, 10) : dayjs(a.date).format('YYYY-MM-DD'));
-        const keepWorkers = new Set(workerIds.map(String));
-        const toDelete = oldDocs.filter((a) => !keepWorkers.has(String(normalizeId(a.userId))) || dayOf(a) < from || dayOf(a) > to);
-        const kept = oldDocs.filter((a) => !toDelete.includes(a));
-        const have = new Set(kept.map((a) => `${normalizeId(a.userId)}|${dayOf(a)}`));
-        const toUpdate = kept.filter((a) => (a.startTime || '07:00') !== start || Number(a.hours) !== hours || (a.note || '') !== note);
-        const created = await Promise.all([
-          ...workerIds.flatMap((userId) => wanted
-            .filter((date) => !have.has(`${userId}|${date}`))
-            .map((date) => createAssignment({ userId, projectId, date, hours, startTime: start, ...noteField }).catch(() => null))),
-          ...toDelete.map((a) => removeAssignment(a._id || a.id).then(() => null).catch(() => null)),
-          ...toUpdate.map((a) => updateAssignment(a._id || a.id, { startTime: start, hours, note }).then(() => null).catch(() => null)),
-        ]);
-        recordUndo(t('Saved'), toDelete, created.filter(Boolean).map((c) => c._id || c.id),
-          toUpdate.map((a) => ({ id: a._id || a.id, prev: { startTime: a.startTime || '07:00', hours: Number(a.hours) || 8, note: a.note || '' } })));
-      } else {
-        const { data: project } = await apiClient.post('/projects', { orderType: 'service', ...payload });
-        projectId = project?._id || project?.id;
-        const made = await Promise.all(workerIds.flatMap((userId) => wanted.map((date) => (
-          createAssignment({ userId, projectId, date, hours, startTime: start, ...noteField }).catch(() => null)
-        ))));
-        recordUndo(t('Order created'), [], made.filter(Boolean).map((c) => c._id || c.id), [], { projectId, clientId: newClient ? cid : null });
+      // Editing: only the order's own fields — never rewrite a project's team or dates from one booking.
+      await apiClient.put(`/projects/${projectId}`, { ...cleanOrder, name: title, location: address, orderRows: rows, clientId: cid || null });
+      if (toolIds.length) await apiClient.post('/tools/attach-to-project', { projectId, toolIds }).catch(() => null);
+      // Change only the difference: removed people / days out of range go,
+      // new people / days come, kept bookings get the new time.
+      const oldDocs = docsOf(orderInit.assignmentIds);
+      const dayOf = (a) => (typeof a.date === 'string' ? a.date.slice(0, 10) : dayjs(a.date).format('YYYY-MM-DD'));
+      const keepWorkers = new Set(workerIds.map(String));
+      const toDelete = oldDocs.filter((a) => !keepWorkers.has(String(normalizeId(a.userId))) || dayOf(a) < from || dayOf(a) > to);
+      const kept = oldDocs.filter((a) => !toDelete.includes(a));
+      const have = new Set(kept.map((a) => `${normalizeId(a.userId)}|${dayOf(a)}`));
+      const toUpdate = kept.filter((a) => (a.startTime || '07:00') !== start || Number(a.hours) !== hours || (a.note || '') !== note);
+      const created = await Promise.all([
+        ...workerIds.flatMap((userId) => wanted
+          .filter((date) => !have.has(`${userId}|${date}`))
+          .map((date) => createAssignment({ userId, projectId, date, hours, startTime: start, ...noteField }).catch(() => null))),
+        ...toDelete.map((a) => removeAssignment(a._id || a.id).then(() => null).catch(() => null)),
+        ...toUpdate.map((a) => updateAssignment(a._id || a.id, { startTime: start, hours, note }).then(() => null).catch(() => null)),
+      ]);
+      recordUndo(t('Saved'), toDelete, created.filter(Boolean).map((c) => c._id || c.id),
+        toUpdate.map((a) => ({ id: a._id || a.id, prev: { startTime: a.startTime || '07:00', hours: Number(a.hours) || 8, note: a.note || '' } })));
+      if (values.files?.length) {
+        const fd = new FormData();
+        values.files.forEach((f) => fd.append('documents', f));
+        await apiClient.post(`/projects/${projectId}/documents`, fd).catch(() => appMessage.error(t('Could not save')));
       }
-      await uploadFiles(projectId);
-      if (toolIds.length && projectId) {
+      if (toolIds.length) {
         await apiClient.post('/tools/attach-to-project', { projectId, toolIds }).catch(() => null);
       }
       setOrderInit(null);
       reloadProjects();
       refetchAssignments();
-      appMessage.success(t(orderInit?.projectId ? 'Saved' : 'Order created'));
+      appMessage.success(t('Saved'));
     } catch (err) {
       appMessage.error(err?.response?.data?.message || t('Could not save'));
     }
-  }, [orderInit, projectMap, createAssignment, removeAssignment, updateAssignment, refetchAssignments, reloadProjects, docsOf, recordUndo, t]);
+  }, [orderInit, projects, createAssignment, removeAssignment, updateAssignment, refetchAssignments, reloadProjects, docsOf, recordUndo, t]);
 
   // Delete removes only the person whose block was clicked — never the whole crew.
   // «Ta bort ordern» (owner 12.11): the whole order goes — its bookings and the order itself.
@@ -1014,8 +1054,10 @@ export default function SchedulePage() {
       onContextMenu: (e) => { e.preventDefault(); e.stopPropagation(); setMenu({ x: e.clientX, y: e.clientY, ids: item.meta.ids }); },
     } : {};
     const isCopySource = !!item.meta?.ids && item.meta.ids.some((x) => copyIds.has(String(x)));
+    if (item.people?.length) delete itemProps.title;
     return (
-      <div key={key} {...itemProps} {...moveProps} className={`${itemProps.className || ''}${isCopySource ? ' is-copy-source' : ''}`}>
+      <PeopleTip key={key} names={item.people}>
+      <div {...itemProps} {...moveProps} className={`${itemProps.className || ''}${isCopySource ? ' is-copy-source' : ''}`}>
         {item.meta?.ids && !copySrc ? (
           <span
             className="schedule-page__task-copy"
@@ -1031,9 +1073,20 @@ export default function SchedulePage() {
         ) : null}
         <div className="schedule-page__task-content" style={{ maxHeight: itemContext.dimensions.height }}>
           <span className="schedule-page__task-title">{item.title}</span>
+          {item.budget ? (
+            <span className="schedule-page__task-invoice" title={t('Budget')}>
+              {t('Budget')} {formatAmount(item.budget, { decimals: false })} kr
+            </span>
+          ) : null}
+          {item.invoice ? (
+            <span className={`schedule-page__task-invoice${item.invoice.invoiced ? ' is-invoiced' : ''}`} title={item.invoice.invoiced ? t('Invoiced') : t('Planned invoice')}>
+              {item.invoice.invoiced ? '✓ ' : ''}{formatAmount(item.invoice.amount, { decimals: false })} kr
+            </span>
+          ) : null}
           <span className="schedule-page__task-subtitle">{item.subtitle}</span>
         </div>
       </div>
+      </PeopleTip>
     );
   };
 
@@ -1053,8 +1106,12 @@ export default function SchedulePage() {
         );
       })() : (
         <>
-          <span className="schedule-page__resource-name">{group.title}</span>
-          <span className="schedule-page__resource-role">{group.subtitle}</span>
+          {/* Name with the team size on its line, the order's dates under it (owner 09.12). */}
+          <span className="schedule-page__resource-name">
+            {group.title}
+            <PeopleTip names={group.people}><span className="schedule-page__resource-count">{group.subtitle}</span></PeopleTip>
+          </span>
+          <span className="schedule-page__resource-role">{group.rangeLabel !== '-' ? group.rangeLabel : ''}</span>
         </>
       )}
     </div>
@@ -1064,8 +1121,8 @@ export default function SchedulePage() {
     <section className="schedule-page" ref={rootRef}>
       <GridWorkspaceHeader
         className="schedule-page__header"
-        reserveRows
-        toggleRow={(
+        reserveRows={!embedded}
+        toggleRow={embedded ? null : (
           <>
             {scheduleTab === 'planering' ? (
               <>
@@ -1159,7 +1216,7 @@ export default function SchedulePage() {
           {/* Same people column as in Månad: header cell level with the date header, list below (owner 12.11). */}
           <div className="schedule-cal-people__title">
             <span className="schedule-corner__month">{monthLabel}</span>
-            <span>{`${t('Staff')} (${employeeRows.length})`}</span>
+            <span className="schedule-corner__count">{`${t('Staff')} (${employeeRows.length})`}</span>
           </div>
           {employeeRows.map((r) => {
             const id = String(r.id);
@@ -1222,14 +1279,19 @@ export default function SchedulePage() {
                 <SidebarHeader>
                   {({ getRootProps }) => (
                     <div {...getRootProps({ className: 'schedule-page__sidebar-header' })}>
-                      <span className="schedule-corner__month">{monthLabel}</span>
-                      <span>{`${mode === 'employees' ? t('Staff') : t('Projects')} (${groups.length})`}</span>
+                      <span className="schedule-corner__count">{`${mode === 'employees' ? t('Staff') : embedded ? t('Sub-projects') : t('Projects')} (${groups.length})`}</span>
                     </div>
                   )}
                 </SidebarHeader>
+                {/* Month sits over its weeks in the timeline, not in the corner (owner 09.12). */}
+                <DateHeader
+                  unit="month"
+                  height={30}
+                  labelFormat={([startTime]) => new Date(startTime.valueOf()).toLocaleDateString(lang, { month: 'long', year: 'numeric' })}
+                />
                 <DateHeader
                   unit="week"
-                  height={34}
+                  height={30}
                   labelFormat={([startTime]) => `${t('Week')} ${getWeekNumber(new Date(startTime.valueOf()))}`}
                 />
                 <DateHeader

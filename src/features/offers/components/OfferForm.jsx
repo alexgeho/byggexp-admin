@@ -15,6 +15,7 @@ import { documentCurrency } from '@/src/config/markets';
 import useWizardDraft from '@/src/shared/hooks/useWizardDraft';
 import { formatAmountIn, vatRateOptionsFor } from '@/src/features/invoicing/components/invoiceFormUtils';
 import InvoiceRows from '@/src/features/invoicing/components/InvoiceRows';
+import { DATE_PLACEMENTS } from '@/src/shared/components/DateInput';
 
 const STATUS_OPTIONS = [
   { value: 'draft', label: 'Draft' },
@@ -120,7 +121,12 @@ export default function OfferForm({ onClose, offerToEdit = null }) {
 
     const items = [...(form.getFieldValue('items') || [])];
     const current = items[rowIndex] || {};
-    const hasDescription = current.description && String(current.description).trim();
+    // Owner 23.11: picking another article replaces the description with its name.
+    // Only a hand-typed text (or an hours draft line) is kept — a description that
+    // is just some article's name came from an earlier pick and is swapped.
+    const typed = String(current.description || '').trim();
+    const isArticleName = articles.some((a) => String(a.name || '').trim() === typed);
+    const hasDescription = typed && !isArticleName;
     const hasPrice = current.price !== undefined && current.price !== null
       && current.price !== '' && Number(current.price) !== 0;
     items[rowIndex] = {
@@ -271,11 +277,11 @@ export default function OfferForm({ onClose, offerToEdit = null }) {
         </Form.Item>
 
         <Form.Item name="date" label={t('Offer date')} {...isoDateProps}>
-          <DatePicker format="YYYY-MM-DD" style={{ width: '100%' }} />
+          <DatePicker builtinPlacements={DATE_PLACEMENTS} format="YYYY-MM-DD" style={{ width: '100%' }} />
         </Form.Item>
 
         <Form.Item name="validUntil" label={t('Valid until')} {...isoDateProps}>
-          <DatePicker format="YYYY-MM-DD" style={{ width: '100%' }} />
+          <DatePicker builtinPlacements={DATE_PLACEMENTS} format="YYYY-MM-DD" style={{ width: '100%' }} />
         </Form.Item>
 
         {/* Customer: the block shared with the invoice form. */}

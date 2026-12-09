@@ -6,6 +6,7 @@ import { DownloadOutlined, FilePdfOutlined } from '@ant-design/icons';
 import apiClient from '@/src/api/apiClient';
 import { useT } from '@/src/i18n/LanguageProvider';
 import { formatApiError } from '@/src/utils/formError';
+import { DATE_PLACEMENTS } from '@/src/shared/components/DateInput';
 
 // Electronic personalliggare (attendance register) for one construction site,
 // derived from the workers' shift check-in/out times. Required by Skatteverket.
@@ -84,7 +85,7 @@ export default function ProjectPersonalliggareTab({ projectId }) {
     <div>
       <Space wrap style={{ marginBottom: 16 }} align="center">
         <span>{t('Period')}</span>
-        <DatePicker.RangePicker
+        <DatePicker.RangePicker builtinPlacements={DATE_PLACEMENTS}
           value={[dayjs(from), dayjs(to)]}
           format="YYYY-MM-DD"
           allowClear={false}

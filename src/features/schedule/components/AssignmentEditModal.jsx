@@ -4,6 +4,7 @@ import dayjs from 'dayjs';
 import { Select, Button } from '@/src/ui-kit';
 import { useT } from '@/src/i18n/LanguageProvider';
 import AdminModal from '@/src/shared/components/AdminModal';
+import { DATE_PLACEMENTS } from '@/src/shared/components/DateInput';
 
 // Edit an existing assignment bar: change project, shift/resize its dates, or
 // remove it. Persisted as day-rows by the parent (delete + recreate the range).
@@ -45,11 +46,11 @@ export default function AssignmentEditModal({ bar, projects, onCancel, onSave, o
         <div className="schedule-assign-modal__dates">
           <label className="schedule-assign-modal__field">
             <span>{t('From')}</span>
-            <DatePicker value={from} onChange={setFrom} allowClear={false} style={{ width: '100%' }} />
+            <DatePicker builtinPlacements={DATE_PLACEMENTS} value={from} onChange={setFrom} allowClear={false} style={{ width: '100%' }} />
           </label>
           <label className="schedule-assign-modal__field">
             <span>{t('To')}</span>
-            <DatePicker value={to} onChange={setTo} allowClear={false} style={{ width: '100%' }} />
+            <DatePicker builtinPlacements={DATE_PLACEMENTS} value={to} onChange={setTo} allowClear={false} style={{ width: '100%' }} />
           </label>
         </div>
       </div>

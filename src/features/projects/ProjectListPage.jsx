@@ -77,8 +77,23 @@ const readPinnedIds = (companyId) => {
 export default function ProjectListPage() {
   const { projects: storeProjects, loading, fetchAll, fetchByCompany, fetchMy, remove } = useProjectStore();
   // «Intern tid» is a payroll bucket, not a customer project — not listed here.
-  const projects = useMemo(() => storeProjects.filter((p) => !p.internal), [storeProjects]);
+  // Sub-projects (owner 09.12) are not listed on their own: only main orders,
+  // each with its sub-projects as rows that fold out under it.
+  const parentOf = (p) => (p.parentProjectId && typeof p.parentProjectId === 'object' ? p.parentProjectId._id : p.parentProjectId);
+  const projects = useMemo(() => storeProjects.filter((p) => !p.internal && !parentOf(p)), [storeProjects]);
+  const subsByParent = useMemo(() => {
+    const m = new Map();
+    storeProjects.forEach((p) => {
+      const parent = parentOf(p);
+      if (!parent) return;
+      if (!m.has(String(parent))) m.set(String(parent), []);
+      m.get(String(parent)).push(p);
+    });
+    m.forEach((list) => list.sort((x, y) => String(x.beginningDate || '').localeCompare(String(y.beginningDate || ''))));
+    return m;
+  }, [storeProjects]);
   const t = useT();
+  const [expandedKeys, setExpandedKeys] = useState([]);
   const currency = useCompanyCurrency();
   const [modalOpen, setModalOpen] = useState(false);
   const [editingProject, setEditingProject] = useState(null);
@@ -171,8 +186,8 @@ export default function ProjectListPage() {
       const bp = pinnedSet.has(b._id) ? 0 : 1;
       if (ap !== bp) return ap - bp;
       return activeComparator ? direction * activeComparator(a, b) : 0;
-    });
-  }, [projects, selectedStatus, pinnedSet, sortState, comparators]);
+    }).map((p) => (subsByParent.has(String(p._id)) ? { ...p, children: subsByParent.get(String(p._id)) } : p));
+  }, [projects, selectedStatus, pinnedSet, sortState, comparators, subsByParent]);
 
   const statusOptions = useMemo(() => {
     const counts = projects.reduce((acc, project) => {
@@ -202,6 +217,9 @@ export default function ProjectListPage() {
     setEditingProject(null);
     setModalOpen(false);
   };
+  // Owner 09.12: from the Orders page (left menu) an order is created with the
+  // full order form (address, client, dates, budget…); the short «Ny bokning»
+  // stays for onboarding and the calendar.
 
   useEffect(() => {
     const loadProjects = async () => {
@@ -240,6 +258,7 @@ export default function ProjectListPage() {
   const bulkDelete = useBulkDelete(remove);
 
   const columns = [
+    // Name, then Beginning / End and Status (owner 09.12), then the rest.
     {
       title: t('Name'),
       dataIndex: 'name',
@@ -264,9 +283,47 @@ export default function ProjectListPage() {
               </button>
             </Tooltip>
             <a onClick={() => navigate(getProjectDetailPath(pathname, record._id))}>{text}</a>
+            {/* Fold-out of the sub-projects sits after the order name (owner 09.12). */}
+            {record.children?.length ? (
+              <button
+                type="button"
+                className={`ant-table-row-expand-icon project-subs-toggle ant-table-row-expand-icon-${expandedKeys.includes(record._id) ? 'expanded' : 'collapsed'}`}
+                aria-label={t('Sub-projects')}
+                aria-expanded={expandedKeys.includes(record._id)}
+                onClick={(event) => {
+                  event.stopPropagation();
+                  setExpandedKeys((keys) => (keys.includes(record._id) ? keys.filter((k) => k !== record._id) : [...keys, record._id]));
+                }}
+              />
+            ) : null}
           </span>
         );
       },
+    },
+    {
+      title: t('Beginning'),
+      dataIndex: 'beginningDate',
+      key: 'beginningDate',
+      sorter: true,
+      sortOrder: sortOrderFor('beginningDate'),
+      render: (d) => formatAdminDate(d),
+    },
+    {
+      title: t('End'),
+      dataIndex: 'endDate',
+      key: 'endDate',
+      sorter: true,
+      sortOrder: sortOrderFor('endDate'),
+      render: (d) => formatAdminDate(d),
+    },
+    {
+      title: t('Status'),
+      dataIndex: 'status',
+      key: 'status',
+      width: 150, // room for «In progress» / «Pågående» without cutting (owner 09.12)
+      sorter: true,
+      sortOrder: sortOrderFor('status'),
+      render: (status) => <StatusTag status={status} />,
     },
     {
       title: t('Project manager'),
@@ -317,30 +374,6 @@ export default function ProjectListPage() {
       sorter: true,
       sortOrder: sortOrderFor('budget'),
       render: (budget) => (budget ? formatMoney(budget, currency, { decimals: false }) : '-'),
-    },
-    {
-      title: t('Beginning'),
-      dataIndex: 'beginningDate',
-      key: 'beginningDate',
-      sorter: true,
-      sortOrder: sortOrderFor('beginningDate'),
-      render: (d) => formatAdminDate(d),
-    },
-    {
-      title: t('End'),
-      dataIndex: 'endDate',
-      key: 'endDate',
-      sorter: true,
-      sortOrder: sortOrderFor('endDate'),
-      render: (d) => formatAdminDate(d),
-    },
-    {
-      title: t('Status'),
-      dataIndex: 'status',
-      key: 'status',
-      sorter: true,
-      sortOrder: sortOrderFor('status'),
-      render: (status) => <StatusTag status={status} />,
     },
     {
       title: t('Order type'),
@@ -397,6 +430,7 @@ export default function ProjectListPage() {
     <>
       <AdminTable
         dataSource={filteredProjects}
+        expandable={{ expandedRowKeys: expandedKeys, expandIcon: () => null, indentSize: 24 }}
         columns={columns}
         rowKey="_id"
         loading={loading}
@@ -423,6 +457,7 @@ export default function ProjectListPage() {
       >
         <ProjectCreateForm onClose={closeModal} projectToEdit={editingProject} />
       </AdminModal>
+
     </>
   );
 }

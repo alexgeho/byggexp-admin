@@ -1,0 +1,94 @@
+// Shared schedule page: always light like the client diary page.
+.plan-pub {
+  min-height: 100vh;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 32px 20px 48px;
+  background: #fff;
+  color: #052d50;
+  color-scheme: light;
+  font-family: Inter, Arial, sans-serif;
+}
+
+.plan-pub__center { display: flex; align-items: center; justify-content: center; min-height: 40vh; color: rgba(5, 45, 80, 0.68); }
+
+.plan-pub__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.plan-pub__head h1 { margin: 4px 0; font-size: 26px; }
+.plan-pub__kicker { color: rgba(5, 45, 80, 0.68); font-size: 13px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
+.plan-pub__sub, .plan-pub__muted { color: rgba(5, 45, 80, 0.68); font-size: 13px; font-weight: 400; }
+.plan-pub__logo { max-width: 120px; max-height: 48px; object-fit: contain; }
+
+// The grid scrolls sideways inside its frame on a phone; the page does not.
+.plan-pub__frame {
+  overflow-x: auto;
+  border: 1px solid #e7ecf0;
+  border-radius: 12px;
+}
+
+.plan-pub__grid {
+  display: grid;
+  grid-template-columns: 240px calc(var(--days) * var(--day));
+  min-width: max-content;
+}
+
+.plan-pub__corner,
+.plan-pub__name {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  padding: 10px 14px;
+  border-right: 1px solid #e7ecf0;
+  background: #fff;
+}
+
+.plan-pub__corner { color: rgba(5, 45, 80, 0.68); font-size: 13px; border-bottom: 1px solid #e7ecf0; }
+.plan-pub__weeks { display: flex; border-bottom: 1px solid #e7ecf0; }
+.plan-pub__week { flex: none; padding: 10px 6px; border-left: 1px solid #eef2f6; color: rgba(5, 45, 80, 0.68); font-size: 12px; white-space: nowrap; }
+
+.plan-pub__row { display: contents; }
+.plan-pub__row > * { border-bottom: 1px solid #eef2f6; }
+.plan-pub__name strong { font-size: 15px; font-weight: 600; }
+.plan-pub__names { margin-top: 2px; }
+
+.plan-pub__track { position: relative; min-height: 64px; }
+.plan-pub__line { position: absolute; top: 0; bottom: 0; width: 1px; background: #eef2f6; }
+.plan-pub__today { position: absolute; top: 0; bottom: 0; width: 2px; background: rgba(0, 137, 246, 0.5); }
+
+.plan-pub__bar {
+  position: absolute;
+  top: 50%;
+  height: 30px;
+  padding: 0 10px;
+  overflow: hidden;
+  border-radius: 8px;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 30px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transform: translateY(-50%);
+}
+
+.plan-pub__invoice {
+  margin-left: 8px;
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.3);
+  font-size: 11px;
+}
+
+@media (max-width: 600px) {
+  .plan-pub { padding: 24px 12px 40px; }
+  .plan-pub__grid { grid-template-columns: 172px calc(var(--days) * var(--day)); }
+  .plan-pub__corner, .plan-pub__name { padding: 10px 12px; }
+  .plan-pub__muted { font-size: 12px; white-space: nowrap; }
+  .plan-pub__names { white-space: normal; }
+}
