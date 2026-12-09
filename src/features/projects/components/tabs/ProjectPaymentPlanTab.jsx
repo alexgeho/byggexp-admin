@@ -154,6 +154,7 @@ export default function ProjectPaymentPlanTab({ projectId, project }) {
           allowClear
           value={v || undefined}
           placeholder={t('Stage')}
+          style={{ width: '100%' }}
           options={stages.map((st) => ({ value: getEntityId(st), label: st.name }))}
           onChange={(id) => {
             const st = stages.find((x) => getEntityId(x) === id);
