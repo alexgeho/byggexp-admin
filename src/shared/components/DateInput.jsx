@@ -36,6 +36,8 @@ export default function DateInput({ value, onChange, min, max, style, ...rest })
       value={parsed && parsed.isValid() ? parsed : null}
       onChange={(d) => onChange?.({ target: { value: d ? d.format(DATE_FORMAT) : '' } })}
       disabledDate={min || max ? disabledDate : undefined}
+      // An empty «to» field opens on its «from» month, not on today (owner 09.12).
+      defaultPickerValue={!parsed && min ? dayjs(min, DATE_FORMAT) : undefined}
       placeholder="ÅÅÅÅ-MM-DD"
       style={{ width: '100%', ...style }}
     />

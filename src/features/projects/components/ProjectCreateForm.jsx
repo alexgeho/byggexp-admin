@@ -76,6 +76,7 @@ export default function ProjectCreateForm({ onClose, projectToEdit = null, showS
   const watchedRadius = Form.useWatch('locationRadiusMeters', form);
   const useLocationAsName = Form.useWatch('useLocationAsName', form);
   const watchedClientId = Form.useWatch('clientId', form);
+  const watchedBeginning = Form.useWatch('beginningDate', form);
   const watchedToLocation = Form.useWatch('tripToLocation', form);
   const watchedToLatitude = Form.useWatch('tripToLatitude', form);
   const watchedToLongitude = Form.useWatch('tripToLongitude', form);
@@ -651,8 +652,14 @@ export default function ProjectCreateForm({ onClose, projectToEdit = null, showS
               <DatePicker format="YYYY-MM-DD" placeholder={t('Select date')} />
             </Field>
 
+            {/* The end calendar opens on the start month and starts there (owner 09.12: no paging forward). */}
             <Field name="endDate" label={t('End date')}>
-              <DatePicker format="YYYY-MM-DD" placeholder={t('Select date')} />
+              <DatePicker
+                format="YYYY-MM-DD"
+                placeholder={t('Select date')}
+                defaultPickerValue={watchedBeginning || undefined}
+                disabledDate={(d) => Boolean(watchedBeginning && d.isBefore(watchedBeginning, 'day'))}
+              />
             </Field>
           </div>
         </section>

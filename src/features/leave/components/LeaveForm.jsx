@@ -12,6 +12,7 @@ const today = () => new Date().toISOString().slice(0, 10);
 
 export default function LeaveForm({ onClose, requestToEdit = null }) {
   const [form] = Form.useForm();
+  const startDate = Form.useWatch('startDate', form);
   const { t, lang } = useLanguage();
   const [workers, setWorkers] = useState([]);
   const create = useLeaveStore((s) => s.create);
@@ -72,8 +73,9 @@ export default function LeaveForm({ onClose, requestToEdit = null }) {
         <Form.Item name="startDate" label={t('From')}>
           <DateInput />
         </Form.Item>
+        {/* «To» opens on the «From» month and can't be before it (owner 09.12). */}
         <Form.Item name="endDate" label={t('To')}>
-          <DateInput />
+          <DateInput min={startDate || undefined} />
         </Form.Item>
       </div>
 
