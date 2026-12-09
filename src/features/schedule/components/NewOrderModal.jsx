@@ -12,8 +12,8 @@ import { useT } from '@/src/i18n/LanguageProvider';
 const idOf = (x) => String(x?._id || x?.id || '');
 
 // «Ny bokning» outside Planering (owner 19.11: the order is created with the
-// same fields everywhere, the calendar window is the base) — the Order list's
-// «Lägg till order» and the onboarding step open exactly this window.
+// same fields everywhere, the calendar window is the base); 09.12: the Order
+// list now opens the full order form, onboarding keeps this window.
 export default function NewOrderModal({ open, onClose, onCreated }) {
   const t = useT();
   const user = useAuthStore((s) => s.user);
