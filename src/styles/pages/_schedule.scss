@@ -366,11 +366,12 @@
   min-width: 0;
 }
 
+// Not everything bold (owner 09.12): name semibold, the line under it regular.
 .schedule-page__resource-name {
   overflow: hidden;
   color: #031f38;
-  font-size: 16px;
-  font-weight: 900;
+  font-size: 15px;
+  font-weight: 600;
   line-height: 1.15;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -380,7 +381,7 @@
   overflow: hidden;
   color: rgba(5, 45, 80, 0.68);
   font-size: 13px;
-  font-weight: 700;
+  font-weight: 400;
   line-height: 1.1;
   text-overflow: ellipsis;
   white-space: nowrap;

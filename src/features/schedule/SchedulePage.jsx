@@ -36,7 +36,7 @@ import { formatAdminDateRange } from '@/src/utils/formatDateTime';
 import {
   SIDEBAR_WIDTH, LINE_HEIGHT, MIN_VISIBLE_RANGE_MS, MAX_VISIBLE_RANGE_MS,
   ZOOM_IN_FACTOR, ZOOM_OUT_FACTOR, EVENT_COLORS, enumerateDays,
-  normalizeId, formatDayLabel, getWeekNumber, getProjectDate,
+  normalizeId, formatDayLabel, getWeekNumber,
   getProjectTimelineDates, getWorkerIdsForProject,
 } from '@/src/features/schedule/scheduleUtils';
 import DateInput from '@/src/shared/components/DateInput';
@@ -328,15 +328,13 @@ export default function SchedulePage({ parentProjectId = null, onProjectClick = 
   const projectRows = useMemo(() => {
     return projects.map((project) => {
       const id = normalizeId(project);
-      const startDate = getProjectDate(project, 'beginningDate', 'createdAt');
-      const endDate = getProjectDate(project, 'endDate', 'updatedAt');
-
       return {
         id,
         title: project.name || 'Untitled project',
         // Orders show how many people work them, not the status (owner 09.12).
         subtitle: peopleLabel(project),
-        rangeLabel: formatAdminDateRange(startDate, endDate, ' - ') || '-',
+        // Only the order's own dates — no created/updated fallback in the label.
+        rangeLabel: project.beginningDate && project.endDate ? formatAdminDateRange(project.beginningDate, project.endDate, ' – ') : '-',
         height: LINE_HEIGHT,
       };
     }).filter((group) => group.id);
@@ -1064,7 +1062,8 @@ export default function SchedulePage({ parentProjectId = null, onProjectClick = 
       })() : (
         <>
           <span className="schedule-page__resource-name">{group.title}</span>
-          <span className="schedule-page__resource-role">{group.subtitle}</span>
+          {/* Order dates next to the team size (owner 09.12). */}
+          <span className="schedule-page__resource-role">{[group.rangeLabel !== '-' ? group.rangeLabel : '', group.subtitle].filter(Boolean).join(' · ')}</span>
         </>
       )}
     </div>
