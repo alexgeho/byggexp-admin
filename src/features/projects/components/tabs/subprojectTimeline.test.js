@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { asStage, dateTicks, daysBetween, followingShift } from './subprojectTimeline';
+import { asStage, dateTicks, daysBetween, followingShift, nextDay, stageColor } from './subprojectTimeline';
 import { timelineBounds } from './goalTimeline';
 
 const subs = [
@@ -33,5 +33,17 @@ describe('dateTicks', () => {
     expect(dateTicks(short).map((x) => x.left)).toEqual([0, 35, 70]);
     const long = timelineBounds([{ startDate: '2026-12-15', endDate: '2027-04-10' }]);
     expect(dateTicks(long)).toHaveLength(4);
+  });
+});
+
+describe('nextDay / stageColor', () => {
+  it('starts the next stage the day after, across months', () => {
+    expect(nextDay('2026-12-31')).toBe('2027-01-01');
+    expect(nextDay('2026-12-23T00:00:00.000Z')).toBe('2026-12-24');
+    expect(nextDay('')).toBe('');
+  });
+  it('gives neighbouring stages different colours', () => {
+    expect(stageColor(0)).not.toBe(stageColor(1));
+    expect(stageColor(8)).toBe(stageColor(0));
   });
 });

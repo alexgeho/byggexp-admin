@@ -8,6 +8,17 @@ const DAY = 86400000;
 export const dayOf = (d) => (d ? String(d).slice(0, 10) : '');
 const iso = (t) => new Date(t).toISOString().slice(0, 10);
 
+// The day after a 'YYYY-MM-DD' date: the next stage starts the day after the
+// previous one ends (owner 09.12). '' when there is no date.
+export const nextDay = (d) => {
+  const t = parseDay(dayOf(d));
+  return t == null ? '' : iso(t + DAY);
+};
+
+// One colour per stage so neighbouring bars are told apart (owner 09.12).
+export const STAGE_COLORS = ['#2f6fed', '#e8590c', '#12b886', '#7048e8', '#f59f00', '#0c8599', '#d6336c', '#5c940d'];
+export const stageColor = (i) => STAGE_COLORS[i % STAGE_COLORS.length];
+
 // Sub-project → the { startDate, endDate } shape the shared timeline helpers use.
 export const asStage = (p) => ({ startDate: dayOf(p.beginningDate), endDate: dayOf(p.endDate) });
 
