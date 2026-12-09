@@ -1661,6 +1661,8 @@ export const nb = {
   'N': 'N',
   'Add stage': 'Legg til etappe',
   '{n} people': '{n} pers.',
+  'Photos from the site': 'Bilder fra byggeplassen',
+  '{n} photos': '{n} bilder',
   'Sub-projects': 'Delprosjekter',
   'Sub-project': 'Delprosjekt',
   'Move': 'Flytt',

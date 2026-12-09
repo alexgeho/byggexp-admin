@@ -1535,6 +1535,8 @@ export const lt = {
   'N': 'N',
   'Add stage': 'Pridėti etapą',
   '{n} people': '{n} žm.',
+  'Photos from the site': 'Nuotraukos iš objekto',
+  '{n} photos': '{n} nuotr.',
   'Sub-projects': 'Subprojektai',
   'Sub-project': 'Subprojektas',
   'Move': 'Perkelti',

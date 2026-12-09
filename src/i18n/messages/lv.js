@@ -1535,6 +1535,8 @@ export const lv = {
   'N': 'N',
   'Add stage': 'Pievienot posmu',
   '{n} people': '{n} cilv.',
+  'Photos from the site': 'Foto no objekta',
+  '{n} photos': '{n} foto',
   'Sub-projects': 'Apakšprojekti',
   'Sub-project': 'Apakšprojekts',
   'Move': 'Pārbīdīt',

@@ -1,0 +1,51 @@
+.ata-photos {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.ata-photos__label {
+  color: #47617a;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.ata-photos__item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.ata-photos__item img {
+  display: block;
+  width: 96px;
+  height: 96px;
+  border: 1px solid #d3dde6;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.ata-photos__item a:hover img { border-color: #2582d9; }
+
+.ata-photos__text { min-width: 0; }
+
+.ata-photos__comment {
+  color: #052d50;
+  font-size: 14px;
+  white-space: pre-wrap;
+}
+
+.ata-photos__meta {
+  margin-top: 4px;
+  color: rgba(5, 45, 80, 0.68);
+  font-size: 12px;
+}
+
+.ata-photos__count {
+  margin-left: 8px;
+  color: rgba(5, 45, 80, 0.68);
+  font-size: 13px;
+}
+
+[data-theme='dark'] .ata-photos__comment { color: #e6edf5; }

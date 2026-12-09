@@ -1536,6 +1536,8 @@ export const bs = {
   'N': 'N',
   'Add stage': 'Dodaj etapu',
   '{n} people': '{n} os.',
+  'Photos from the site': 'Fotografije s gradilišta',
+  '{n} photos': '{n} fotografija',
   'Sub-projects': 'Podprojekti',
   'Sub-project': 'Podprojekt',
   'Move': 'Pomjeri',

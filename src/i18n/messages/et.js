@@ -1535,6 +1535,8 @@ export const et = {
   'N': 'N',
   'Add stage': 'Lisa etapp',
   '{n} people': '{n} in.',
+  'Photos from the site': 'Fotod objektilt',
+  '{n} photos': '{n} fotot',
   'Sub-projects': 'Alamprojektid',
   'Sub-project': 'Alamprojekt',
   'Move': 'Nihuta',

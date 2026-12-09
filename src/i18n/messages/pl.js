@@ -1548,6 +1548,8 @@ export const pl = {
   'N': 'N',
   'Add stage': 'Dodaj etap',
   '{n} people': '{n} os.',
+  'Photos from the site': 'Zdjęcia z budowy',
+  '{n} photos': '{n} zdjęć',
   'Sub-projects': 'Podprojekty',
   'Sub-project': 'Podprojekt',
   'Move': 'Przesuń',

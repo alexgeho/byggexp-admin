@@ -1638,6 +1638,8 @@ export const ru = {
   'N': 'N',
   'Add stage': 'Добавить этап',
   '{n} people': '{n} чел.',
+  'Photos from the site': 'Фото с объекта',
+  '{n} photos': '{n} фото',
   'Sub-projects': 'Подзаказы',
   'Sub-project': 'Подзаказ',
   'Move': 'Сдвинуть',

@@ -1548,6 +1548,8 @@ export const uk = {
   'N': 'N',
   'Add stage': 'Додати етап',
   '{n} people': '{n} ос.',
+  'Photos from the site': 'Фото з об\'єкта',
+  '{n} photos': '{n} фото',
   'Sub-projects': 'Підзамовлення',
   'Sub-project': 'Підзамовлення',
   'Move': 'Зсунути',

@@ -11,6 +11,9 @@ import {
   SendOutlined,
 } from '@ant-design/icons';
 import AdminModal from '@/src/shared/components/AdminModal';
+import { resolveToolPhotoUrl } from '@/src/utils/toolPhotos';
+import { formatAdminDateTime } from '@/src/utils/formatDateTime';
+import './ProjectAtaTab.scss';
 import AdminTableActions, { getActionsColumnProps } from '@/src/shared/components/AdminTableActions';
 import { useNavigate, useLocation } from '@/src/shared/routing/routerCompat';
 import { useAtaStore } from '@/src/store/ataStore';
@@ -59,7 +62,33 @@ const STATUS_NB = {
 
 const today = () => new Date().toISOString().slice(0, 10);
 
-function AtaForm({ form }) {
+// Site photos from the app, each with the builder's comment (owner 09.12).
+function AtaPhotos({ photos }) {
+  const { t } = useLanguage();
+  if (!photos?.length) return null;
+  return (
+    <div className="ata-photos">
+      <div className="ata-photos__label">{t('Photos from the site')}</div>
+      {photos.map((p, i) => (
+        <div className="ata-photos__item" key={`${p.url}-${i}`}>
+          {p.url ? (
+            <a href={resolveToolPhotoUrl(p.url)} target="_blank" rel="noreferrer">
+              <img src={resolveToolPhotoUrl(p.url)} alt="" />
+            </a>
+          ) : null}
+          <div className="ata-photos__text">
+            <div className="ata-photos__comment">{p.comment || '—'}</div>
+            <div className="ata-photos__meta">
+              {[p.authorName, p.createdAt ? formatAdminDateTime(p.createdAt) : ''].filter(Boolean).join(' · ')}
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function AtaForm({ form, photos }) {
   const { t, lang } = useLanguage();
   return (
     <Form id="ata-form" form={form} layout="vertical">
@@ -92,6 +121,7 @@ function AtaForm({ form }) {
       <Form.Item name="notes" label={t('Notes')}>
         <Input.TextArea rows={2} />
       </Form.Item>
+      <AtaPhotos photos={photos} />
     </Form>
   );
 }
@@ -189,7 +219,17 @@ export default function ProjectAtaTab({ projectId }) {
 
   const columns = [
     { title: t('No.'), dataIndex: 'number', key: 'number', width: 64, render: (v) => `#${v}` },
-    { title: t('Title'), dataIndex: 'title', key: 'title', render: (v) => v || '—' },
+    {
+      title: t('Title'),
+      dataIndex: 'title',
+      key: 'title',
+      render: (v, r) => (
+        <>
+          {v || '—'}
+          {r.photos?.length ? <span className="ata-photos__count">{t('{n} photos').replace('{n}', r.photos.length)}</span> : null}
+        </>
+      ),
+    },
     { title: t('Type'), dataIndex: 'type', key: 'type', render: typeLabel },
     { title: t('Date'), dataIndex: 'date', key: 'date', render: (v) => (v ? formatAdminDate(v) : '—') },
     {
@@ -306,7 +346,7 @@ export default function ProjectAtaTab({ projectId }) {
         destroyOnHidden
         width={640}
       >
-        <AtaForm form={form} />
+        <AtaForm form={form} photos={editing?.photos} />
       </AdminModal>
     </div>
   );

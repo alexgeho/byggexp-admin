@@ -1548,6 +1548,8 @@ export const fi = {
   'N': 'N',
   'Add stage': 'Lisää vaihe',
   '{n} people': '{n} hlö',
+  'Photos from the site': 'Kuvat työmaalta',
+  '{n} photos': '{n} kuvaa',
   'Sub-projects': 'Osaprojektit',
   'Sub-project': 'Osaprojekti',
   'Move': 'Siirrä',

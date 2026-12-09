@@ -1662,6 +1662,8 @@ export const sv = {
   'N': 'N',
   'Add stage': 'Lägg till etapp',
   '{n} people': '{n} pers.',
+  'Photos from the site': 'Foton från bygget',
+  '{n} photos': '{n} foton',
   'Sub-projects': 'Delprojekt',
   'Sub-project': 'Delprojekt',
   'Move': 'Flytta',
