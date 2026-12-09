@@ -1,5 +1,7 @@
+import { useEffect, useState } from 'react';
 import { Avatar } from 'antd';
 import {
+  ArrowLeftOutlined,
   CalendarOutlined,
   EnvironmentOutlined,
 } from '@ant-design/icons';
@@ -10,6 +12,9 @@ import {
 } from '@/src/features/projects/utils/projectDetailUtils';
 import apiClient from '@/src/api/apiClient';
 import { useT } from '@/src/i18n/LanguageProvider';
+import { getEntityId } from '@/src/utils/entityId';
+import { getProjectDetailPath } from '@/src/utils/projectRoutes';
+import { useNavigate, useLocation } from '@/src/shared/routing/routerCompat';
 
 const resolveAvatarUrl = (url) => {
   if (!url) {
@@ -31,9 +36,33 @@ export default function ProjectDetailHeader({
   const managerPerson = manager || resolveProjectPerson(project?.projectManagerId);
   const dateRange = formatProjectDateRange(project?.beginningDate, project?.endDate);
   const managerAvatarUrl = resolveAvatarUrl(managerPerson?.avatarUrl);
+  const navigate = useNavigate();
+  const { pathname } = useLocation();
+
+  // A sub-order shows its main order above the title — one click back (owner 09.12).
+  const parentRef = project?.parentProjectId;
+  const parentId = parentRef ? String(getEntityId(parentRef) || parentRef) : '';
+  const [parentName, setParentName] = useState(parentRef?.name || '');
+  useEffect(() => {
+    if (!parentId || parentRef?.name) return undefined;
+    let active = true;
+    apiClient.get(`/projects/${parentId}`)
+      .then(({ data }) => { if (active) setParentName(data?.name || data?.project?.name || ''); })
+      .catch(() => {});
+    return () => { active = false; };
+  }, [parentId, parentRef?.name]);
 
   return (
     <header className="project-detail-header">
+      {parentId && parentName ? (
+        <button
+          type="button"
+          className="project-detail-header__parent"
+          onClick={() => navigate(getProjectDetailPath(pathname, parentId))}
+        >
+          <ArrowLeftOutlined /> {parentName}
+        </button>
+      ) : null}
       <div className="project-detail-header__title-row">
         <h1 className="project-detail-header__title">{project.name}</h1>
         <StatusTag status={project.status} className="project-detail-header__status" />

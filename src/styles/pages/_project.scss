@@ -1086,3 +1086,10 @@
   .project-suborders__row { grid-template-columns: minmax(0, 1fr) auto; padding: 8px 12px; row-gap: 2px; }
   .project-suborders__row > :nth-child(3), .project-suborders__row > :nth-child(4) { display: none; }
 }
+
+// Sub-order header: the main order above the title, one click back (owner 09.12).
+.project-detail-header__parent {
+  display: inline-flex; align-items: center; gap: 6px; margin: 0 0 6px; padding: 0;
+  border: 0; background: none; cursor: pointer; font-size: 14px; font-weight: 600; color: #2f6fd0;
+}
+.project-detail-header__parent:hover { text-decoration: underline; }
