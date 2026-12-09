@@ -86,5 +86,9 @@
 }
 
 @media (max-width: 600px) {
-  .plan-pub__grid { grid-template-columns: 150px calc(var(--days) * var(--day)); }
+  .plan-pub { padding: 24px 12px 40px; }
+  .plan-pub__grid { grid-template-columns: 172px calc(var(--days) * var(--day)); }
+  .plan-pub__corner, .plan-pub__name { padding: 10px 12px; }
+  .plan-pub__muted { font-size: 12px; white-space: nowrap; }
+  .plan-pub__names { white-space: normal; }
 }
