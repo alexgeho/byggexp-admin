@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { EditOutlined, UndoOutlined, ZoomInOutlined, ZoomOutOutlined } from '@ant-design/icons';
+import { ClearOutlined, EditOutlined, UndoOutlined, ZoomInOutlined, ZoomOutOutlined } from '@ant-design/icons';
 import dayjs from 'dayjs';
 import { useParams } from '@/src/shared/routing/routerCompat';
 import { useLanguage, useT } from '@/src/i18n/LanguageProvider';
@@ -13,7 +13,9 @@ import './SchedulePublicView.scss';
 
 // Zoom steps (px per day): − / + on the page, like Planering (owner 09.12).
 const ZOOM = [6, 9, 12, 18, 26, 36, 48];
-const PEN = '#e5484d';
+// Pencil colours (owner 09.12: «не красным, а другими цветами»).
+const PENS = ['#1f6feb', '#16a34a', '#f59e0b', '#7c3aed', '#111827'];
+const PEN = PENS[0];
 
 // An order's schedule from a shared link (owner 09.12): the stages
 // (sub-orders) as bars on a week grid, read-only, no login. What shows per
@@ -33,6 +35,8 @@ export default function SchedulePublicView() {
   const [drawing, setDrawing] = useState(false);
   const [pending, setPending] = useState([]);
   const [sending, setSending] = useState(false);
+  const [pen, setPen] = useState(PEN);
+  const [erasing, setErasing] = useState(false);
   const live = useRef(null);
   const svgRef = useRef(null);
 
@@ -55,14 +59,26 @@ export default function SchedulePublicView() {
     const r = svgRef.current.getBoundingClientRect();
     return [Math.round(((e.clientX - r.left) / ZOOM[zoom]) * 100) / 100, Math.round(e.clientY - r.top)];
   };
+  // Eraser: a mark within 10 px of the pointer is rubbed out (sent marks too).
+  const rubOut = (e) => {
+    const [px, py] = pointOf(e);
+    const near = (st) => st.points.some(([x, y]) => Math.hypot((x - px) * ZOOM[zoom], y - py) < 10);
+    setPending((list) => list.filter((st) => !near(st)));
+    const hit = (data.strokes || []).filter(near);
+    if (!hit.length) return;
+    setData((d) => ({ ...d, strokes: (d.strokes || []).filter((st) => !hit.includes(st)) }));
+    hit.forEach((st) => { if (st.id) apiClient.delete(`/public/schedule/${token}/strokes/${st.id}`).catch(() => null); });
+  };
   const penDown = (e) => {
     if (!drawing) return;
     e.preventDefault();
     e.currentTarget.setPointerCapture?.(e.pointerId);
-    live.current = { color: PEN, points: [pointOf(e)] };
+    if (erasing) { live.current = 'erase'; rubOut(e); return; }
+    live.current = { color: pen, points: [pointOf(e)] };
     setPending((list) => [...list, live.current]);
   };
   const penMove = (e) => {
+    if (live.current === 'erase') { rubOut(e); return; }
     if (!live.current) return;
     const stroke = live.current;
     stroke.points = [...stroke.points, pointOf(e)];
@@ -74,8 +90,8 @@ export default function SchedulePublicView() {
     if (!strokes.length) return;
     setSending(true);
     try {
-      await apiClient.post(`/public/schedule/${token}/strokes`, { strokes });
-      setData((d) => ({ ...d, strokes: [...(d.strokes || []), ...strokes] }));
+      const { data: res } = await apiClient.post(`/public/schedule/${token}/strokes`, { strokes });
+      setData((d) => ({ ...d, strokes: [...(d.strokes || []), ...(res?.strokes || strokes)] }));
       setPending([]);
       setDrawing(false);
     } finally {
@@ -152,12 +168,24 @@ export default function SchedulePublicView() {
             className={`plan-pub__zoom${drawing ? ' is-on' : ''}`}
             aria-label={t('Draw')}
             title={t('Draw')}
-            onClick={() => { setDrawing((v) => !v); setPending([]); }}
+            onClick={() => { setDrawing((v) => !v); setPending([]); setErasing(false); }}
           >
             <EditOutlined />
           </button>
           {drawing ? (
             <>
+              {PENS.map((c) => (
+                <button
+                  key={c}
+                  type="button"
+                  className={`plan-pub__zoom plan-pub__pen${pen === c && !erasing ? ' is-on' : ''}`}
+                  aria-label={c}
+                  onClick={() => { setPen(c); setErasing(false); }}
+                >
+                  <span style={{ background: c }} />
+                </button>
+              ))}
+              <button type="button" className={`plan-pub__zoom${erasing ? ' is-on' : ''}`} aria-label={t('Erase')} title={t('Erase')} onClick={() => setErasing((v) => !v)}><ClearOutlined /></button>
               <button type="button" className="plan-pub__zoom" aria-label={t('Undo')} title={t('Undo')} disabled={!pending.length} onClick={() => setPending((list) => list.slice(0, -1))}><UndoOutlined /></button>
               <button type="button" className="plan-pub__send" disabled={!pending.length || sending} onClick={sendDrawing}>{t('Send')}</button>
             </>
@@ -226,7 +254,7 @@ export default function SchedulePublicView() {
             ))}
             <svg
               ref={svgRef}
-              className={`plan-pub__ink${drawing ? ' is-drawing' : ''}`}
+              className={`plan-pub__ink${drawing ? ' is-drawing' : ''}${erasing ? ' is-erasing' : ''}`}
               style={{ gridRow: `3 / span ${data.stages.length}` }}
               onPointerDown={penDown}
               onPointerMove={penMove}
@@ -235,7 +263,7 @@ export default function SchedulePublicView() {
             >
               {[...(data.strokes || []), ...pending].map((st, i) => (
                 <polyline
-                  key={i}
+                  key={st.id || `p${i}`}
                   points={st.points.map(([px, py]) => `${px * DAY_PX},${py}`).join(' ')}
                   stroke={st.color || PEN}
                   strokeWidth="3"

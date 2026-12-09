@@ -1550,6 +1550,7 @@ export const fi = {
   '{n} people': '{n} hlö',
   'Photos from the site': 'Kuvat työmaalta',
   '{n} photos': '{n} kuvaa',
+  'Erase': 'Pyyhi',
   'Draw': 'Piirrä',
   'Undo': 'Kumoa',
   'Clear the drawing': 'Tyhjennä piirros',

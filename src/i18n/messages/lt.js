@@ -1537,6 +1537,7 @@ export const lt = {
   '{n} people': '{n} žm.',
   'Photos from the site': 'Nuotraukos iš objekto',
   '{n} photos': '{n} nuotr.',
+  'Erase': 'Trinti',
   'Draw': 'Piešti',
   'Undo': 'Atšaukti',
   'Clear the drawing': 'Išvalyti piešinį',

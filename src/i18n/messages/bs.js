@@ -1538,6 +1538,7 @@ export const bs = {
   '{n} people': '{n} os.',
   'Photos from the site': 'Fotografije s gradilišta',
   '{n} photos': '{n} fotografija',
+  'Erase': 'Obriši',
   'Draw': 'Crtaj',
   'Undo': 'Poništi',
   'Clear the drawing': 'Obriši crtež',

@@ -1537,6 +1537,7 @@ export const et = {
   '{n} people': '{n} in.',
   'Photos from the site': 'Fotod objektilt',
   '{n} photos': '{n} fotot',
+  'Erase': 'Kustuta',
   'Draw': 'Joonista',
   'Undo': 'Võta tagasi',
   'Clear the drawing': 'Kustuta joonistus',

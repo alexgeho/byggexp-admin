@@ -1664,6 +1664,7 @@ export const sv = {
   '{n} people': '{n} pers.',
   'Photos from the site': 'Foton från bygget',
   '{n} photos': '{n} foton',
+  'Erase': 'Sudda',
   'Draw': 'Rita',
   'Clear the drawing': 'Rensa ritningen',
   'Sum of the stages’ budgets': 'Summan av etappernas budgetar',
