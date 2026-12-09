@@ -5,6 +5,7 @@ import dayjs from 'dayjs';
 import { Select } from '@/src/ui-kit';
 import { getEntityId } from '@/src/utils/entityId';
 import { useT } from '@/src/i18n/LanguageProvider';
+import { DATE_PLACEMENTS } from '@/src/shared/components/DateInput';
 
 // Plan a whole crew (Arbetslag) onto a project for a date range in one action.
 // The project is required: a booking always sits on an order (owner 17.11).
@@ -65,11 +66,11 @@ export default function TeamAssignModal({ open, teams, projects, onCancel, onCre
         <div className="schedule-assign-modal__dates">
           <label className="schedule-assign-modal__field">
             <span>{t('From')}</span>
-            <DatePicker value={from} onChange={setFrom} allowClear={false} style={{ width: '100%' }} />
+            <DatePicker builtinPlacements={DATE_PLACEMENTS} value={from} onChange={setFrom} allowClear={false} style={{ width: '100%' }} />
           </label>
           <label className="schedule-assign-modal__field">
             <span>{t('To')}</span>
-            <DatePicker value={to} onChange={setTo} allowClear={false} style={{ width: '100%' }} />
+            <DatePicker builtinPlacements={DATE_PLACEMENTS} value={to} onChange={setTo} allowClear={false} style={{ width: '100%' }} />
           </label>
         </div>
         <label className="schedule-assign-modal__field">

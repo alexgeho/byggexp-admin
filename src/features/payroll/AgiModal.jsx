@@ -7,6 +7,7 @@ import { appMessage } from '@/src/utils/appMessage';
 import { useLanguage } from '@/src/i18n/LanguageProvider';
 import { formatMoney } from '@/src/utils/formatCurrency';
 import { agiDeadline, agiProblemLabel } from './agi';
+import { DATE_PLACEMENTS } from '@/src/shared/components/DateInput';
 
 // Arbetsgivardeklaration for the month the pay went out: what to pay to the
 // skattekonto and the XML file to upload at Skatteverket (BankID).
@@ -61,7 +62,7 @@ export default function AgiModal({ open, onClose }) {
       width={520}
       destroyOnHidden
     >
-      <DatePicker
+      <DatePicker builtinPlacements={DATE_PLACEMENTS}
         picker="month"
         size="large"
         style={{ width: 200, marginBottom: 16 }}

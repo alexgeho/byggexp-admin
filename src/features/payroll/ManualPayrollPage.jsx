@@ -21,6 +21,7 @@ import { lastMonth, monthRange } from './payrollPeopleUtils';
 import {
   ENTERED_BASIS, ROW_TYPES, buildPayload, changeType, emptyRow, initialRows, isHourRow, rowAmount, totalGross,
 } from './manualPayrollUtils';
+import { DATE_PLACEMENTS } from '@/src/shared/components/DateInput';
 
 const TYPE_LABELS = {
   normal: 'Normal',
@@ -241,7 +242,7 @@ export default function ManualPayrollPage() {
     <div className="invoice-create-page">
       <Space className="invoice-create-page__toolbar" align="center" wrap>
         <Button icon={<ArrowLeftOutlined />} onClick={() => navigate(base)}>{t('Back to payroll')}</Button>
-        <DatePicker
+        <DatePicker builtinPlacements={DATE_PLACEMENTS}
           picker="month"
           size="large"
           style={{ width: 180 }}

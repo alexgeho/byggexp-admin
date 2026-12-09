@@ -434,7 +434,8 @@ $muted: #93a4bd;
   .admin-create-form .ant-input { color: $text; }
   .admin-create-form .ant-input-affix-wrapper { color: $text; }
   .admin-create-form .ant-picker input { color: $text; }
-  .admin-create-form .ant-select-selection-item { color: $text; }
+  .admin-create-form .ant-select-selection-item,
+  .admin-modal-form .ant-select-multiple .ant-select-selection-item { color: $text; }
   .admin-create-form .ant-input-textarea textarea { color: $text; }
   .project-location-field__value { color: $text; }
   .project-location-picker__search-input, .project-location-picker__search-input.ant-input { color: $text; }

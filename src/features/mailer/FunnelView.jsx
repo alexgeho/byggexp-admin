@@ -14,6 +14,7 @@ import FunnelRecipients from './FunnelRecipients';
 import './mailer.scss';
 import './funnel.scss';
 import { Select as UiSelect } from '@/src/ui-kit';
+import { DATE_PLACEMENTS } from '@/src/shared/components/DateInput';
 
 // Long mail text: 2 lines, expands/collapses in place.
 function Snippet({ text }) {
@@ -218,7 +219,7 @@ function PeriodPicker({ period, onPeriod }) {
     { label: t('This month'), value: [today.startOf('month'), today] },
   ];
   return (
-    <DatePicker.RangePicker
+    <DatePicker.RangePicker builtinPlacements={DATE_PLACEMENTS}
       className="mfunnel__period"
       value={period ? [dayjs(period[0]), dayjs(period[1])] : null}
       onChange={(v) => onPeriod(v ? [v[0].format('YYYY-MM-DD'), v[1].format('YYYY-MM-DD')] : null)}

@@ -22,6 +22,7 @@ import { AmountInput } from '@/src/ui-kit';
 import LocationSelectButton from '@/src/features/projects/components/LocationSelectButton';
 import WizardStepBar from '@/src/shared/components/WizardStepBar';
 import { STATUS_OPTIONS, clientOptionLabel, normalizeAmount } from '@/src/features/projects/components/projectFormUtils';
+import { DATE_PLACEMENTS } from '@/src/shared/components/DateInput';
 
 // Create is a short guided wizard (mirrors add-employee / add-client): the
 // basics first, then who works it, then schedule & money. Edit stays a single
@@ -649,12 +650,12 @@ export default function ProjectCreateForm({ onClose, projectToEdit = null, showS
           <h3 className="admin-modal-form__section-title">{t('Dates')}</h3>
           <div className="admin-modal-form__grid">
             <Field name="beginningDate" label={t('Start date')}>
-              <DatePicker format="YYYY-MM-DD" placeholder={t('Select date')} />
+              <DatePicker builtinPlacements={DATE_PLACEMENTS} format="YYYY-MM-DD" placeholder={t('Select date')} />
             </Field>
 
             {/* The end calendar opens on the start month and starts there (owner 09.12: no paging forward). */}
             <Field name="endDate" label={t('End date')}>
-              <DatePicker
+              <DatePicker builtinPlacements={DATE_PLACEMENTS}
                 format="YYYY-MM-DD"
                 placeholder={t('Select date')}
                 defaultPickerValue={watchedBeginning || undefined}

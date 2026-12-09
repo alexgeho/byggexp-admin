@@ -17,6 +17,7 @@ import { SHIFT_GRACE_MINUTE_OPTIONS, buildShiftSchedulePayload } from '@/src/uti
 import { DEFAULT_LOCATION_RADIUS_METERS } from '@/src/utils/projectLocationSearch';
 import { useAuthStore } from '@/src/store/authStore';
 import { appMessage } from '@/src/utils/appMessage';
+import { DATE_PLACEMENTS } from '@/src/shared/components/DateInput';
 
 const asTime = (hhmm) => dayjs(`2000-01-01T${hhmm}`);
 const EMPTY_CLIENT = {
@@ -441,13 +442,13 @@ export default function OrderQuickModal({ open, initial, employees, orders = [],
         <Section title={t('Time')} {...sec('time')}>
           <Fld label={t('From')}>
             <div className="order-pair">
-              <DatePicker value={from} onChange={changeFrom} allowClear={false} />
+              <DatePicker builtinPlacements={DATE_PLACEMENTS} value={from} onChange={changeFrom} allowClear={false} />
               <TimePicker value={asTime(start)} onChange={(v) => v && changeStart(v.format('HH:mm'))} format="HH:mm" minuteStep={15} allowClear={false} needConfirm={false} />
             </div>
           </Fld>
           <Fld label={t('To')}>
             <div className="order-pair">
-              <DatePicker value={to} onChange={setTo} allowClear={false} />
+              <DatePicker builtinPlacements={DATE_PLACEMENTS} value={to} onChange={setTo} allowClear={false} />
               <TimePicker value={asTime(end)} onChange={(v) => v && setEnd(v.format('HH:mm'))} format="HH:mm" minuteStep={15} allowClear={false} needConfirm={false} />
             </div>
           </Fld>

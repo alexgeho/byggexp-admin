@@ -15,6 +15,7 @@ import { documentCurrency } from '@/src/config/markets';
 import useWizardDraft from '@/src/shared/hooks/useWizardDraft';
 import { formatAmountIn, vatRateOptionsFor } from '@/src/features/invoicing/components/invoiceFormUtils';
 import InvoiceRows from '@/src/features/invoicing/components/InvoiceRows';
+import { DATE_PLACEMENTS } from '@/src/shared/components/DateInput';
 
 const STATUS_OPTIONS = [
   { value: 'draft', label: 'Draft' },
@@ -276,11 +277,11 @@ export default function OfferForm({ onClose, offerToEdit = null }) {
         </Form.Item>
 
         <Form.Item name="date" label={t('Offer date')} {...isoDateProps}>
-          <DatePicker format="YYYY-MM-DD" style={{ width: '100%' }} />
+          <DatePicker builtinPlacements={DATE_PLACEMENTS} format="YYYY-MM-DD" style={{ width: '100%' }} />
         </Form.Item>
 
         <Form.Item name="validUntil" label={t('Valid until')} {...isoDateProps}>
-          <DatePicker format="YYYY-MM-DD" style={{ width: '100%' }} />
+          <DatePicker builtinPlacements={DATE_PLACEMENTS} format="YYYY-MM-DD" style={{ width: '100%' }} />
         </Form.Item>
 
         {/* Customer: the block shared with the invoice form. */}

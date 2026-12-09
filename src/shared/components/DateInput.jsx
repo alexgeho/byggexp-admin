@@ -13,11 +13,11 @@ import dayjs from 'dayjs';
 // 'YYYY-MM-DD' strings like on the native input.
 export const DATE_FORMAT = 'YYYY-MM-DD';
 
-// The calendar slides to stay inside the window instead of being cut off:
-// owner 09.12 — near the bottom of a short page it opened upward and the month
-// header with the next/previous arrows was hidden above the window edge.
-const fit = { adjustX: 1, adjustY: 1, shiftX: true, shiftY: true };
-const PLACEMENTS = {
+// The calendar always opens downward and slides to stay inside the window,
+// never cut off (owner 09.12: opened upward, the month header with the arrows
+// was hidden above the window edge). Used by every date picker in the admin.
+const fit = { adjustX: 1, adjustY: 0, shiftX: true, shiftY: true };
+export const DATE_PLACEMENTS = {
   bottomLeft: { points: ['tl', 'bl'], offset: [0, 4], overflow: fit },
   bottomRight: { points: ['tr', 'br'], offset: [0, 4], overflow: fit },
   topLeft: { points: ['bl', 'tl'], offset: [0, -4], overflow: fit },
@@ -30,7 +30,7 @@ export default function DateInput({ value, onChange, min, max, style, ...rest })
     Boolean((min && d.isBefore(dayjs(min, DATE_FORMAT), 'day')) || (max && d.isAfter(dayjs(max, DATE_FORMAT), 'day')));
   return (
     <DatePicker
-      builtinPlacements={PLACEMENTS}
+      builtinPlacements={DATE_PLACEMENTS}
       {...rest}
       format={DATE_FORMAT}
       value={parsed && parsed.isValid() ? parsed : null}

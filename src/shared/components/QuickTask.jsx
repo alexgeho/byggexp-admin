@@ -11,6 +11,7 @@ import { useT } from '@/src/i18n/LanguageProvider';
 import { getEntityId } from '@/src/utils/entityId';
 import { parseQuickTask, dueChipLabel } from '@/src/utils/parseQuickTask';
 import './QuickTask.scss';
+import { DATE_PLACEMENTS } from '@/src/shared/components/DateInput';
 
 // Frictionless task capture: a floating "+" opens a single field — type,
 // Enter, done. Understands natural dates ("ring peter imorgon", "på fredag")
@@ -184,7 +185,7 @@ export default function QuickTask() {
       ) : null}
       {fromBooking ? (
         <div className="quick-task__row">
-          <DatePicker
+          <DatePicker builtinPlacements={DATE_PLACEMENTS}
            
             showTime={{ format: 'HH:mm', minuteStep: 15 }}
             format="YYYY-MM-DD HH:mm"
