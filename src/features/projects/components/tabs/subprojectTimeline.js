@@ -15,10 +15,6 @@ export const nextDay = (d) => {
   return t == null ? '' : iso(t + DAY);
 };
 
-// One colour per stage so neighbouring bars are told apart (owner 09.12).
-export const STAGE_COLORS = ['#2f6fed', '#e8590c', '#12b886', '#7048e8', '#f59f00', '#0c8599', '#d6336c', '#5c940d'];
-export const stageColor = (i) => STAGE_COLORS[i % STAGE_COLORS.length];
-
 // Sub-project → the { startDate, endDate } shape the shared timeline helpers use.
 export const asStage = (p) => ({ startDate: dayOf(p.beginningDate), endDate: dayOf(p.endDate) });
 

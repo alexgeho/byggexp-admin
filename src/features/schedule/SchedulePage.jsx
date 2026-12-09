@@ -41,11 +41,13 @@ import {
 } from '@/src/features/schedule/scheduleUtils';
 import DateInput from '@/src/shared/components/DateInput';
 
-export default function SchedulePage() {
+// parentProjectId (owner 09.12): the same Planering, inside an order's
+// «Sub-projects» tab — orders mode only, showing that order's sub-projects.
+export default function SchedulePage({ parentProjectId = null, onProjectClick = null } = {}) {
   const { loading: tasksLoading, fetchAllAccessible } = useTaskStore();
   const { loading: shiftsLoading, fetchAllAccessible: fetchShifts } = useShiftStore();
   const {
-    projects,
+    projects: storeProjects,
     loading: projectsLoading,
     fetchAll,
     fetchByCompany: fetchProjectsByCompany,
@@ -59,22 +61,28 @@ export default function SchedulePage() {
   } = useUserStore();
   const user = useAuthStore((state) => state.user);
 
-  const [mode, setMode] = useState('employees');
+  const embedded = Boolean(parentProjectId);
+  const projects = useMemo(() => (embedded
+    ? storeProjects.filter((p) => normalizeId(p.parentProjectId) === String(parentProjectId))
+      .sort((a, b) => String(a.beginningDate || '').localeCompare(String(b.beginningDate || '')))
+    : storeProjects), [embedded, storeProjects, parentProjectId]);
+  const [mode, setMode] = useState(embedded ? 'projects' : 'employees');
   // Period model mirrors Shifts: 2 weeks / Month / Custom, navigated by offset.
   const [periodMode, setPeriodMode] = useState('2w'); // '1w' | '2w' | 'month' | 'custom' — always opens on 2 weeks (owner, 12.11)
   // Open on the view the user picked last time (per browser).
   const [viewPrefReady, setViewPrefReady] = useState(false);
   useEffect(() => {
+    if (embedded) return;
     try {
       const saved = JSON.parse(window.localStorage.getItem('planering-view') || '{}');
       if (['employees', 'projects'].includes(saved.mode)) setMode(saved.mode);
     } catch { /* storage blocked — keep defaults */ }
     setViewPrefReady(true); // batched with the restored values above
-  }, []);
+  }, [embedded]);
   useEffect(() => {
-    if (!viewPrefReady) return;
+    if (!viewPrefReady || embedded) return;
     try { window.localStorage.setItem('planering-view', JSON.stringify({ periodMode, mode })); } catch { /* ignore */ }
-  }, [periodMode, mode, viewPrefReady]);
+  }, [periodMode, mode, viewPrefReady, embedded]);
   const [periodOffset, setPeriodOffset] = useState(0);
   const [customRange, setCustomRange] = useState(() => ({
     from: dayjs().startOf('month'),
@@ -100,6 +108,21 @@ export default function SchedulePage() {
     const anchor = dayjs().add(periodOffset, 'month');
     return { from: anchor.startOf('month'), to: anchor.endOf('month') };
   }, [periodMode, periodOffset, customRange]);
+
+  // Inside an order: open on the whole span of its sub-projects at once (owner
+  // 09.12 «зайти — увидеть сразу»), as a custom period; later steps are the user's.
+  const spanSet = useRef(false);
+  useEffect(() => {
+    if (!embedded || spanSet.current || !projects.length) return;
+    const starts = projects.map((p) => p.beginningDate).filter(Boolean).map((d) => dayjs(d));
+    const ends = projects.map((p) => p.endDate || p.beginningDate).filter(Boolean).map((d) => dayjs(d));
+    if (!starts.length) return;
+    spanSet.current = true;
+    const from = starts.reduce((m, d) => (d.isBefore(m) ? d : m));
+    const to = ends.reduce((m, d) => (d.isAfter(m) ? d : m), from);
+    setCustomRange({ from: from.startOf('day'), to: to.endOf('day') });
+    setPeriodMode('custom');
+  }, [embedded, projects]);
 
   const { lang } = useLanguage();
   // Month + year of the shown period — sits above «Personal (N)» in the corner (owner 12.11).
@@ -490,6 +513,11 @@ export default function SchedulePage() {
 
   const barDragged = useRef(false); // a bar was just dropped — the click that follows is not a click
   const handleItemClick = useCallback((itemId) => {
+    // Inside an order a sub-project bar opens that order's form (owner 09.12).
+    if (mode === 'projects' && onProjectClick && String(itemId).startsWith('project-')) {
+      onProjectClick(String(itemId).slice('project-'.length));
+      return;
+    }
     if (mode !== 'employees' || barDragged.current) return;
     if (String(itemId).startsWith('ph|')) {
       // Free day → handled on mouse-up (click = one day, drag = a range of days).
@@ -498,7 +526,7 @@ export default function SchedulePage() {
     const bar = barsById.get(itemId);
     if (!bar) return;
     setEditBar({ ...bar.meta, workerName: userMap[bar.meta.workerId]?.name || 'Employee' });
-  }, [mode, barsById, userMap]);
+  }, [mode, barsById, userMap, onProjectClick]);
 
   const handleSaveBar = useCallback(async ({ projectId, from, to }) => {
     if (!editBar) return;
@@ -1039,8 +1067,8 @@ export default function SchedulePage() {
     <section className="schedule-page" ref={rootRef}>
       <GridWorkspaceHeader
         className="schedule-page__header"
-        reserveRows
-        toggleRow={(
+        reserveRows={!embedded}
+        toggleRow={embedded ? null : (
           <>
             {scheduleTab === 'planering' ? (
               <>

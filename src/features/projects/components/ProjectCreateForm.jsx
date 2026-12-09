@@ -33,7 +33,11 @@ const STEPS = [
   { key: 'plan', label: 'Schedule & budget' },
 ];
 
-export default function ProjectCreateForm({ onClose, projectToEdit = null, showSubmitButton = false, guided = false }) {
+// defaults: prefill for a new order (a sub-project gets its parent's place,
+// client and the next free day, plus parentProjectId — owner 09.12: a
+// sub-project is created with the same form as any order).
+// onSaved(project): called with the saved order after create / update.
+export default function ProjectCreateForm({ onClose, projectToEdit = null, showSubmitButton = false, guided = false, defaults = null, onSaved = null }) {
   const t = useT();
   const [form] = Form.useForm();
   const isCreate = !projectToEdit;
@@ -199,9 +203,10 @@ export default function ProjectCreateForm({ onClose, projectToEdit = null, showS
         workDayEndTime: dayjs('16:00', 'HH:mm'),
         startGraceMinutes: 20,
         endGraceMinutes: 20,
+        ...(defaults || {}),
       });
     }
-  }, [projectToEdit, form, isCompanyAdmin, user]);
+  }, [projectToEdit, form, isCompanyAdmin, user]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     if (useLocationAsName && watchedLocation) {
@@ -288,13 +293,15 @@ export default function ProjectCreateForm({ onClose, projectToEdit = null, showS
         if (!projectId) {
           throw new Error('Project id is missing');
         }
-        await updateProject(projectId, payload);
+        const updated = await updateProject(projectId, payload);
         if (values.toolIds?.length) {
           await attachToolsToProject(projectId, values.toolIds);
         }
+        onSaved?.(updated);
         message.success(t('Project updated'));
       } else {
-        const createdProject = await create(payload);
+        const createdProject = await create(defaults?.parentProjectId ? { ...payload, parentProjectId: defaults.parentProjectId } : payload);
+        onSaved?.(createdProject);
         const projectId = getEntityId(createdProject);
         if (values.toolIds?.length && projectId) {
           await attachToolsToProject(projectId, values.toolIds);
