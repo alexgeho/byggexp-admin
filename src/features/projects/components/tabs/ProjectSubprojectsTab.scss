@@ -1,3 +1,4 @@
-/* Sub-projects tab (owner 09.12): the add button over the embedded Planering. */
-.subprojects-tab__bar { display: flex; justify-content: flex-end; margin-bottom: 12px; }
+/* Sub-projects tab (owner 09.12): the add button sits in the tab row (shared
+   .project-overview-tab__toolbar), Planering fills the tab below. */
+.subprojects-tab { position: relative; }
 .subprojects-tab__empty { margin: 0; font-size: 14px; color: var(--g-muted); }

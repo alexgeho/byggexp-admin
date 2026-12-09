@@ -87,7 +87,8 @@ export default function ProjectSubprojectsTab({ project, projectId }) {
 
   return (
     <div className="subprojects-tab">
-      <div className="subprojects-tab__bar">
+      {/* Same spot as «Customize» on the overview: right end of the tab row (owner 09.12). */}
+      <div className="project-overview-tab__toolbar">
         <Button icon={<PlusOutlined />} onClick={() => setForm({ edit: null })}>{t('Add sub-project')}</Button>
       </div>
       {subs.length ? (
