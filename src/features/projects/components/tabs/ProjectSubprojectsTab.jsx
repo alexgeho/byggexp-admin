@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { App } from 'antd';
-import { PlusOutlined } from '@ant-design/icons';
+import { LinkOutlined, PlusOutlined } from '@ant-design/icons';
 import dayjs from 'dayjs';
 import { Button } from '@/src/ui-kit';
 import { useT } from '@/src/i18n/LanguageProvider';
@@ -9,6 +9,7 @@ import { formatApiError } from '@/src/utils/formError';
 import AdminModal from '@/src/shared/components/AdminModal';
 import ProjectCreateForm from '@/src/features/projects/components/ProjectCreateForm';
 import SchedulePage from '@/src/features/schedule/SchedulePage';
+import ScheduleShareModal from './ScheduleShareModal';
 import { useProjectStore } from '@/src/store/projectStore';
 import { useAuthStore } from '@/src/store/authStore';
 import { getEntityId } from '@/src/utils/entityId';
@@ -27,6 +28,7 @@ export default function ProjectSubprojectsTab({ project, projectId }) {
   const user = useAuthStore((s) => s.user);
   const storeProjects = useProjectStore((s) => s.projects);
   const [form, setForm] = useState(null); // { edit: project | null }
+  const [shareOpen, setShareOpen] = useState(false);
 
   const subs = useMemo(
     () => storeProjects
@@ -88,9 +90,11 @@ export default function ProjectSubprojectsTab({ project, projectId }) {
   return (
     <div className="subprojects-tab">
       {/* Same spot as «Customize» on the overview: right end of the tab row (owner 09.12). */}
-      <div className="project-overview-tab__toolbar">
+      <div className="project-overview-tab__toolbar subprojects-tab__actions">
+        {subs.length ? <Button variant="secondary" icon={<LinkOutlined />} onClick={() => setShareOpen(true)}>{t('Share')}</Button> : null}
         <Button icon={<PlusOutlined />} onClick={() => setForm({ edit: null })}>{t('Add sub-project')}</Button>
       </div>
+      <ScheduleShareModal projectId={projectId} open={shareOpen} onClose={() => setShareOpen(false)} />
       {subs.length ? (
         <SchedulePage
           parentProjectId={projectId}
