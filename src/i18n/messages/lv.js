@@ -1537,7 +1537,6 @@ export const lv = {
   '{n} people': '{n} cilv.',
   'Photos from the site': 'Foto no objekta',
   '{n} photos': '{n} foto',
-  'Erase': 'Dzēst',
   'Draw': 'Zīmēt',
   'Undo': 'Atsaukt',
   'Clear the drawing': 'Notīrīt zīmējumu',

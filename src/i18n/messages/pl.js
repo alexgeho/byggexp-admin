@@ -1550,7 +1550,6 @@ export const pl = {
   '{n} people': '{n} os.',
   'Photos from the site': 'Zdjęcia z budowy',
   '{n} photos': '{n} zdjęć',
-  'Erase': 'Gumka',
   'Draw': 'Rysuj',
   'Undo': 'Cofnij',
   'Clear the drawing': 'Wyczyść rysunek',

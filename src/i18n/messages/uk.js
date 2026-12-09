@@ -1550,7 +1550,6 @@ export const uk = {
   '{n} people': '{n} ос.',
   'Photos from the site': 'Фото з об\'єкта',
   '{n} photos': '{n} фото',
-  'Erase': 'Стерти',
   'Draw': 'Малювати',
   'Undo': 'Скасувати',
   'Clear the drawing': 'Стерти малюнок',
