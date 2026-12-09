@@ -163,7 +163,7 @@ export default function ProjectDetailPage() {
       ...(!currentProject?.parentProjectId ? [{
         key: 'subprojects',
         label: t('Sub-projects'),
-        children: <ProjectSubprojectsTab project={currentProject} projectId={id} />,
+        children: <ProjectSubprojectsTab project={currentProject} projectId={id} onChanged={refreshProject} />,
       }, {
         key: 'suborders',
         label: t('Sub-projects'),

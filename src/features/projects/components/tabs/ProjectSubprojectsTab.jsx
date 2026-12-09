@@ -11,6 +11,7 @@ import ProjectCreateForm from '@/src/features/projects/components/ProjectCreateF
 import SchedulePage from '@/src/features/schedule/SchedulePage';
 import ScheduleShareModal from './ScheduleShareModal';
 import { useProjectStore } from '@/src/store/projectStore';
+import { usePaymentPlanStore } from '@/src/store/paymentPlanStore';
 import { useAuthStore } from '@/src/store/authStore';
 import { getEntityId } from '@/src/utils/entityId';
 import { dayOf, daysBetween, followingShift, nextDay } from './subprojectTimeline';
@@ -22,7 +23,7 @@ const idOf = (x) => (x && typeof x === 'object' ? getEntityId(x) : x);
 // showing only this order's sub-projects, and the same order form to create or
 // edit one (a sub-project is an order: place, team, client, dates, economy).
 // Moving an end date asks whether the following sub-projects move too.
-export default function ProjectSubprojectsTab({ project, projectId }) {
+export default function ProjectSubprojectsTab({ project, projectId, onChanged }) {
   const t = useT();
   const { modal, message } = App.useApp();
   const user = useAuthStore((s) => s.user);
@@ -124,7 +125,14 @@ export default function ProjectSubprojectsTab({ project, projectId }) {
           <ProjectCreateForm
             projectToEdit={editing}
             defaults={editing ? null : defaults}
-            onSaved={(saved) => { if (editing) afterSave(editing, saved); }}
+            onSaved={(saved) => {
+              // The server re-sums the order budget and the stage payment rows:
+              // read them again so the bars show the new amount (owner 09.12).
+              reload()?.catch?.(() => null);
+              void usePaymentPlanStore.getState().fetchByProject(projectId);
+              onChanged?.();
+              if (editing) afterSave(editing, saved);
+            }}
             onClose={() => setForm(null)}
           />
         ) : null}
