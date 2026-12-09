@@ -304,7 +304,7 @@ export default function ProjectOverviewTab({
           </div>
           {/* Every step with its amount (owner 09.12), not only the next one. */}
           <div className="project-miniplan__list">
-            {planRows.map((row, i) => (
+            {[...planRows].sort((a, b) => String(a.plannedDate || '').localeCompare(String(b.plannedDate || ''))).map((row, i) => (
               <div key={row._id || i} className={`project-miniplan__row${row.status === 'invoiced' ? ' is-done' : ''}`}>
                 <span>{row.status === 'invoiced' ? '✓ ' : ''}{row.description || t('Milestone')}</span>
                 <strong>{formatMoney(planRowAmount(row), currency, { decimals: false })}</strong>
