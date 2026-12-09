@@ -6,6 +6,8 @@ import StatIcon from '@/src/shared/components/StatIcon';
 import { formatClientName } from '@/src/utils/clientName';
 import { useShiftStore } from '@/src/store/shiftStore';
 import { usePaymentPlanStore } from '@/src/store/paymentPlanStore';
+import { useProjectStore } from '@/src/store/projectStore';
+import { getEntityId } from '@/src/utils/entityId';
 import { formatAmount, formatMoney } from '@/src/utils/formatCurrency';
 import { useCompanyCurrency } from '@/src/hooks/useActiveCompany';
 import { formatProjectOverviewDate } from '@/src/features/projects/utils/projectDetailUtils';
@@ -35,7 +37,18 @@ export default function ProjectOverviewTab({
   const currency = useCompanyCurrency();
   const { shifts, fetchAllAccessible } = useShiftStore();
   const { plans: paymentPlans, fetchByProject: fetchPaymentPlan } = usePaymentPlanStore();
-  const { invoicedTotal, supplierCost, orderedMaterialCost, expenseCost, approvedAta, laborCost, teamCount } = useProjectOverviewData(projectId);
+  // Sub-orders' people count in «Total workers» too (owner 09.12).
+  const storeProjects = useProjectStore((s) => s.projects);
+  const subIds = useMemo(
+    () => storeProjects
+      .filter((p) => {
+        const parent = p.parentProjectId && typeof p.parentProjectId === 'object' ? getEntityId(p.parentProjectId) : p.parentProjectId;
+        return parent && String(parent) === String(projectId);
+      })
+      .map((p) => String(getEntityId(p))),
+    [storeProjects, projectId],
+  );
+  const { invoicedTotal, supplierCost, orderedMaterialCost, expenseCost, approvedAta, laborCost, teamCount } = useProjectOverviewData(projectId, subIds);
 
   useEffect(() => {
     if (projectId) void fetchPaymentPlan(projectId);

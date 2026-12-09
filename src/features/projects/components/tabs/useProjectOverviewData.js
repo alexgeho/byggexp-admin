@@ -6,7 +6,7 @@ import { materialOrdersApi } from '@/src/features/materialOrders/materialOrdersA
 // (labour cost, team size, supplier + expense costs, approved ÄTA, invoiced
 // total). Each is an independent best-effort fetch that resets to 0/null on
 // error, so one failing endpoint never blanks the others.
-export function useProjectOverviewData(projectId) {
+export function useProjectOverviewData(projectId, subIds = []) {
   const [invoicedTotal, setInvoicedTotal] = useState(0);
   const [supplierCost, setSupplierCost] = useState(0);
   const [orderedMaterialCost, setOrderedMaterialCost] = useState(0);
@@ -27,15 +27,21 @@ export function useProjectOverviewData(projectId) {
 
   // Real headcount from the same endpoint the Team card uses, so "Total
   // workers" matches the team list instead of the stale project.workers array.
+  // Owner 09.12: everyone on the sub-orders counts too — each person once.
+  const subKey = (subIds || []).join(',');
   useEffect(() => {
     if (!projectId) return undefined;
     let active = true;
-    apiClient
-      .get(`/users/project/${projectId}`)
-      .then(({ data }) => { if (active) setTeamCount(Array.isArray(data) ? data.length : null); })
+    const ids = [projectId, ...(subKey ? subKey.split(',') : [])];
+    Promise.all(ids.map((id) => apiClient.get(`/users/project/${id}`).then(({ data }) => data).catch(() => [])))
+      .then((lists) => {
+        const people = new Set();
+        lists.forEach((list) => (Array.isArray(list) ? list : []).forEach((u) => people.add(String(u?._id || u?.id || u))));
+        if (active) setTeamCount(people.size);
+      })
       .catch(() => { if (active) setTeamCount(null); });
     return () => { active = false; };
-  }, [projectId]);
+  }, [projectId, subKey]);
 
   useEffect(() => {
     if (!projectId) return undefined;
