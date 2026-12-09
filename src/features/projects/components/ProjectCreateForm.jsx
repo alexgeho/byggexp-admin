@@ -63,6 +63,9 @@ export default function ProjectCreateForm({ onClose, projectToEdit = null, showS
   // Route control (owner 05.12): a trip order («Resa») has Från (its place),
   // Till and an allowed deviation; the server turns them into the road.
   const isTrip = projectToEdit?.orderType === 'trip';
+  // A sub-project works at its parent's address (owner 09.12): no address
+  // field, so a wrong one can't be picked; the parent's place is kept as is.
+  const isSub = Boolean(defaults?.parentProjectId || projectToEdit?.parentProjectId);
   const [toPickerOpen, setToPickerOpen] = useState(false);
   const [clientModalOpen, setClientModalOpen] = useState(false);
   const [userModalOpen, setUserModalOpen] = useState(false);
@@ -209,11 +212,11 @@ export default function ProjectCreateForm({ onClose, projectToEdit = null, showS
   }, [projectToEdit, form, isCompanyAdmin, user]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
-    if (useLocationAsName && watchedLocation) {
+    if (useLocationAsName && watchedLocation && !isSub) {
       // A trip is named «Från → Till», as in the app.
       form.setFieldValue('name', isTrip && watchedToLocation ? `${watchedLocation} → ${watchedToLocation}` : watchedLocation);
     }
-  }, [form, useLocationAsName, watchedLocation, isTrip, watchedToLocation]);
+  }, [form, useLocationAsName, watchedLocation, isTrip, watchedToLocation, isSub]);
 
   const onFinish = async (values) => {
     // In the create wizard, submitting (Next / Enter) just advances a step until
@@ -419,6 +422,7 @@ export default function ProjectCreateForm({ onClose, projectToEdit = null, showS
         <section className="admin-modal-form__section">
           <h3 className="admin-modal-form__section-title">{t('General')}</h3>
           <div className="admin-modal-form__grid">
+            {isSub ? null : (
             <div className="admin-modal-form__grid-item--full">
               <Field
                 name="location"
@@ -445,6 +449,7 @@ export default function ProjectCreateForm({ onClose, projectToEdit = null, showS
                 <LocationSelectButton onOpen={() => setLocationPickerOpen(true)} />
               </Field>
             </div>
+            )}
 
             {isTrip ? (
               <>
@@ -459,11 +464,13 @@ export default function ProjectCreateForm({ onClose, projectToEdit = null, showS
               </>
             ) : null}
 
+            {isSub ? null : (
             <div className="admin-modal-form__grid-item--full">
               <Field name="useLocationAsName" label={t('Use location as name')} valuePropName="checked">
                 <Switch />
               </Field>
             </div>
+            )}
 
             <Field
               name="name"
@@ -472,7 +479,7 @@ export default function ProjectCreateForm({ onClose, projectToEdit = null, showS
             >
               <UiInput
                 placeholder={t('Project name')}
-                readOnly={useLocationAsName}
+                readOnly={useLocationAsName && !isSub}
                 onFocus={() => {
                   // Clicking into the name field means the user wants a custom
                   // name: stop mirroring the location and clear the mirrored
