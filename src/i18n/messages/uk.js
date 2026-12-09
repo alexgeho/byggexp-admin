@@ -1547,7 +1547,6 @@ export const uk = {
   'Split': 'Розділити',
   'N': 'N',
   'Add stage': 'Додати етап',
-  'Trade stages': 'Етапи за професіями',
   'Add a task to this stage': 'Додати завдання до цього етапу',
   'No unassigned tasks': 'Немає непризначених завдань',
   'Remove from stage': 'Видалити з етапу',

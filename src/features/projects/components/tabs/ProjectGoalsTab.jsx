@@ -14,7 +14,7 @@ import { useT } from '@/src/i18n/LanguageProvider';
 import { useTaskStore } from '@/src/store/taskStore';
 import { getProjectGoal, updateProjectGoal } from '@/src/api/goals';
 import { formatApiError } from '@/src/utils/formError';
-import { criticalPath, stageBar, timelineBounds, weekBounds, weekColumns, STAGE_PRESETS, UE_PRESETS } from './goalTimeline';
+import { criticalPath, stageBar, timelineBounds } from './goalTimeline';
 import './ProjectGoalsTab.scss';
 import DateInput from '@/src/shared/components/DateInput';
 
@@ -135,8 +135,7 @@ export default function ProjectGoalsTab({ projectId }) {
   const [view, setView] = useState('roadmap');
 
   const critical = useMemo(() => criticalPath(stages), [stages]);
-  const bounds = useMemo(() => weekBounds(timelineBounds(stages)), [stages]);
-  const weeks = useMemo(() => weekColumns(bounds), [bounds]);
+  const bounds = useMemo(() => timelineBounds(stages), [stages]);
 
   useEffect(() => {
     void fetchAllAccessible().catch(() => {});
@@ -221,19 +220,6 @@ export default function ProjectGoalsTab({ projectId }) {
 
   const blankStage = (i, keySuffix) => ({ key: `s${i}-${keySuffix}`, title: `${t('Stage')} ${i + 1}`, taskIds: [], startDate: '', endDate: '', dependsOn: [] });
   const splitInto = (n) => mutate(() => Array.from({ length: n }, (_, i) => blankStage(i, n)));
-  // One click: the order's trades as stages (owner's note 09.12), a week each
-  // from this Monday so the Gantt shows right away; dates stay editable.
-  const tradeStages = () => mutate(() => {
-    const d = new Date();
-    const mon = Date.UTC(d.getFullYear(), d.getMonth(), d.getDate() - ((d.getDay() + 6) % 7));
-    const iso = (t) => new Date(t).toISOString().slice(0, 10);
-    return STAGE_PRESETS.map((title, i) => ({
-      ...blankStage(i, 'trade'),
-      title,
-      startDate: iso(mon + i * 7 * 86400000),
-      endDate: iso(mon + (i * 7 + 4) * 86400000),
-    }));
-  });
   const addStage = () => mutate((prev) => [...prev, blankStage(prev.length, Date.now() % 100000)]);
   // Removing a stage shifts every later index, so remap dependsOn: drop refs to
   // the removed stage and decrement refs that pointed past it.
@@ -398,7 +384,6 @@ export default function ProjectGoalsTab({ projectId }) {
               </button>
             </span>
             <Button icon={<PlusOutlined />} onClick={addStage}>{t('Add stage')}</Button>
-            <Button variant="secondary" onClick={tradeStages}>{t('Trade stages')}</Button>
           </div>
         </div>
       ) : (
@@ -409,28 +394,21 @@ export default function ProjectGoalsTab({ projectId }) {
                 <p className="goals-timeline__empty">{t('Set start and end dates on stages (in Roadmap) to see the timeline.')}</p>
               ) : (
                 <div className="goals-timeline__rows">
-                  <div className="goals-tl-row goals-tl-row--weeks">
-                    <div className="goals-tl-row__name" />
-                    <div className="goals-tl-row__weeks">
-                      {weeks.map((w) => (
-                        <span key={w.left} style={{ left: `${w.left}%`, width: `${w.width}%` }}>V {w.week}</span>
-                      ))}
-                    </div>
-                  </div>
                   {stages.map((stage, idx) => {
                     const bar = stageBar(stage, bounds);
                     const crit = critical.has(idx);
                     const info = stageInfo.rows[idx] || { status: 'upcoming' };
                     return (
                       <div key={stage.key} className="goals-tl-row">
-                        <div className="goals-tl-row__name">{idx + 1}. {stage.title || `${t('Stage')} ${idx + 1}`}{UE_PRESETS.includes(stage.title) ? <span className="goals-tl-row__ue">UE</span> : null}</div>
-                        <div className="goals-tl-row__track" style={{ backgroundSize: `${weeks.length ? 100 / weeks.length : 100}% 100%` }}>
+                        <div className="goals-tl-row__name">{idx + 1}. {stage.title || `${t('Stage')} ${idx + 1}`}</div>
+                        <div className="goals-tl-row__track">
                           {bar ? (
                             <div
                               className={`goals-tl-bar goals-tl-bar--${info.status}${crit ? ' goals-tl-bar--crit' : ''}`}
                               style={{ left: `${bar.left}%`, width: `${bar.width}%` }}
                               title={`${stage.startDate} → ${stage.endDate || stage.startDate}`}
                             >
+                              <span className="goals-tl-bar__lbl">{stage.startDate} → {stage.endDate || stage.startDate}</span>
                             </div>
                           ) : <span className="goals-tl-row__unscheduled">{t('Unscheduled')}</span>}
                         </div>
@@ -443,9 +421,6 @@ export default function ProjectGoalsTab({ projectId }) {
             </div>
           ) : (
           <div className="goals-roadmap">
-            <datalist id="goals-stage-presets">
-              {STAGE_PRESETS.map((p) => <option key={p} value={p}>{UE_PRESETS.includes(p) ? 'UE' : ''}</option>)}
-            </datalist>
             {stages.map((stage, idx) => {
               const info = stageInfo.rows[idx] || { stageTasks: [], done: 0, total: 0, status: 'upcoming' };
               return (
@@ -458,7 +433,6 @@ export default function ProjectGoalsTab({ projectId }) {
                     <div className="goals-stage__head">
                       <input
                         className="goals-stage__title"
-                        list="goals-stage-presets"
                         value={stage.title}
                         placeholder={`${t('Stage')} ${idx + 1}`}
                         onChange={(e) => renameStage(idx, e.target.value)}

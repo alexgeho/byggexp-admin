@@ -65,18 +65,3 @@ describe('criticalPath', () => {
     expect(() => criticalPath(stages)).not.toThrow();
   });
 });
-
-describe('weekBounds / weekColumns', () => {
-  it('snaps to Monday..Sunday and labels ISO weeks', async () => {
-    const { weekBounds, weekColumns, isoWeek } = await import('./goalTimeline');
-    // 2026-12-09 is a Wednesday in week 50.
-    expect(isoWeek(parseDay('2026-12-09'))).toBe(50);
-    expect(isoWeek(parseDay('2027-01-01'))).toBe(53);
-    const wb = weekBounds(timelineBounds([{ startDate: '2026-12-09', endDate: '2026-12-16' }]));
-    expect(new Date(wb.min).toISOString().slice(0, 10)).toBe('2026-12-07');
-    expect(new Date(wb.max).toISOString().slice(0, 10)).toBe('2026-12-20');
-    const cols = weekColumns(wb);
-    expect(cols.map((c) => c.week)).toEqual([50, 51]);
-    expect(cols[1].left).toBe(50);
-  });
-});

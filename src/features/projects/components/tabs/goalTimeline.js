@@ -112,39 +112,3 @@ export const criticalPath = (stages) => {
   }
   return edges > 0 ? path : new Set();
 };
-
-// Snap bounds to whole ISO weeks (Monday..Sunday) so the Gantt reads in weeks
-// ("V 49", "V 50"…) like the owner's sketch (09.12).
-export const weekBounds = (bounds) => {
-  if (!bounds) return null;
-  const dow = (t) => (new Date(t).getUTCDay() + 6) % 7; // 0 = Monday
-  const min = bounds.min - dow(bounds.min) * DAY;
-  const max = bounds.max + (6 - dow(bounds.max)) * DAY;
-  return { min, max, totalDays: Math.round((max - min) / DAY) + 1 };
-};
-
-// ISO week number of a UTC day.
-export const isoWeek = (t) => {
-  const d = new Date(t);
-  const day = (d.getUTCDay() + 6) % 7;
-  const thu = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() - day + 3);
-  const firstThu = new Date(Date.UTC(new Date(thu).getUTCFullYear(), 0, 4));
-  const firstMon = firstThu.getTime() - ((firstThu.getUTCDay() + 6) % 7) * DAY;
-  return Math.floor((thu - firstMon) / (7 * DAY)) + 1;
-};
-
-// One column per week within week-snapped bounds: { week, left%, width% }.
-export const weekColumns = (wb) => {
-  if (!wb) return [];
-  const cols = [];
-  const width = (7 / wb.totalDays) * 100;
-  for (let t = wb.min; t <= wb.max; t += 7 * DAY) {
-    cols.push({ week: isoWeek(t), left: ((t - wb.min) / DAY / wb.totalDays) * 100, width });
-  }
-  return cols;
-};
-
-// Trades a building order is usually split into (owner's note 09.12); the last
-// three are subcontractors (UE).
-export const STAGE_PRESETS = ['Anläggning', 'Murning', 'Trä', 'Måleri', 'VVS', 'El', 'Plåt'];
-export const UE_PRESETS = ['VVS', 'El', 'Plåt'];

@@ -1535,7 +1535,6 @@ export const bs = {
   'Split': 'Podijeli',
   'N': 'N',
   'Add stage': 'Dodaj etapu',
-  'Trade stages': 'Etape po zanatima',
   'Add a task to this stage': 'Dodaj zadatak u ovu etapu',
   'No unassigned tasks': 'Nema nedodijeljenih zadataka',
   'Remove from stage': 'Ukloni iz etape',

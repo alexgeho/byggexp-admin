@@ -1637,7 +1637,6 @@ export const ru = {
   'Split': 'Разделить',
   'N': 'N',
   'Add stage': 'Добавить этап',
-  'Trade stages': 'Этапы по профессиям',
   'Add a task to this stage': 'Добавить задачу в этот этап',
   'Add or create a task…': 'Добавить или создать задачу…',
   'Add an existing task': 'Добавить существующую задачу',

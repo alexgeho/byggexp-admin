@@ -1534,7 +1534,6 @@ export const lv = {
   'Split': 'Sadalīt',
   'N': 'N',
   'Add stage': 'Pievienot posmu',
-  'Trade stages': 'Posmi pa arodiem',
   'Add a task to this stage': 'Pievienot uzdevumu šim posmam',
   'No unassigned tasks': 'Nav nepiešķirtu uzdevumu',
   'Remove from stage': 'Noņemt no posma',
