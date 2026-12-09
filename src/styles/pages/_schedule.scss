@@ -395,10 +395,13 @@
   box-shadow: 0 8px 20px rgba(5, 45, 80, 0.12);
 }
 
+// Title and the line under it share one row (owner 09.12: the second line was
+// cut off by the bar height) — «Betongarbete · 3 pers.».
 .schedule-page__task-content {
   display: flex;
-  flex-direction: column;
-  justify-content: center;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
   width: 100%;
   min-width: 0;
   height: 100%;
@@ -418,12 +421,13 @@
   line-height: 1.15;
 }
 
+.schedule-page__task-title { flex: 0 1 auto; min-width: 0; }
 .schedule-page__task-subtitle {
-  margin-top: 3px;
-  font-size: 10px;
+  flex: 0 0 auto;
+  font-size: 11px;
   font-weight: 700;
-  line-height: 1;
-  opacity: 0.78;
+  line-height: 1.15;
+  opacity: 0.85;
 }
 
 .schedule-page__today-marker {
