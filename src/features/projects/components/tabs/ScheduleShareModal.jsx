@@ -9,7 +9,7 @@ import { formatApiError } from '@/src/utils/formError';
 
 const SWITCHES = [
   ['people', 'Number of people'],
-  ['names', 'Names'],
+  ['names', 'Staff names'],
   ['budget', 'Budget'],
   ['invoices', 'Invoices'],
 ];

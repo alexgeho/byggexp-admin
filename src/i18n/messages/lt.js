@@ -1549,6 +1549,7 @@ export const lt = {
   'Could not copy': 'Nepavyko nukopijuoti',
   'Number of people': 'Žmonių skaičius',
   'Names': 'Vardai',
+  'Staff names': 'Darbuotojų vardai',
   'Stages': 'Etapai',
   'No stages yet': 'Etapų dar nėra',
   'Could not load': 'Nepavyko įkelti',

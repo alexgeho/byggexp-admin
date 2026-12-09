@@ -1549,6 +1549,7 @@ export const lv = {
   'Could not copy': 'Neizdevās nokopēt',
   'Number of people': 'Cilvēku skaits',
   'Names': 'Vārdi',
+  'Staff names': 'Darbinieku vārdi',
   'Stages': 'Posmi',
   'No stages yet': 'Posmu vēl nav',
   'Could not load': 'Neizdevās ielādēt',

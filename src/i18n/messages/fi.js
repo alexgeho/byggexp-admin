@@ -1562,6 +1562,7 @@ export const fi = {
   'Could not copy': 'Kopiointi epäonnistui',
   'Number of people': 'Henkilömäärä',
   'Names': 'Nimet',
+  'Staff names': 'Työntekijöiden nimet',
   'Stages': 'Vaiheet',
   'No stages yet': 'Ei vielä vaiheita',
   'Could not load': 'Lataus epäonnistui',

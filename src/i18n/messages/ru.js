@@ -1650,6 +1650,7 @@ export const ru = {
   'Link on': 'Ссылка включена',
   'Number of people': 'Число людей',
   'Names': 'Имена',
+  'Staff names': 'Имена сотрудников',
   'Stages': 'Этапы',
   'No stages yet': 'Этапов пока нет',
   'Could not load': 'Не удалось загрузить',

@@ -1674,6 +1674,7 @@ export const sv = {
   'Link on': 'Länken på',
   'Number of people': 'Antal personer',
   'Names': 'Namn',
+  'Staff names': 'Namn på personal',
   'Stages': 'Etapper',
   'No stages yet': 'Inga etapper ännu',
   'Sub-projects': 'Delprojekt',

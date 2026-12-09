@@ -1562,6 +1562,7 @@ export const uk = {
   'Could not copy': 'Не вдалося скопіювати',
   'Number of people': 'Кількість людей',
   'Names': 'Імена',
+  'Staff names': 'Імена працівників',
   'Stages': 'Етапи',
   'No stages yet': 'Етапів ще немає',
   'Could not load': 'Не вдалося завантажити',

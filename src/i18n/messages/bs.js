@@ -1550,6 +1550,7 @@ export const bs = {
   'Could not copy': 'Kopiranje nije uspjelo',
   'Number of people': 'Broj osoba',
   'Names': 'Imena',
+  'Staff names': 'Imena radnika',
   'Stages': 'Faze',
   'No stages yet': 'Još nema faza',
   'Could not load': 'Učitavanje nije uspjelo',

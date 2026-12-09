@@ -1549,6 +1549,7 @@ export const et = {
   'Could not copy': 'Kopeerimine ebaõnnestus',
   'Number of people': 'Inimeste arv',
   'Names': 'Nimed',
+  'Staff names': 'Töötajate nimed',
   'Stages': 'Etapid',
   'No stages yet': 'Etappe pole veel',
   'Could not load': 'Laadimine ebaõnnestus',

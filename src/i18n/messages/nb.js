@@ -1673,6 +1673,7 @@ export const nb = {
   'Link on': 'Lenken på',
   'Number of people': 'Antall personer',
   'Names': 'Navn',
+  'Staff names': 'Navn på ansatte',
   'Stages': 'Etapper',
   'No stages yet': 'Ingen etapper ennå',
   'Sub-projects': 'Delprosjekter',

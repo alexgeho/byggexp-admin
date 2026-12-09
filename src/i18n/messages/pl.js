@@ -1562,6 +1562,7 @@ export const pl = {
   'Could not copy': 'Nie udało się skopiować',
   'Number of people': 'Liczba osób',
   'Names': 'Imiona',
+  'Staff names': 'Imiona pracowników',
   'Stages': 'Etapy',
   'No stages yet': 'Brak etapów',
   'Could not load': 'Nie udało się wczytać',
