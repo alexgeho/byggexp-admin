@@ -258,6 +258,7 @@ export default function ProjectListPage() {
   const bulkDelete = useBulkDelete(remove);
 
   const columns = [
+    // Name, then Beginning / End and Status (owner 09.12), then the rest.
     {
       title: t('Name'),
       dataIndex: 'name',
@@ -298,6 +299,30 @@ export default function ProjectListPage() {
           </span>
         );
       },
+    },
+    {
+      title: t('Beginning'),
+      dataIndex: 'beginningDate',
+      key: 'beginningDate',
+      sorter: true,
+      sortOrder: sortOrderFor('beginningDate'),
+      render: (d) => formatAdminDate(d),
+    },
+    {
+      title: t('End'),
+      dataIndex: 'endDate',
+      key: 'endDate',
+      sorter: true,
+      sortOrder: sortOrderFor('endDate'),
+      render: (d) => formatAdminDate(d),
+    },
+    {
+      title: t('Status'),
+      dataIndex: 'status',
+      key: 'status',
+      sorter: true,
+      sortOrder: sortOrderFor('status'),
+      render: (status) => <StatusTag status={status} />,
     },
     {
       title: t('Project manager'),
@@ -348,30 +373,6 @@ export default function ProjectListPage() {
       sorter: true,
       sortOrder: sortOrderFor('budget'),
       render: (budget) => (budget ? formatMoney(budget, currency, { decimals: false }) : '-'),
-    },
-    {
-      title: t('Beginning'),
-      dataIndex: 'beginningDate',
-      key: 'beginningDate',
-      sorter: true,
-      sortOrder: sortOrderFor('beginningDate'),
-      render: (d) => formatAdminDate(d),
-    },
-    {
-      title: t('End'),
-      dataIndex: 'endDate',
-      key: 'endDate',
-      sorter: true,
-      sortOrder: sortOrderFor('endDate'),
-      render: (d) => formatAdminDate(d),
-    },
-    {
-      title: t('Status'),
-      dataIndex: 'status',
-      key: 'status',
-      sorter: true,
-      sortOrder: sortOrderFor('status'),
-      render: (status) => <StatusTag status={status} />,
     },
     {
       title: t('Order type'),
