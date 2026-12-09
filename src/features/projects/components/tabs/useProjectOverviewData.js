@@ -14,6 +14,7 @@ export function useProjectOverviewData(projectId, subIds = []) {
   const [approvedAta, setApprovedAta] = useState(0);
   const [laborCost, setLaborCost] = useState(0);
   const [teamCount, setTeamCount] = useState(null);
+  const [teamNames, setTeamNames] = useState({});
 
   useEffect(() => {
     if (!projectId) return undefined;
@@ -36,8 +37,12 @@ export function useProjectOverviewData(projectId, subIds = []) {
     Promise.all(ids.map((id) => apiClient.get(`/users/project/${id}`).then(({ data }) => data).catch(() => [])))
       .then((lists) => {
         const people = new Set();
-        lists.forEach((list) => (Array.isArray(list) ? list : []).forEach((u) => people.add(String(u?._id || u?.id || u))));
-        if (active) setTeamCount(people.size);
+        const names = {};
+        lists.forEach((list, i) => {
+          names[ids[i]] = (Array.isArray(list) ? list : []).map((u) => u?.name).filter(Boolean).sort((a, b) => a.localeCompare(b));
+          (Array.isArray(list) ? list : []).forEach((u) => people.add(String(u?._id || u?.id || u)));
+        });
+        if (active) { setTeamCount(people.size); setTeamNames(names); }
       })
       .catch(() => { if (active) setTeamCount(null); });
     return () => { active = false; };
@@ -122,5 +127,5 @@ export function useProjectOverviewData(projectId, subIds = []) {
     };
   }, [projectId]);
 
-  return { invoicedTotal, supplierCost, orderedMaterialCost, expenseCost, approvedAta, laborCost, teamCount };
+  return { invoicedTotal, supplierCost, orderedMaterialCost, expenseCost, approvedAta, laborCost, teamCount, teamNames };
 }

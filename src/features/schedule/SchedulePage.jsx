@@ -42,6 +42,7 @@ import {
   getProjectTimelineDates, getWorkerIdsForProject,
 } from '@/src/features/schedule/scheduleUtils';
 import DateInput from '@/src/shared/components/DateInput';
+import PeopleTip from '@/src/shared/components/PeopleTip';
 
 // parentProjectId (owner 09.12): the same Planering, inside an order's
 // «Sub-projects» tab — orders mode only, showing that order's sub-projects.
@@ -345,6 +346,12 @@ export default function SchedulePage({ parentProjectId = null, onProjectClick = 
     return t('{n} people').replace('{n}', n);
   }, [t]);
 
+  // Names of the order's team, for the hover on its row and bar (owner 09.12).
+  const peopleNames = useCallback((project) => {
+    const ids = new Set([...(project?.workers || []), ...(project?.projectAdmins || [])].map(normalizeId).filter(Boolean));
+    return [...ids].map((id) => userMap[id]?.name).filter(Boolean).sort((a, b) => a.localeCompare(b));
+  }, [userMap]);
+
   const projectRows = useMemo(() => {
     return projects.map((project) => {
       const id = normalizeId(project);
@@ -353,12 +360,13 @@ export default function SchedulePage({ parentProjectId = null, onProjectClick = 
         title: project.name || 'Untitled project',
         // Orders show how many people work them, not the status (owner 09.12).
         subtitle: peopleLabel(project),
+        people: peopleNames(project),
         // Only the order's own dates — no created/updated fallback in the label.
         rangeLabel: project.beginningDate && project.endDate ? formatAdminDateRange(project.beginningDate, project.endDate, ' – ') : '-',
         height: LINE_HEIGHT,
       };
     }).filter((group) => group.id);
-  }, [projects, peopleLabel]);
+  }, [projects, peopleLabel, peopleNames]);
 
   const employeeRows = useMemo(() => {
     const workerIds = new Set();
@@ -676,6 +684,7 @@ export default function SchedulePage({ parentProjectId = null, onProjectClick = 
           group: projectId,
           title: project.name || 'Untitled project',
           subtitle: peopleLabel(project),
+          people: peopleNames(project),
           invoice: invoiceByStage.get(projectId) || null,
           start_time: dates.start,
           end_time: dates.end,
@@ -704,7 +713,7 @@ export default function SchedulePage({ parentProjectId = null, onProjectClick = 
     });
     const shown = new Set(shownEmployees.map((r) => String(r.id)));
     return [...assignmentBars, ...extra].filter((it) => shown.has(String(it.group)));
-  }, [mode, projects, assignmentBars, employeeRows, shownEmployees, periodRange, absentCells, hoursByCell, t, peopleLabel, invoiceByStage]);
+  }, [mode, projects, assignmentBars, employeeRows, shownEmployees, periodRange, absentCells, hoursByCell, t, peopleLabel, invoiceByStage, peopleNames]);
 
   // Week / 2 weeks = Google-Calendar view (hours on the left); Month / Custom = timeline (owner 12.11: back to Google view).
   const showCalendar = mode === 'employees' && (periodMode === '1w' || periodMode === '2w');
@@ -1043,8 +1052,10 @@ export default function SchedulePage({ parentProjectId = null, onProjectClick = 
       onContextMenu: (e) => { e.preventDefault(); e.stopPropagation(); setMenu({ x: e.clientX, y: e.clientY, ids: item.meta.ids }); },
     } : {};
     const isCopySource = !!item.meta?.ids && item.meta.ids.some((x) => copyIds.has(String(x)));
+    if (item.people?.length) delete itemProps.title;
     return (
-      <div key={key} {...itemProps} {...moveProps} className={`${itemProps.className || ''}${isCopySource ? ' is-copy-source' : ''}`}>
+      <PeopleTip key={key} names={item.people}>
+      <div {...itemProps} {...moveProps} className={`${itemProps.className || ''}${isCopySource ? ' is-copy-source' : ''}`}>
         {item.meta?.ids && !copySrc ? (
           <span
             className="schedule-page__task-copy"
@@ -1068,6 +1079,7 @@ export default function SchedulePage({ parentProjectId = null, onProjectClick = 
           <span className="schedule-page__task-subtitle">{item.subtitle}</span>
         </div>
       </div>
+      </PeopleTip>
     );
   };
 
@@ -1090,7 +1102,7 @@ export default function SchedulePage({ parentProjectId = null, onProjectClick = 
           {/* Name with the team size on its line, the order's dates under it (owner 09.12). */}
           <span className="schedule-page__resource-name">
             {group.title}
-            <span className="schedule-page__resource-count">{group.subtitle}</span>
+            <PeopleTip names={group.people}><span className="schedule-page__resource-count">{group.subtitle}</span></PeopleTip>
           </span>
           <span className="schedule-page__resource-role">{group.rangeLabel !== '-' ? group.rangeLabel : ''}</span>
         </>
