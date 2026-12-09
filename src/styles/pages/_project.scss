@@ -1028,6 +1028,8 @@
   gap: 8px;
   min-width: 0;
 }
+/* «+» that folds out the sub-projects, after the order name (owner 09.12). */
+.project-name-cell .project-subs-toggle { float: none; flex: none; margin: 0; }
 .project-pin-btn {
   display: inline-flex;
   align-items: center;

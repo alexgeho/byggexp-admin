@@ -93,6 +93,7 @@ export default function ProjectListPage() {
     return m;
   }, [storeProjects]);
   const t = useT();
+  const [expandedKeys, setExpandedKeys] = useState([]);
   const currency = useCompanyCurrency();
   const [modalOpen, setModalOpen] = useState(false);
   const [editingProject, setEditingProject] = useState(null);
@@ -281,6 +282,19 @@ export default function ProjectListPage() {
               </button>
             </Tooltip>
             <a onClick={() => navigate(getProjectDetailPath(pathname, record._id))}>{text}</a>
+            {/* Fold-out of the sub-projects sits after the order name (owner 09.12). */}
+            {record.children?.length ? (
+              <button
+                type="button"
+                className={`ant-table-row-expand-icon project-subs-toggle ant-table-row-expand-icon-${expandedKeys.includes(record._id) ? 'expanded' : 'collapsed'}`}
+                aria-label={t('Sub-projects')}
+                aria-expanded={expandedKeys.includes(record._id)}
+                onClick={(event) => {
+                  event.stopPropagation();
+                  setExpandedKeys((keys) => (keys.includes(record._id) ? keys.filter((k) => k !== record._id) : [...keys, record._id]));
+                }}
+              />
+            ) : null}
           </span>
         );
       },
@@ -414,6 +428,7 @@ export default function ProjectListPage() {
     <>
       <AdminTable
         dataSource={filteredProjects}
+        expandable={{ expandedRowKeys: expandedKeys, expandIcon: () => null, indentSize: 24 }}
         columns={columns}
         rowKey="_id"
         loading={loading}
