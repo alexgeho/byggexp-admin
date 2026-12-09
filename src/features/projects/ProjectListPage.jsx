@@ -77,7 +77,21 @@ const readPinnedIds = (companyId) => {
 export default function ProjectListPage() {
   const { projects: storeProjects, loading, fetchAll, fetchByCompany, fetchMy, remove } = useProjectStore();
   // «Intern tid» is a payroll bucket, not a customer project — not listed here.
-  const projects = useMemo(() => storeProjects.filter((p) => !p.internal), [storeProjects]);
+  // Sub-projects (owner 09.12) are not listed on their own: only main orders,
+  // each with its sub-projects as rows that fold out under it.
+  const parentOf = (p) => (p.parentProjectId && typeof p.parentProjectId === 'object' ? p.parentProjectId._id : p.parentProjectId);
+  const projects = useMemo(() => storeProjects.filter((p) => !p.internal && !parentOf(p)), [storeProjects]);
+  const subsByParent = useMemo(() => {
+    const m = new Map();
+    storeProjects.forEach((p) => {
+      const parent = parentOf(p);
+      if (!parent) return;
+      if (!m.has(String(parent))) m.set(String(parent), []);
+      m.get(String(parent)).push(p);
+    });
+    m.forEach((list) => list.sort((x, y) => String(x.beginningDate || '').localeCompare(String(y.beginningDate || ''))));
+    return m;
+  }, [storeProjects]);
   const t = useT();
   const currency = useCompanyCurrency();
   const [modalOpen, setModalOpen] = useState(false);
@@ -171,8 +185,8 @@ export default function ProjectListPage() {
       const bp = pinnedSet.has(b._id) ? 0 : 1;
       if (ap !== bp) return ap - bp;
       return activeComparator ? direction * activeComparator(a, b) : 0;
-    });
-  }, [projects, selectedStatus, pinnedSet, sortState, comparators]);
+    }).map((p) => (subsByParent.has(String(p._id)) ? { ...p, children: subsByParent.get(String(p._id)) } : p));
+  }, [projects, selectedStatus, pinnedSet, sortState, comparators, subsByParent]);
 
   const statusOptions = useMemo(() => {
     const counts = projects.reduce((acc, project) => {
