@@ -1667,8 +1667,6 @@ export const nb = {
   'For the client': 'Til kunden',
   'For the crew': 'Til mannskapet',
   'Link on': 'Lenken på',
-  'Link copied': 'Lenken kopiert',
-  'Could not copy': 'Kunne ikke kopiere',
   'Number of people': 'Antall personer',
   'Names': 'Navn',
   'Stages': 'Etapper',

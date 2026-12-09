@@ -1668,8 +1668,6 @@ export const sv = {
   'For the client': 'Till kunden',
   'For the crew': 'Till personalen',
   'Link on': 'Länken på',
-  'Link copied': 'Länken kopierad',
-  'Could not copy': 'Kunde inte kopiera',
   'Number of people': 'Antal personer',
   'Names': 'Namn',
   'Stages': 'Etapper',
