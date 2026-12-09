@@ -16,7 +16,8 @@ export const DATE_FORMAT = 'YYYY-MM-DD';
 // The calendar always opens downward and slides to stay inside the window,
 // never cut off (owner 09.12: opened upward, the month header with the arrows
 // was hidden above the window edge). Used by every date picker in the admin.
-const fit = { adjustX: 1, adjustY: 0, shiftX: true, shiftY: true };
+// No flip and no vertical shift: DatePickerRoom scrolls the field up instead.
+const fit = { adjustX: 1, adjustY: 0, shiftX: true, shiftY: false };
 export const DATE_PLACEMENTS = {
   bottomLeft: { points: ['tl', 'bl'], offset: [0, 4], overflow: fit },
   bottomRight: { points: ['tr', 'br'], offset: [0, 4], overflow: fit },
