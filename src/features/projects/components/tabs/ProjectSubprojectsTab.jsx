@@ -63,6 +63,10 @@ export default function ProjectSubprojectsTab({ project, projectId }) {
     const oldEnd = dayOf(before?.endDate);
     const newEnd = dayOf(saved?.endDate);
     if (!oldEnd || !newEnd || oldEnd === newEnd) return;
+    // The first planned end stays as the baseline its delay is measured from (Economy).
+    if (!before.plannedEndDate) {
+      apiClient.put(`/projects/${getEntityId(before)}`, { plannedEndDate: oldEnd }).then(() => reload()).catch(() => null);
+    }
     const moves = followingShift(subs, getEntityId(before), oldEnd, newEnd);
     if (!moves.length) return;
     const days = daysBetween(oldEnd, newEnd);
@@ -73,7 +77,11 @@ export default function ProjectSubprojectsTab({ project, projectId }) {
       cancelText: t('Do not move'),
       onOk: async () => {
         try {
-          await Promise.all(moves.map((m) => apiClient.put(`/projects/${m.id}`, { beginningDate: m.beginningDate, ...(m.endDate ? { endDate: m.endDate } : {}) })));
+          await Promise.all(moves.map((m) => {
+            const sub = subs.find((x) => getEntityId(x) === m.id);
+            const baseline = !sub?.plannedEndDate && sub?.endDate ? { plannedEndDate: dayOf(sub.endDate) } : {};
+            return apiClient.put(`/projects/${m.id}`, { beginningDate: m.beginningDate, ...(m.endDate ? { endDate: m.endDate } : {}), ...baseline });
+          }));
           await reload();
         } catch (err) {
           message.error(formatApiError(err));
