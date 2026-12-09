@@ -24,6 +24,7 @@ import ProjectPaymentPlanTab from '@/src/features/projects/components/tabs/Proje
 import ProjectPhotosTab from '@/src/features/projects/components/tabs/ProjectPhotosTab';
 import ProjectDocumentsTab from '@/src/features/projects/components/tabs/ProjectDocumentsTab';
 import ProjectSubprojectsTab from '@/src/features/projects/components/tabs/ProjectSubprojectsTab';
+import ProjectSubOrdersTab from '@/src/features/projects/components/tabs/ProjectSubOrdersTab';
 import ProjectSettingsTab from '@/src/features/projects/components/tabs/ProjectSettingsTab';
 import ProjectMaterialTab from '@/src/features/materialOrders/ProjectMaterialTab';
 import ProjectDeviationsTab from '@/src/features/avvik/ProjectDeviationsTab';
@@ -37,6 +38,8 @@ const TAB_GROUPS = [
   { key: 'general', labelKey: 'General', tabs: ['overview', 'team', 'tasks', 'avvik', 'goals'] },
   // Sub-projects as their own top tab named like Planering (owner 09.12).
   { key: 'planning', labelKey: 'Schedule', tabs: ['subprojects'] },
+  // Owner 09.12: the order's sub-orders as a list in their own top tab.
+  { key: 'suborders', labelKey: 'Sub-projects', tabs: ['suborders'] },
   { key: 'economy', labelKey: 'Economy', tabs: ['finance', 'expenses', 'material', 'ata', 'payment-plan'] },
   { key: 'time', labelKey: 'Time & staff', tabs: ['shifts', 'personalliggare'] },
   { key: 'files', labelKey: 'Files', tabs: ['photos', 'documents'] },
@@ -161,6 +164,10 @@ export default function ProjectDetailPage() {
         key: 'subprojects',
         label: t('Sub-projects'),
         children: <ProjectSubprojectsTab project={currentProject} projectId={id} />,
+      }, {
+        key: 'suborders',
+        label: t('Sub-projects'),
+        children: <ProjectSubOrdersTab projectId={id} />,
       }] : []),
       {
         key: 'tasks',

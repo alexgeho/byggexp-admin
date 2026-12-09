@@ -1059,7 +1059,7 @@
 .project-suborders { display: flex; flex-direction: column; }
 .project-suborders__row {
   display: grid;
-  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.2fr) minmax(0, 0.6fr) auto;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.2fr) minmax(0, 0.6fr) minmax(0, 0.8fr) auto;
   align-items: center;
   gap: 16px;
   min-height: 48px;
@@ -1078,5 +1078,5 @@
 .project-suborders__muted { color: #64748b; font-size: 14px; font-variant-numeric: tabular-nums; white-space: nowrap; }
 @media (max-width: 700px) {
   .project-suborders__row { grid-template-columns: minmax(0, 1fr) auto; padding: 8px 12px; row-gap: 2px; }
-  .project-suborders__row > :nth-child(3) { display: none; }
+  .project-suborders__row > :nth-child(3), .project-suborders__row > :nth-child(4) { display: none; }
 }

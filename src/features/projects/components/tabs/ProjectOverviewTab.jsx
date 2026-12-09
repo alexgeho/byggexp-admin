@@ -20,8 +20,6 @@ import { OVERVIEW_BLOCKS, OVERVIEW_BLOCK_KEYS, OVERVIEW_BLOCK_MAP } from '@/src/
 import { useT } from '@/src/i18n/LanguageProvider';
 import TripDeviationMap from '@/src/features/shifts/components/TripDeviationMap';
 import { kmLabel } from '@/src/features/shifts/dayReport';
-import { formatAdminDateRange } from '@/src/utils/formatDateTime';
-import PeopleTip from '@/src/shared/components/PeopleTip';
 import {
   OVERVIEW_LAYOUT_STORAGE_KEY, MS_PER_HOUR, formatHours, toNumber,
   getUsagePercent, isCompletedTask, isOverdueTask,
@@ -42,7 +40,7 @@ export default function ProjectOverviewTab({
   // Sub-orders' people count in «Total workers» too (owner 09.12).
   const stages = useOrderStages(projectId);
   const subIds = useMemo(() => stages.map((p) => String(getEntityId(p))), [stages]);
-  const { invoicedTotal, supplierCost, orderedMaterialCost, expenseCost, approvedAta, laborCost, teamCount, teamNames } = useProjectOverviewData(projectId, subIds);
+  const { invoicedTotal, supplierCost, orderedMaterialCost, expenseCost, approvedAta, laborCost, teamCount } = useProjectOverviewData(projectId, subIds);
 
   useEffect(() => {
     if (projectId) void fetchPaymentPlan(projectId);
@@ -287,28 +285,6 @@ export default function ProjectOverviewTab({
     </Card>
   ) : null;
 
-  // Sub-orders of this order (owner 09.12): name, dates, team size, status;
-  // a row opens the order's Schedule, where the stages are edited.
-  const subOrdersCard = stages.length ? (
-    <Card className="dashboard-section-card project-overview__suborders-card" title={`${t('Sub-projects')} (${stages.length})`}>
-      <div className="project-suborders">
-        {stages.map((st) => {
-          const n = new Set([...(st.workers || []), ...(st.projectAdmins || [])].map((x) => String(getEntityId(x) || x)).filter(Boolean)).size;
-          return (
-            <PeopleTip key={getEntityId(st)} names={teamNames?.[String(getEntityId(st))]}>
-            <button type="button" className="project-suborders__row" onClick={() => onNavigateTab?.('subprojects')}>
-              <span className="project-suborders__name">{st.name}</span>
-              <span className="project-suborders__muted">{formatAdminDateRange(st.beginningDate, st.endDate, ' – ')}</span>
-              <span className="project-suborders__muted">{t('{n} people').replace('{n}', n)}</span>
-              {st.status ? <StatusTag status={st.status} /> : <span />}
-            </button>
-            </PeopleTip>
-          );
-        })}
-      </div>
-    </Card>
-  ) : null;
-
   const paymentPlanCard = (
     <Card className="dashboard-section-card project-overview__miniplan-card" title={t('Payment plan')}>
       {planRows.length ? (
@@ -390,7 +366,6 @@ export default function ProjectOverviewTab({
 
   const blocks = {
     resources: resourcesCard,
-    suborders: subOrdersCard,
     paymentplan: paymentPlanCard,
     taskdeadlines: taskDeadlinesCard,
     finplan: (
