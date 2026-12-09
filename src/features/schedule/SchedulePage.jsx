@@ -1062,7 +1062,7 @@ export default function SchedulePage({ parentProjectId = null, onProjectClick = 
           <span className="schedule-page__task-title">{item.title}</span>
           {item.invoice ? (
             <span className={`schedule-page__task-invoice${item.invoice.invoiced ? ' is-invoiced' : ''}`} title={item.invoice.invoiced ? t('Invoiced') : t('Planned invoice')}>
-              {item.invoice.invoiced ? '✓ ' : ''}{formatAmount(Math.round(item.invoice.amount))} kr
+              {item.invoice.invoiced ? '✓ ' : ''}{formatAmount(item.invoice.amount, { decimals: false })} kr
             </span>
           ) : null}
           <span className="schedule-page__task-subtitle">{item.subtitle}</span>

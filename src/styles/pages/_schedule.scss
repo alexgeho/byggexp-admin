@@ -774,8 +774,14 @@
 .schedule-assign-option__row small { color: #687898; font-size: 12px; white-space: nowrap; }
 .schedule-assign-option--dim:not(.ant-select-item-option-selected) { opacity: 0.45; }
 
-// Month row of the timeline header: month name over its weeks (owner 09.12).
+// Month row of the timeline header: month name over its weeks (owner 09.12);
+// the name stays in view while its month is scrolled partly off the left edge.
+.schedule-page .react-calendar-timeline .rct-calendar-header > div:first-child .rct-dateHeader span {
+  position: sticky;
+  left: 10px;
+}
 .schedule-page .react-calendar-timeline .rct-calendar-header > div:first-child .rct-dateHeader {
+  overflow: visible;
   justify-content: flex-start;
   padding-left: 10px;
   text-transform: capitalize;

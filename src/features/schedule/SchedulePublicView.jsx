@@ -82,7 +82,7 @@ export default function SchedulePublicView() {
                   {show.budget && s.budget ? <div className="plan-pub__muted">{t('Budget')}: {formatAmount(s.budget)} kr</div> : null}
                   {show.invoices && s.invoices?.length ? s.invoices.map((inv, k) => (
                     <div key={k} className="plan-pub__muted">
-                      {t('Invoice')}: {formatAmount(inv.amount)} kr · {inv.status === 'invoiced' ? t('Invoiced') : t('Planned invoice')}
+                      {t('Invoice')}: {formatAmount(inv.amount, { decimals: false })} kr · {inv.status === 'invoiced' ? t('Invoiced') : t('Planned invoice')}
                     </div>
                   )) : null}
                 </div>
@@ -102,7 +102,7 @@ export default function SchedulePublicView() {
                       {show.invoices && s.invoices?.length ? (
                         <span className="plan-pub__invoice">
                           {s.invoices.every((inv) => inv.status === 'invoiced') ? '✓ ' : ''}
-                          {formatAmount(s.invoices.reduce((sum, inv) => sum + (Number(inv.amount) || 0), 0))} kr
+                          {formatAmount(s.invoices.reduce((sum, inv) => sum + (Number(inv.amount) || 0), 0), { decimals: false })} kr
                         </span>
                       ) : null}
                     </span>
