@@ -26,11 +26,25 @@
 .plan-pub__logo { max-width: 120px; max-height: 48px; object-fit: contain; }
 
 // The grid scrolls sideways inside its frame on a phone; the page does not.
+.plan-pub__tools { display: flex; justify-content: flex-end; gap: 8px; margin-bottom: 10px; }
+.plan-pub__zoom {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 40px; height: 40px; border: 1px solid #e7ecf0; border-radius: 10px;
+  background: #fff; color: #052d50; font-size: 16px; cursor: pointer;
+}
+.plan-pub__zoom:hover:not(:disabled) { border-color: #0089f6; color: #0089f6; }
+.plan-pub__zoom:disabled { opacity: 0.4; cursor: default; }
+
 .plan-pub__frame {
   overflow-x: auto;
+  cursor: grab;
+  user-select: none;
+  scrollbar-width: thin;
   border: 1px solid #e7ecf0;
   border-radius: 12px;
 }
+
+.plan-pub__frame.is-dragging { cursor: grabbing; }
 
 .plan-pub__grid {
   display: grid;

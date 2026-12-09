@@ -1,6 +1,7 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { ZoomInOutlined, ZoomOutOutlined } from '@ant-design/icons';
 import dayjs from 'dayjs';
 import { useParams } from '@/src/shared/routing/routerCompat';
 import { useT } from '@/src/i18n/LanguageProvider';
@@ -10,7 +11,8 @@ import { formatAmount } from '@/src/utils/formatCurrency';
 import { EVENT_COLORS, getWeekNumber } from '@/src/features/schedule/scheduleUtils';
 import './SchedulePublicView.scss';
 
-const DAY_PX = 18;
+// Zoom steps (px per day): − / + on the page, like Planering (owner 09.12).
+const ZOOM = [6, 9, 12, 18, 26, 36, 48];
 
 // An order's schedule from a shared link (owner 09.12): the stages
 // (sub-orders) as bars on a week grid, read-only, no login. What shows per
@@ -20,6 +22,38 @@ export default function SchedulePublicView() {
   const t = useT();
   const [data, setData] = useState(null);
   const [state, setState] = useState('loading');
+  const [zoom, setZoom] = useState(3);
+  const DAY_PX = ZOOM[zoom];
+  const frameRef = useRef(null);
+  const drag = useRef(null);
+
+  // Drag the plan sideways with the mouse (a touch screen scrolls natively).
+  const onPointerDown = (e) => {
+    if (e.pointerType !== 'mouse' || e.button !== 0) return;
+    drag.current = { x: e.clientX, left: frameRef.current.scrollLeft };
+    frameRef.current.classList.add('is-dragging');
+  };
+  const onPointerMove = (e) => {
+    if (!drag.current) return;
+    frameRef.current.scrollLeft = drag.current.left - (e.clientX - drag.current.x);
+  };
+  const endDrag = () => {
+    drag.current = null;
+    frameRef.current?.classList.remove('is-dragging');
+  };
+
+  // Zoom keeps the same day in the middle of the frame.
+  const changeZoom = (step) => {
+    const next = Math.min(ZOOM.length - 1, Math.max(0, zoom + step));
+    if (next === zoom) return;
+    const el = frameRef.current;
+    const names = el?.querySelector('.plan-pub__corner')?.offsetWidth || 0;
+    const mid = el ? (el.scrollLeft + (el.clientWidth - names) / 2) / ZOOM[zoom] : 0;
+    setZoom(next);
+    requestAnimationFrame(() => {
+      if (el) el.scrollLeft = mid * ZOOM[next] - (el.clientWidth - names) / 2;
+    });
+  };
 
   useEffect(() => {
     apiClient.get(`/public/schedule/${token}`)
@@ -60,13 +94,25 @@ export default function SchedulePublicView() {
       </header>
 
       {!range ? <p className="plan-pub__center">{t('No stages yet')}</p> : (
-        <div className="plan-pub__frame">
+        <>
+        <div className="plan-pub__tools">
+          <button type="button" className="plan-pub__zoom" aria-label={t('Zoom out')} disabled={zoom === 0} onClick={() => changeZoom(-1)}><ZoomOutOutlined /></button>
+          <button type="button" className="plan-pub__zoom" aria-label={t('Zoom in')} disabled={zoom === ZOOM.length - 1} onClick={() => changeZoom(1)}><ZoomInOutlined /></button>
+        </div>
+        <div
+          className="plan-pub__frame"
+          ref={frameRef}
+          onPointerDown={onPointerDown}
+          onPointerMove={onPointerMove}
+          onPointerUp={endDrag}
+          onPointerLeave={endDrag}
+        >
           <div className="plan-pub__grid" style={{ '--days': range.days, '--day': `${DAY_PX}px` }}>
             <div className="plan-pub__corner">{t('Stages')}</div>
             <div className="plan-pub__weeks">
               {range.weeks.map((w) => (
                 <div key={w.format('YYYY-MM-DD')} className="plan-pub__week" style={{ width: 7 * DAY_PX }}>
-                  {t('Week')} {getWeekNumber(w.toDate())}
+                  {7 * DAY_PX >= 84 ? `${t('Week')} ${getWeekNumber(w.toDate())}` : getWeekNumber(w.toDate())}
                 </div>
               ))}
             </div>
@@ -109,6 +155,7 @@ export default function SchedulePublicView() {
             ))}
           </div>
         </div>
+        </>
       )}
     </div>
   );
