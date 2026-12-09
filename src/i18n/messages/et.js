@@ -1534,6 +1534,7 @@ export const et = {
   'Split': 'Jaga',
   'N': 'N',
   'Add stage': 'Lisa etapp',
+  'Trade stages': 'Etapid ametite kaupa',
   'Add a task to this stage': 'Lisa sellesse etappi ülesanne',
   'No unassigned tasks': 'Määramata ülesandeid pole',
   'Remove from stage': 'Eemalda etapist',

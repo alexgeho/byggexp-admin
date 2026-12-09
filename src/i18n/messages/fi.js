@@ -1547,6 +1547,7 @@ export const fi = {
   'Split': 'Jaa',
   'N': 'N',
   'Add stage': 'Lisää vaihe',
+  'Trade stages': 'Vaiheet ammateittain',
   'Add a task to this stage': 'Lisää tehtävä tähän vaiheeseen',
   'No unassigned tasks': 'Ei osoittamattomia tehtäviä',
   'Remove from stage': 'Poista vaiheesta',

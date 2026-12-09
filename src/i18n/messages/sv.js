@@ -1661,6 +1661,7 @@ export const sv = {
   'Split': 'Dela',
   'N': 'N',
   'Add stage': 'Lägg till etapp',
+  'Trade stages': 'Etapper per yrke',
   'Add a task to this stage': 'Lägg till en uppgift i etappen',
   'Add or create a task…': 'Lägg till eller skapa en uppgift…',
   'Add an existing task': 'Lägg till en befintlig uppgift',

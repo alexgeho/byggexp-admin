@@ -1660,6 +1660,7 @@ export const nb = {
   'Split': 'Del',
   'N': 'N',
   'Add stage': 'Legg til etappe',
+  'Trade stages': 'Etapper per fag',
   'Add a task to this stage': 'Legg til en oppgave i etappen',
   'Add or create a task…': 'Legg til eller opprett en oppgave…',
   'Add an existing task': 'Legg til en eksisterende oppgave',

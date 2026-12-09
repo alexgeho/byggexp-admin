@@ -221,6 +221,19 @@ export default function ProjectGoalsTab({ projectId }) {
 
   const blankStage = (i, keySuffix) => ({ key: `s${i}-${keySuffix}`, title: `${t('Stage')} ${i + 1}`, taskIds: [], startDate: '', endDate: '', dependsOn: [] });
   const splitInto = (n) => mutate(() => Array.from({ length: n }, (_, i) => blankStage(i, n)));
+  // One click: the order's trades as stages (owner's note 09.12), a week each
+  // from this Monday so the Gantt shows right away; dates stay editable.
+  const tradeStages = () => mutate(() => {
+    const d = new Date();
+    const mon = Date.UTC(d.getFullYear(), d.getMonth(), d.getDate() - ((d.getDay() + 6) % 7));
+    const iso = (t) => new Date(t).toISOString().slice(0, 10);
+    return STAGE_PRESETS.map((title, i) => ({
+      ...blankStage(i, 'trade'),
+      title,
+      startDate: iso(mon + i * 7 * 86400000),
+      endDate: iso(mon + (i * 7 + 4) * 86400000),
+    }));
+  });
   const addStage = () => mutate((prev) => [...prev, blankStage(prev.length, Date.now() % 100000)]);
   // Removing a stage shifts every later index, so remap dependsOn: drop refs to
   // the removed stage and decrement refs that pointed past it.
@@ -385,6 +398,7 @@ export default function ProjectGoalsTab({ projectId }) {
               </button>
             </span>
             <Button icon={<PlusOutlined />} onClick={addStage}>{t('Add stage')}</Button>
+            <Button variant="secondary" onClick={tradeStages}>{t('Trade stages')}</Button>
           </div>
         </div>
       ) : (

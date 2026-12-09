@@ -1547,6 +1547,7 @@ export const pl = {
   'Split': 'Podziel',
   'N': 'N',
   'Add stage': 'Dodaj etap',
+  'Trade stages': 'Etapy według branż',
   'Add a task to this stage': 'Dodaj zadanie do tego etapu',
   'No unassigned tasks': 'Brak nieprzypisanych zadań',
   'Remove from stage': 'Usuń z etapu',

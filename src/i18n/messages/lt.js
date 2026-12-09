@@ -1534,6 +1534,7 @@ export const lt = {
   'Split': 'Padalyti',
   'N': 'N',
   'Add stage': 'Pridėti etapą',
+  'Trade stages': 'Etapai pagal amatus',
   'Add a task to this stage': 'Pridėti užduotį į šį etapą',
   'No unassigned tasks': 'Nėra nepriskirtų užduočių',
   'Remove from stage': 'Pašalinti iš etapo',
