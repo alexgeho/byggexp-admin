@@ -320,6 +320,7 @@ export default function ProjectListPage() {
       title: t('Status'),
       dataIndex: 'status',
       key: 'status',
+      width: 150, // room for «In progress» / «Pågående» without cutting (owner 09.12)
       sorter: true,
       sortOrder: sortOrderFor('status'),
       render: (status) => <StatusTag status={status} />,
