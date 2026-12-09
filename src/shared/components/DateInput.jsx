@@ -13,12 +13,24 @@ import dayjs from 'dayjs';
 // 'YYYY-MM-DD' strings like on the native input.
 export const DATE_FORMAT = 'YYYY-MM-DD';
 
+// The calendar slides to stay inside the window instead of being cut off:
+// owner 09.12 — near the bottom of a short page it opened upward and the month
+// header with the next/previous arrows was hidden above the window edge.
+const fit = { adjustX: 1, adjustY: 1, shiftX: true, shiftY: true };
+const PLACEMENTS = {
+  bottomLeft: { points: ['tl', 'bl'], offset: [0, 4], overflow: fit },
+  bottomRight: { points: ['tr', 'br'], offset: [0, 4], overflow: fit },
+  topLeft: { points: ['bl', 'tl'], offset: [0, -4], overflow: fit },
+  topRight: { points: ['br', 'tr'], offset: [0, -4], overflow: fit },
+};
+
 export default function DateInput({ value, onChange, min, max, style, ...rest }) {
   const parsed = value ? dayjs(value, DATE_FORMAT) : null;
   const disabledDate = (d) =>
     Boolean((min && d.isBefore(dayjs(min, DATE_FORMAT), 'day')) || (max && d.isAfter(dayjs(max, DATE_FORMAT), 'day')));
   return (
     <DatePicker
+      builtinPlacements={PLACEMENTS}
       {...rest}
       format={DATE_FORMAT}
       value={parsed && parsed.isValid() ? parsed : null}
