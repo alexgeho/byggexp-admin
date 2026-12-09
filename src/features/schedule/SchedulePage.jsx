@@ -1226,7 +1226,7 @@ export default function SchedulePage({ parentProjectId = null, onProjectClick = 
                   {({ getRootProps }) => (
                     <div {...getRootProps({ className: 'schedule-page__sidebar-header' })}>
                       <span className="schedule-corner__month">{monthLabel}</span>
-                      <span>{`${mode === 'employees' ? t('Staff') : t('Projects')} (${groups.length})`}</span>
+                      <span>{`${mode === 'employees' ? t('Staff') : embedded ? t('Sub-projects') : t('Projects')} (${groups.length})`}</span>
                     </div>
                   )}
                 </SidebarHeader>

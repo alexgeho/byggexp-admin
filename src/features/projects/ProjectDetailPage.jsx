@@ -34,7 +34,9 @@ import { resolveProjectPerson } from '@/src/features/projects/utils/projectDetai
 // a dropdown of their tabs, single-tab groups act as a direct tab. `labelKey`
 // is translated at render; `tabs` keys must match the tab item keys built below.
 const TAB_GROUPS = [
-  { key: 'general', labelKey: 'General', tabs: ['overview', 'subprojects', 'team', 'tasks', 'avvik', 'goals'] },
+  { key: 'general', labelKey: 'General', tabs: ['overview', 'team', 'tasks', 'avvik', 'goals'] },
+  // Sub-projects as their own top tab named like Planering (owner 09.12).
+  { key: 'planning', labelKey: 'Schedule', tabs: ['subprojects'] },
   { key: 'economy', labelKey: 'Economy', tabs: ['finance', 'expenses', 'material', 'ata', 'payment-plan'] },
   { key: 'time', labelKey: 'Time & staff', tabs: ['shifts', 'personalliggare'] },
   { key: 'files', labelKey: 'Files', tabs: ['photos', 'documents'] },
