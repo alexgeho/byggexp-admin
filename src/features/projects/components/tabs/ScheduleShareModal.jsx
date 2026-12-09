@@ -71,7 +71,7 @@ export default function ScheduleShareModal({ projectId, open, onClose }) {
             </div>
             <div className="schedule-share__link">
               <Input value={l.url} readOnly disabled={!l.active} onFocus={(e) => e.target.select()} />
-              <Button icon={<CopyOutlined />} onClick={() => copy(l.url)} disabled={!l.active}>{t('Copy')}</Button>
+              <Button variant="secondary" icon={<CopyOutlined />} onClick={() => copy(l.url)} disabled={!l.active}>{t('Copy')}</Button>
             </div>
             <div className="schedule-share__show">
               {SWITCHES.map(([key, label]) => (
