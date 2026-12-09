@@ -39,6 +39,20 @@
 }
 .plan-pub__zoom:hover:not(:disabled) { border-color: #0089f6; color: #0089f6; }
 .plan-pub__zoom:disabled { opacity: 0.4; cursor: default; }
+.plan-pub__zoom.is-on { border-color: #e5484d; color: #e5484d; background: #fff5f5; }
+.plan-pub__send {
+  height: 40px; padding: 0 18px; border: 0; border-radius: 10px;
+  background: #0089f6; color: #fff; font-size: 14px; font-weight: 600; cursor: pointer;
+}
+.plan-pub__send:hover:not(:disabled) { background: #0077d6; }
+.plan-pub__send:disabled { opacity: 0.45; cursor: default; }
+
+// Pencil layer over the stage rows; it takes the pointer only while drawing.
+.plan-pub__ink {
+  grid-column: 2; position: relative; z-index: 3;
+  width: 100%; height: 100%; overflow: visible; pointer-events: none;
+}
+.plan-pub__ink.is-drawing { pointer-events: auto; cursor: crosshair; touch-action: none; }
 
 .plan-pub__frame {
   overflow-x: auto;
@@ -67,8 +81,12 @@
   background: #fff;
 }
 
-.plan-pub__corner { color: rgba(5, 45, 80, 0.68); font-size: 13px; border-bottom: 1px solid #e7ecf0; }
-.plan-pub__weeks { display: flex; border-bottom: 1px solid #e7ecf0; }
+.plan-pub__corner { grid-row: 1 / span 2; display: flex; align-items: center; color: rgba(5, 45, 80, 0.68); font-size: 13px; border-bottom: 1px solid #e7ecf0; }
+.plan-pub__months { display: flex; grid-column: 2; grid-row: 1; border-bottom: 1px solid #eef2f6; }
+.plan-pub__month { flex: none; padding: 8px 0; border-left: 1px solid #e7ecf0; font-size: 13px; font-weight: 600; color: #052d50; white-space: nowrap; }
+// The month name stays in view while the plan scrolls sideways.
+.plan-pub__month span { position: sticky; left: calc(var(--names, 240px) + 10px); padding: 0 10px; text-transform: capitalize; }
+.plan-pub__weeks { display: flex; grid-column: 2; grid-row: 2; border-bottom: 1px solid #e7ecf0; }
 .plan-pub__week { flex: none; padding: 10px 6px; border-left: 1px solid #eef2f6; color: rgba(5, 45, 80, 0.68); font-size: 12px; white-space: nowrap; }
 
 .plan-pub__row { display: contents; }
@@ -106,7 +124,7 @@
 
 @media (max-width: 600px) {
   .plan-pub { padding: 24px 12px 40px; }
-  .plan-pub__grid { grid-template-columns: 172px calc(var(--days) * var(--day)); }
+  .plan-pub__grid { grid-template-columns: 172px calc(var(--days) * var(--day)); --names: 172px; }
   .plan-pub__corner, .plan-pub__name { padding: 10px 12px; }
   .plan-pub__muted { font-size: 12px; white-space: nowrap; }
   .plan-pub__names { white-space: normal; }

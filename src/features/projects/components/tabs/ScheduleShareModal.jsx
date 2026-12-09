@@ -82,6 +82,14 @@ export default function ScheduleShareModal({ projectId, open, onClose }) {
                 </label>
               ))}
             </div>
+            {/* Guests' pencil marks on the link (owner 09.12); the company can wipe them. */}
+            {l.strokesCount ? (
+              <div className="schedule-share__ink">
+                <Button variant="secondary" onClick={() => save(l.audience, { clearStrokes: true })}>
+                  {t('Clear the drawing')} ({l.strokesCount})
+                </Button>
+              </div>
+            ) : null}
           </section>
         ))}
       </div>

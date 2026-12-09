@@ -1640,6 +1640,8 @@ export const ru = {
   '{n} people': '{n} чел.',
   'Photos from the site': 'Фото с объекта',
   '{n} photos': '{n} фото',
+  'Draw': 'Рисовать',
+  'Clear the drawing': 'Стереть рисунок',
   'Sum of the stages’ budgets': 'Сумма бюджетов этапов',
   'Stage delays': 'Задержки этапов',
   'working days': 'раб. дн.',
