@@ -120,7 +120,8 @@ export default function OfferListPage() {
       title: t('Status'),
       dataIndex: 'status',
       key: 'status',
-      width: 130,
+      // Fits the longest label in full (ACCEPTERAD / ACCEPTED) — never «ACCEPTED…».
+      width: 160,
       render: (value = 'draft') => <StatusTag status={value} upper />,
     },
     {
