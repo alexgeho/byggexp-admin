@@ -2,7 +2,6 @@
 
 import { PlusOutlined } from '@ant-design/icons';
 import { usePathname } from 'next/navigation';
-import { useMemo } from 'react';
 import { Button } from '@/src/ui-kit';
 import { useDashboardActions } from '@/src/shared/layouts/DashboardActionsContext';
 import { useT } from '@/src/i18n/LanguageProvider';
@@ -197,8 +196,36 @@ export const getPageMeta = (section, pathname) => {
   };
 };
 
-export default function DashboardPageHeader({ section }) {
+// The page's create actions: secondary ones (extra, bulk) and «+ Lägg till …».
+// Shown in the list's table toolbar left of the search (owner 11.12); only a
+// page without a table keeps them in the row above the content.
+export function usePageCreateActions(section) {
   const pathname = usePathname();
+  const {
+    addClickHandler,
+    bulkClickHandler,
+    headerActionsVisible,
+  } = useDashboardActions();
+  const isSubcontractor = useAuthStore((state) => state.user?.role) === 'subcontractor';
+  const segments = pathname.split('/').filter(Boolean);
+  const pageSection = section || segments[0];
+  const { hidden } = getPageMeta(pageSection, pathname);
+  const isDashboardPage = pathname === `/${pageSection}`;
+  const visible = pageSection !== 'worker' && headerActionsVisible && Boolean(addClickHandler)
+    && !isDashboardPage && !hidden;
+  const isClientsPage = segments[1] === 'invoicing' && segments[2] === 'clients';
+  const isProjectsPage = segments[1] === 'projects';
+  const isUsersPage = segments[1] === 'users';
+  // Show the secondary button on projects/users (bulk import) and on any page
+  // that registers its own secondary action (e.g. Scan on expenses / purchase
+  // invoices). A subcontractor's contact adds its people one by one.
+  const showBulk = (pageSection === 'admin' || pageSection === 'company')
+    && !isSubcontractor
+    && (isProjectsPage || isUsersPage || Boolean(bulkClickHandler));
+  return { visible, showBulk, isClientsPage };
+}
+
+export function PageCreateActions({ section, className = '' }) {
   const t = useT();
   const {
     addBtnText,
@@ -207,60 +234,53 @@ export default function DashboardPageHeader({ section }) {
     bulkBtnText,
     extraClickHandler,
     extraBtnText,
-    headerActionsVisible,
   } = useDashboardActions();
+  const { visible, showBulk, isClientsPage } = usePageCreateActions(section);
+  if (!visible) return null;
 
-  const { hidden } = useMemo(() => getPageMeta(section, pathname), [pathname, section]);
-  const segments = useMemo(() => pathname.split('/').filter(Boolean), [pathname]);
-  const isDashboardPage = pathname === `/${section}`;
-  const canShowCreateActions = section !== 'worker' && headerActionsVisible && Boolean(addClickHandler);
-  const isClientsPage = segments[1] === 'invoicing' && segments[2] === 'clients';
-  const isProjectsPage = segments[1] === 'projects';
-  const isUsersPage = segments[1] === 'users';
-  // Show the secondary header button on projects/users (bulk import) and on any
-  // page that registers its own secondary action (e.g. Scan on expenses /
-  // purchase invoices, lifted up from the table toolbar).
-  // A subcontractor's contact adds its people one by one (no bulk import).
-  const isSubcontractor = useAuthStore((state) => state.user?.role) === 'subcontractor';
-  const canShowBulkAction = (section === 'admin' || section === 'company')
-    && !isSubcontractor
-    && (isProjectsPage || isUsersPage || Boolean(bulkClickHandler));
+  return (
+    <div className={['dashboard-page-header__actions', className].filter(Boolean).join(' ')}>
+      {extraClickHandler ? (
+        <Button variant="secondary" icon={<PlusOutlined />} onClick={extraClickHandler}>
+          {t(extraBtnText)}
+        </Button>
+      ) : null}
+      {showBulk ? (
+        <Button
+          variant="secondary"
+          onClick={() => {
+            if (bulkClickHandler) {
+              bulkClickHandler();
+            } else if (isClientsPage) {
+              appMessage.info('For bulk client import, contact support at support@byggexp.se');
+            }
+          }}
+          disabled={!bulkClickHandler && !isClientsPage}
+        >
+          {t(bulkBtnText)}
+        </Button>
+      ) : null}
+      <Button icon={<PlusOutlined />} onClick={addClickHandler} disabled={!addClickHandler}>
+        {t(addBtnText)}
+      </Button>
+    </div>
+  );
+}
+
+export default function DashboardPageHeader({ section }) {
+  const { toolbarOwner } = useDashboardActions();
+  const { visible } = usePageCreateActions(section);
 
   // The page title lives in the top bar (DashboardHeader, owner 12.11); this row
-  // only carries the page's create actions, so it disappears when there are none.
-  if (isDashboardPage || hidden || !canShowCreateActions) {
+  // only carries the page's create actions, and only on pages without a table
+  // (a list shows them in its toolbar, owner 11.12) — otherwise it disappears.
+  if (!visible || toolbarOwner) {
     return null;
   }
 
   return (
     <div className="dashboard-page-header">
-      {canShowCreateActions ? (
-        <div className="dashboard-page-header__actions">
-          {extraClickHandler ? (
-            <Button variant="secondary" icon={<PlusOutlined />} onClick={extraClickHandler}>
-              {t(extraBtnText)}
-            </Button>
-          ) : null}
-          {canShowBulkAction ? (
-            <Button
-              variant="secondary"
-              onClick={() => {
-                if (bulkClickHandler) {
-                  bulkClickHandler();
-                } else if (isClientsPage) {
-                  appMessage.info('For bulk client import, contact support at support@byggexp.se');
-                }
-              }}
-              disabled={!bulkClickHandler && !isClientsPage}
-            >
-              {t(bulkBtnText)}
-            </Button>
-          ) : null}
-          <Button icon={<PlusOutlined />} onClick={addClickHandler} disabled={!addClickHandler}>
-            {t(addBtnText)}
-          </Button>
-        </div>
-      ) : null}
+      <PageCreateActions section={section} />
     </div>
   );
 }
