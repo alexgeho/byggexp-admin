@@ -10,6 +10,7 @@ import AdminTableActions, { getActionsColumnProps } from '@/src/shared/component
 import StatusPills from '@/src/shared/components/StatusPills';
 import StatusTag from '@/src/shared/components/StatusTag';
 import { byDate, byNumber, byText } from '@/src/shared/tableSorters';
+import { DOC_COLUMN_WIDTH, docAmountColumnProps } from '@/src/shared/documentListColumns';
 import useAddButton from '@/src/shared/hooks/useAddButton';
 import useAutoOpenCreate from '@/src/shared/hooks/useAutoOpenCreate';
 import useBulkDelete from '@/src/shared/hooks/useBulkDelete';
@@ -83,23 +84,38 @@ export default function OfferListPage() {
       title: t('No.'),
       dataIndex: 'offerNumber',
       key: 'offerNumber',
-      width: 70,
+      width: DOC_COLUMN_WIDTH.number,
       sorter: (a, b) => Number(a.offerNumber || 0) - Number(b.offerNumber || 0),
     },
     {
       title: t('Customer'),
       dataIndex: 'companyName',
       key: 'companyName',
-      // Takes the free space, so the table fits a MacBook Air (1470px) without a side scroll (11.12).
-      width: 'auto',
+      width: DOC_COLUMN_WIDTH.customer,
       sorter: byText('companyName'),
       render: (value) => <span className="admin-link-cell">{value || '-'}</span>,
+    },
+    {
+      title: t('Date'),
+      dataIndex: 'date',
+      key: 'date',
+      width: DOC_COLUMN_WIDTH.date,
+      sorter: byDate('date'),
+      render: formatAdminDate,
+    },
+    {
+      title: t('Valid until'),
+      dataIndex: 'validUntil',
+      key: 'validUntil',
+      width: DOC_COLUMN_WIDTH.date,
+      sorter: byDate('validUntil'),
+      render: formatAdminDate,
     },
     {
       title: t('Subtitle'),
       dataIndex: 'subtitle',
       key: 'subtitle',
-      width: 170,
+      width: DOC_COLUMN_WIDTH.text,
       sorter: byText('subtitle'),
       // At most 20 characters, the rest as "…"; the full title on hover (19.11).
       render: (value) => {
@@ -109,22 +125,10 @@ export default function OfferListPage() {
       },
     },
     {
-      title: t('Date'),
-      dataIndex: 'date',
-      key: 'date',
-      width: 115,
-      sorter: byDate('date'),
-      render: formatAdminDate,
-    },
-    {
       title: t('Total'),
       key: 'total',
-      // Extra 16px on the right so the amount does not sit tight against Status (owner 11.12).
-      width: 178,
+      ...docAmountColumnProps,
       sorter: byNumber('total'),
-      align: 'right',
-      onHeaderCell: () => ({ style: { paddingRight: 32 } }),
-      onCell: () => ({ style: { paddingRight: 32 } }),
       render: (_, record) => (
         Number(record?.total) > 0
           ? formatMoney(record.total, documentCurrency(record, country, currency))
@@ -135,18 +139,9 @@ export default function OfferListPage() {
       title: t('Status'),
       dataIndex: 'status',
       key: 'status',
-      // Fits the longest label in full (ACCEPTERAD / ACCEPTED) — never «ACCEPTED…».
-      width: 155,
+      width: DOC_COLUMN_WIDTH.status,
       sorter: byText((record) => record.status || 'draft'),
       render: (value = 'draft') => <StatusTag status={value} upper />,
-    },
-    {
-      title: t('Valid until'),
-      dataIndex: 'validUntil',
-      key: 'validUntil',
-      width: 115,
-      sorter: byDate('validUntil'),
-      render: formatAdminDate,
     },
     {
       ...getActionsColumnProps(),

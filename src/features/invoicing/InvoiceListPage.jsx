@@ -17,6 +17,7 @@ import AdminTableActions, { getActionsColumnProps } from '@/src/shared/component
 import StatusPills from '@/src/shared/components/StatusPills';
 import StatusTag from '@/src/shared/components/StatusTag';
 import { byDate, byNumber, byText } from '@/src/shared/tableSorters';
+import { DOC_COLUMN_WIDTH, docAmountColumnProps } from '@/src/shared/documentListColumns';
 import { statusLabel } from '@/src/shared/statusRegistry';
 import SieExportButton from '@/src/features/invoicing/components/SieExportButton';
 import { useCompanyCountry, useCompanyCurrency } from '@/src/hooks/useActiveCompany';
@@ -129,13 +130,14 @@ export default function InvoiceListPage() {
       title: t('No.'),
       dataIndex: 'invoiceNumber',
       key: 'invoiceNumber',
-      width: 90,
+      width: DOC_COLUMN_WIDTH.number,
       sorter: (a, b) => Number(a.invoiceNumber || 0) - Number(b.invoiceNumber || 0),
     },
     {
       title: t('Customer'),
       dataIndex: 'companyName',
       key: 'companyName',
+      width: DOC_COLUMN_WIDTH.customer,
       sorter: byText('companyName'),
       render: (value) => <span className="admin-link-cell">{value || '-'}</span>,
     },
@@ -143,6 +145,7 @@ export default function InvoiceListPage() {
       title: t('Date'),
       dataIndex: 'date',
       key: 'date',
+      width: DOC_COLUMN_WIDTH.date,
       sorter: byDate('date'),
       render: formatAdminDate,
     },
@@ -150,24 +153,16 @@ export default function InvoiceListPage() {
       title: t('Due'),
       dataIndex: 'dueDate',
       key: 'dueDate',
+      width: DOC_COLUMN_WIDTH.date,
       sorter: byDate('dueDate'),
       render: formatAdminDate,
-    },
-    {
-      title: t('Status'),
-      dataIndex: 'status',
-      key: 'status',
-      sorter: byText(effectiveStatus),
-      render: (_value, record) => {
-        const status = effectiveStatus(record);
-        return <StatusTag status={status} upper />;
-      },
     },
     {
       // Norway pays with KID, Sweden with OCR.
       title: country === 'NO' ? 'KID' : t('OCR'),
       dataIndex: country === 'NO' ? 'kid' : 'ocr',
       key: 'ocr',
+      width: DOC_COLUMN_WIDTH.text,
       sorter: byText(country === 'NO' ? 'kid' : 'ocr'),
       render: (value) => value || '-',
     },
@@ -175,9 +170,20 @@ export default function InvoiceListPage() {
       title: t('Total'),
       dataIndex: 'total',
       key: 'total',
+      ...docAmountColumnProps,
       sorter: byNumber('total'),
-      align: 'right',
       render: (value, record) => formatMoney(value, documentCurrency(record, country, currency)),
+    },
+    {
+      title: t('Status'),
+      dataIndex: 'status',
+      key: 'status',
+      width: DOC_COLUMN_WIDTH.status,
+      sorter: byText(effectiveStatus),
+      render: (_value, record) => {
+        const status = effectiveStatus(record);
+        return <StatusTag status={status} upper />;
+      },
     },
     {
       ...getActionsColumnProps(),
@@ -292,7 +298,7 @@ export default function InvoiceListPage() {
         rowKey="_id"
         loading={loading}
         onRowClick={(record) => navigate(`${getEntityId(record)}/edit`)}
-        scroll={{ x: 1240 }}
+        scroll={{ x: 1120 }}
         onBulkDelete={canDelete ? bulkDelete : null}
         statusFilter={(
           <StatusPills

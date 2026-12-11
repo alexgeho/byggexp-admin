@@ -15,6 +15,7 @@ import {
   DEFAULT_TABLE_SCROLL_Y, resolveSvgSrc, DEFAULT_PAGINATION, getSearchableText,
   inferColumnWidth, sumColumnsWidth,
 } from '@/src/shared/components/adminTableUtils';
+import { autoSorter } from '@/src/shared/tableSorters';
 
 export default function AdminTable({
   className = '',
@@ -411,8 +412,16 @@ export default function AdminTable({
       const mergedTitle =
         headerSearch === false ? title : wrapColumnTitle(column);
 
+      // Every data column sorts unless it opts out (sorter: false) or the table
+      // pages from the server (hasMore) — owner 11.12, one table for all entities.
+      const isActions = /action/i.test(String(column.key ?? ''));
+      const sorter = column.sorter === undefined && !isActions && !hasMore
+        ? (autoSorter(column) || undefined)
+        : (column.sorter || undefined);
+
       return {
         ...column,
+        sorter,
         title: mergedTitle,
         ellipsis,
         width: resolvedWidth,
@@ -440,7 +449,7 @@ export default function AdminTable({
     };
 
     return columns.map(normalizeColumn);
-  }, [columns]);
+  }, [columns, hasMore]);
 
   const rowSelection = useMemo(() => {
     if (rowSelectionProp === false) {
