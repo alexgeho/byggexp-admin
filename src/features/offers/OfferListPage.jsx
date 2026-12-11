@@ -1,9 +1,10 @@
 import { useEffect, useMemo, useState } from 'react';
-import { CopyOutlined, DeleteOutlined, DownloadOutlined, EditOutlined, FileAddOutlined, MailOutlined } from '@ant-design/icons';
+import { CopyOutlined, DeleteOutlined, DownloadOutlined, EditOutlined, FileAddOutlined, MailOutlined, TagOutlined } from '@ant-design/icons';
 import AdminTable from '@/src/shared/components/AdminTable';
 import AdminModal from '@/src/shared/components/AdminModal';
 import { downloadOfferPdf } from '@/src/features/offers/offerPdf';
 import { offerToInvoicePrefill } from '@/src/features/offers/offerToInvoice';
+import { OFFER_STATUSES, offerStatusPayload } from '@/src/features/offers/offerStatus';
 import { useInvoiceStore } from '@/src/store/invoiceStore';
 import AdminTableActions, { getActionsColumnProps } from '@/src/shared/components/AdminTableActions';
 import StatusPills from '@/src/shared/components/StatusPills';
@@ -23,7 +24,7 @@ import { documentCurrency } from '@/src/config/markets';
 import { formatAdminDate } from '@/src/utils/formatDateTime';
 
 export default function OfferListPage() {
-  const { offers, loading, fetchAllAccessible, remove, copy, sendByEmail } = useOfferStore();
+  const { offers, loading, fetchAllAccessible, remove, copy, sendByEmail, update } = useOfferStore();
   const userRole = useAuthStore((s) => s.user?.role);
   const canDelete = ['superadmin', 'companyAdmin'].includes(userRole);
   const bulkDelete = useBulkDelete(remove);
@@ -42,6 +43,10 @@ export default function OfferListPage() {
     const base = pathname.split('/invoicing/')[0];
     navigate(`${base}/invoicing/invoices/new`);
   };
+
+  // Status straight from ⋮ (owner 11.12). The API's PUT overwrites every field,
+  // so the whole offer goes back with only the status changed.
+  const changeStatus = (offer, status) => update(getEntityId(offer), offerStatusPayload(offer, status));
 
   useEffect(() => {
     fetchAllAccessible();
@@ -157,6 +162,18 @@ export default function OfferListPage() {
               onClick: () => navigate(`${getEntityId(record)}/edit`),
             },
             {
+              key: 'status',
+              label: t('Status'),
+              icon: <TagOutlined />,
+              roles: ['superadmin', 'companyAdmin'],
+              children: OFFER_STATUSES.map((status) => ({
+                key: `status-${status}`,
+                label: <StatusTag status={status} upper />,
+                disabled: String(record.status || 'draft').toLowerCase() === status,
+                onClick: () => changeStatus(record, status),
+              })),
+            },
+            {
               key: 'pdf',
               label: t('Download PDF'),
               icon: <DownloadOutlined />,
@@ -208,7 +225,7 @@ export default function OfferListPage() {
       ),
     },
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  ], [copy, navigate, remove, t, currency, country]);
+  ], [copy, navigate, remove, t, currency, country, update]);
 
   return (
     <>
