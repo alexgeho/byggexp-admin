@@ -29,6 +29,11 @@ $admin-table-toolbar-control-height: 40px; // match the 40px button standard so 
   // Fixed height so the table below never jumps when navigating between pages,
   // regardless of which toolbar slots a page fills.
   min-height: $admin-table-toolbar-control-height;
+  // The page's «+ Lägg till …» buttons sit left of the search (owner 11.12):
+  // when they and the status pills do not fit one row, the buttons with the
+  // search move to a second row on the right — the pills are never cut.
+  flex-wrap: wrap;
+  row-gap: 12px;
 }
 
 // Left cluster — All-projects first, then status pills, then any page filters.
