@@ -50,12 +50,28 @@ const flatten = (value) => {
   return String(value);
 };
 
+// Visible text of a rendered cell (strings, numbers, arrays, elements' children).
+const textOf = (node) => {
+  if (node == null || typeof node === 'boolean') return '';
+  if (typeof node === 'string' || typeof node === 'number') return String(node);
+  if (Array.isArray(node)) return node.map(textOf).join('');
+  if (typeof node === 'object' && node.props) return textOf(node.props.children);
+  return '';
+};
+
 export const autoSorter = (column) => {
   const path = column?.dataIndex ?? column?.key;
   if (path === undefined || path === null || path === '') return null;
+  // Columns without their own field (e.g. «Namn» = company or first+last name)
+  // sort by the text the cell shows.
+  const valueOf = (record) => {
+    const raw = flatten(readPath(record, path));
+    if (raw !== '' || typeof column.render !== 'function') return raw;
+    try { return textOf(column.render(undefined, record, 0)).trim(); } catch { return ''; }
+  };
   return (a, b) => {
-    const x = flatten(readPath(a, path));
-    const y = flatten(readPath(b, path));
+    const x = valueOf(a);
+    const y = valueOf(b);
     if (typeof x === 'number' && typeof y === 'number') return x - y;
     const numX = typeof x === 'string' && /^-?\d+([.,]\d+)?$/.test(x.trim()) ? Number(x.replace(',', '.')) : null;
     const numY = typeof y === 'string' && /^-?\d+([.,]\d+)?$/.test(y.trim()) ? Number(y.replace(',', '.')) : null;
