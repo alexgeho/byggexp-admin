@@ -85,6 +85,8 @@ export default function OfferListPage() {
       title: t('Customer'),
       dataIndex: 'companyName',
       key: 'companyName',
+      // Takes the free space, so the table fits a MacBook Air (1470px) without a side scroll (11.12).
+      width: 'auto',
       sorter: byText('companyName'),
       render: (value) => <span className="admin-link-cell">{value || '-'}</span>,
     },
@@ -112,12 +114,12 @@ export default function OfferListPage() {
     {
       title: t('Total'),
       key: 'total',
-      // Extra 32px on the right so the amount does not sit tight against Status (owner 11.12).
-      width: 202,
+      // Extra 16px on the right so the amount does not sit tight against Status (owner 11.12).
+      width: 178,
       sorter: byNumber('total'),
       align: 'right',
-      onHeaderCell: () => ({ style: { paddingRight: 48 } }),
-      onCell: () => ({ style: { paddingRight: 48 } }),
+      onHeaderCell: () => ({ style: { paddingRight: 32 } }),
+      onCell: () => ({ style: { paddingRight: 32 } }),
       render: (_, record) => (
         Number(record?.total) > 0
           ? formatMoney(record.total, documentCurrency(record, country, currency))
@@ -129,7 +131,7 @@ export default function OfferListPage() {
       dataIndex: 'status',
       key: 'status',
       // Fits the longest label in full (ACCEPTERAD / ACCEPTED) — never «ACCEPTED…».
-      width: 160,
+      width: 155,
       sorter: byText((record) => record.status || 'draft'),
       render: (value = 'draft') => <StatusTag status={value} upper />,
     },
