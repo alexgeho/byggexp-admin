@@ -371,3 +371,4 @@
 - [x] 11.12 Lön, блок 1 (макеты утверждены 11.12, холст TTZoSrR46ckrozcJQHYxS3): справочник Lönearter (⋮ на Löner → «Lönearter»), карточка löneart, lönebesked со строками-lönearter (Löner → körning → клик по человеку), в körning колонки Skattefritt / Avdrag / Att utbetala / Status и блок «Till Skatteverket»
 - [x] 11.12 Оферты: статус «ACCEPTED» обрезался — колонка статуса 160px, видно целиком
 - [x] 11.12 Offers и Invoices: сортировка по всем колонкам (клиент, подзаголовок, даты, сумма, статус, OCR), не только по номеру
+- [x] 11.12 Offers: Total отодвинут от Status (справа 48px)
