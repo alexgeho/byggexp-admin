@@ -373,3 +373,5 @@
 - [x] 11.12 Offers: Total отодвинут от Status (справа 48px)
 - [x] 11.12 Offers: «Valid until» обрезался до «2027» (таблица шире окна после отступа Total) — Customer auto, Total отступ 32px, Status 155px
 - [x] 11.12 Offers: смена статуса прямо из ⋮ (подменю Status)
+- [x] 11.12 Все таблицы (AdminTable): сортировка по любой колонке — в самом компоненте (Kunder, Artiklar и т.д.)
+- [x] 11.12 Offerter и Fakturor: одна сетка колонок (порядок и ширины), при переключении не прыгает; Totalt в Fakturor больше не обрезается
