@@ -578,3 +578,7 @@
 - Справа три карточки: Summering (Bruttolön … Öresavrundning, «ATT UTBETALA» 26px), Arbetsgivarens kostnad, Går till AGI (011, 012/013 если есть, 001, 050/051 галочкой).
 - Lönekörning: колонки Anställd, Timmar, Brutto, Skatt, Skattefritt, Avdrag, Att utbetala (жирно), Arb.giv.avgift, Status (Utkast / Klar), Lönespec; клик по строке → lönebesked. Под итогами работодателя — «Till Skatteverket»: Avdragen skatt, Arbetsgivaravgifter, «Att betala senast ГГГГ-ММ-ДД» (12-е след. месяца, в январе и августе 17-е, выходной → понедельник).
 - Öresavrundning: к выплате — целые кроны вниз (как на утверждённом макете 33 088,56 → 33 088).
+
+## «+ Lägg till …» — в панели таблицы, слева от поиска (11.12)
+- Кнопки создания страницы (главная «+ Lägg till …» и, если есть, вторичные: «Lägg till flera», Scan, «+ Underentreprenör») стоят в панели общей таблицы (AdminTable) справа, слева от поиска, в один ряд высотой 40px. Отдельной строки над таблицей с кнопкой нет.
+- Делается в компоненте: страница регистрирует кнопку через `useAddButton`, первая таблица на странице сама её показывает. Таблица, которой кнопка не нужна, — `pageActions={false}`. Страница без таблицы показывает кнопки в строке над содержимым, как раньше.

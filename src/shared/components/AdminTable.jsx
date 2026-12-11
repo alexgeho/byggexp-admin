@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
 import { Button, Card, Input, Modal } from 'antd';
 import { CloseOutlined } from '@ant-design/icons';
 import DataTable from '@/src/shared/components/DataTable';
@@ -9,6 +9,8 @@ import AdminTableCheckbox from '@/src/shared/components/AdminTableCheckbox';
 import { wrapColumnTitle } from '@/src/shared/components/AdminTableHeaderTitle';
 import { AdminTableFilterContext } from '@/src/shared/contexts/AdminTableFilterContext';
 import EmptyState from '@/src/shared/components/EmptyState';
+import { useDashboardActions } from '@/src/shared/layouts/DashboardActionsContext';
+import { PageCreateActions } from '@/src/shared/layouts/DashboardPageHeader';
 import { applyColumnFilters } from '@/src/utils/tableColumnFilter';
 import {
   LOAD_MORE_THRESHOLD_PX, CHECKBOX_COLUMN_WIDTH_PX, DEFAULT_ROWS_PER_CHUNK,
@@ -32,6 +34,8 @@ export default function AdminTable({
   // Shown in the middle of the toolbar while rows are selected (e.g. sums).
   selectionSummary = null,
   showSearch = true,
+  // false: this table does not carry the page's «+ Lägg till …» buttons.
+  pageActions = true,
   // Server-side search: pass both to control the box yourself (e.g. paged
   // API lists). The table then skips its own client-side row filtering.
   searchValue,
@@ -86,6 +90,14 @@ export default function AdminTable({
   const t = useT();
   const [columnFilters, setColumnFilters] = useState({});
   const [tableSearchQuery, setTableSearchQuery] = useState('');
+  // «+ Lägg till …» of the page sits left of the search (owner 11.12).
+  const tableId = useId();
+  const { toolbarOwner, claimToolbar, releaseToolbar } = useDashboardActions();
+  useEffect(() => {
+    if (!pageActions) return undefined;
+    claimToolbar(tableId);
+    return () => releaseToolbar(tableId);
+  }, [pageActions, claimToolbar, releaseToolbar, tableId]);
   const [visibleCount, setVisibleCount] = useState(rowsPerChunk);
   const [loadingMoreRows, setLoadingMoreRows] = useState(false);
   const [bulkDeleting, setBulkDeleting] = useState(false);
@@ -567,6 +579,9 @@ export default function AdminTable({
             ) : null}
             <div className="admin-table-toolbar__trailing">
               {toolbarEnd}
+              {pageActions && toolbarOwner === tableId ? (
+                <PageCreateActions className="admin-table-toolbar__create" />
+              ) : null}
               {/* Rows are selected → the search is not needed: Delete takes its
                   place at the right edge, the same size as the search box
                   (owner, 17.11); page actions (toolbarEnd) sit to its left. */}

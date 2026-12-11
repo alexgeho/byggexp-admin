@@ -16,6 +16,9 @@ const DashboardActionsContext = createContext({
   unregisterExtraButton: () => {},
   hideHeaderActions: () => {},
   showHeaderActions: () => {},
+  toolbarOwner: null,
+  claimToolbar: () => {},
+  releaseToolbar: () => {},
 });
 
 export function DashboardActionsProvider({ children }) {
@@ -59,6 +62,18 @@ export function DashboardActionsProvider({ children }) {
     setExtraBtnText('');
   }, []);
 
+  // The page's create actions («+ Lägg till …») sit in the list's table toolbar,
+  // left of the search (owner 11.12). Every mounted AdminTable claims the slot;
+  // the first one shows the buttons and the header row then stays empty.
+  const [toolbarClaims, setToolbarClaims] = useState([]);
+  const claimToolbar = useCallback((id) => {
+    setToolbarClaims((claims) => (claims.includes(id) ? claims : [...claims, id]));
+  }, []);
+  const releaseToolbar = useCallback((id) => {
+    setToolbarClaims((claims) => claims.filter((claim) => claim !== id));
+  }, []);
+  const toolbarOwner = toolbarClaims[0] ?? null;
+
   const hideHeaderActions = useCallback(() => {
     setHeaderActionsVisible(false);
   }, []);
@@ -83,7 +98,13 @@ export function DashboardActionsProvider({ children }) {
     unregisterExtraButton,
     hideHeaderActions,
     showHeaderActions,
+    toolbarOwner,
+    claimToolbar,
+    releaseToolbar,
   }), [
+    toolbarOwner,
+    claimToolbar,
+    releaseToolbar,
     addBtnText,
     addClickHandler,
     bulkClickHandler,
