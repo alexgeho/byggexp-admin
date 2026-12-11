@@ -527,7 +527,8 @@
   display: flex;
   flex-shrink: 0;
   align-items: center;
-  gap: 10px;
+  // Same gap as between «+ Lägg till …» and the search (owner 11.12).
+  gap: 16px;
 }
 
 // The header's secondary action ("Add several" / bulk import) is used rarely, so

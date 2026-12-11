@@ -233,7 +233,7 @@ export default function PayrollPeoplePage() {
           />
         )}
         toolbarEnd={(
-          <Space>
+          <Space size={16}>
             <Button type="primary" icon={<PlusOutlined />} onClick={() => navigate('new')}>
               {t('New payroll run')}
             </Button>
