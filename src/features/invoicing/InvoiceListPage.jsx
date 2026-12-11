@@ -16,6 +16,7 @@ import AdminTable from '@/src/shared/components/AdminTable';
 import AdminTableActions, { getActionsColumnProps } from '@/src/shared/components/AdminTableActions';
 import StatusPills from '@/src/shared/components/StatusPills';
 import StatusTag from '@/src/shared/components/StatusTag';
+import { byDate, byNumber, byText } from '@/src/shared/tableSorters';
 import { statusLabel } from '@/src/shared/statusRegistry';
 import SieExportButton from '@/src/features/invoicing/components/SieExportButton';
 import { useCompanyCountry, useCompanyCurrency } from '@/src/hooks/useActiveCompany';
@@ -135,24 +136,28 @@ export default function InvoiceListPage() {
       title: t('Customer'),
       dataIndex: 'companyName',
       key: 'companyName',
+      sorter: byText('companyName'),
       render: (value) => <span className="admin-link-cell">{value || '-'}</span>,
     },
     {
       title: t('Date'),
       dataIndex: 'date',
       key: 'date',
+      sorter: byDate('date'),
       render: formatAdminDate,
     },
     {
       title: t('Due'),
       dataIndex: 'dueDate',
       key: 'dueDate',
+      sorter: byDate('dueDate'),
       render: formatAdminDate,
     },
     {
       title: t('Status'),
       dataIndex: 'status',
       key: 'status',
+      sorter: byText(effectiveStatus),
       render: (_value, record) => {
         const status = effectiveStatus(record);
         return <StatusTag status={status} upper />;
@@ -163,12 +168,14 @@ export default function InvoiceListPage() {
       title: country === 'NO' ? 'KID' : t('OCR'),
       dataIndex: country === 'NO' ? 'kid' : 'ocr',
       key: 'ocr',
+      sorter: byText(country === 'NO' ? 'kid' : 'ocr'),
       render: (value) => value || '-',
     },
     {
       title: t('Total'),
       dataIndex: 'total',
       key: 'total',
+      sorter: byNumber('total'),
       align: 'right',
       render: (value, record) => formatMoney(value, documentCurrency(record, country, currency)),
     },
