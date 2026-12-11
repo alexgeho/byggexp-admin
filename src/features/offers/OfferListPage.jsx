@@ -8,6 +8,7 @@ import { useInvoiceStore } from '@/src/store/invoiceStore';
 import AdminTableActions, { getActionsColumnProps } from '@/src/shared/components/AdminTableActions';
 import StatusPills from '@/src/shared/components/StatusPills';
 import StatusTag from '@/src/shared/components/StatusTag';
+import { byDate, byNumber, byText } from '@/src/shared/tableSorters';
 import useAddButton from '@/src/shared/hooks/useAddButton';
 import useAutoOpenCreate from '@/src/shared/hooks/useAutoOpenCreate';
 import useBulkDelete from '@/src/shared/hooks/useBulkDelete';
@@ -84,6 +85,7 @@ export default function OfferListPage() {
       title: t('Customer'),
       dataIndex: 'companyName',
       key: 'companyName',
+      sorter: byText('companyName'),
       render: (value) => <span className="admin-link-cell">{value || '-'}</span>,
     },
     {
@@ -91,6 +93,7 @@ export default function OfferListPage() {
       dataIndex: 'subtitle',
       key: 'subtitle',
       width: 170,
+      sorter: byText('subtitle'),
       // At most 20 characters, the rest as "…"; the full title on hover (19.11).
       render: (value) => {
         const text = String(value || '').trim();
@@ -103,12 +106,14 @@ export default function OfferListPage() {
       dataIndex: 'date',
       key: 'date',
       width: 115,
+      sorter: byDate('date'),
       render: formatAdminDate,
     },
     {
       title: t('Total'),
       key: 'total',
       width: 170,
+      sorter: byNumber('total'),
       align: 'right',
       render: (_, record) => (
         Number(record?.total) > 0
@@ -122,6 +127,7 @@ export default function OfferListPage() {
       key: 'status',
       // Fits the longest label in full (ACCEPTERAD / ACCEPTED) — never «ACCEPTED…».
       width: 160,
+      sorter: byText((record) => record.status || 'draft'),
       render: (value = 'draft') => <StatusTag status={value} upper />,
     },
     {
@@ -129,6 +135,7 @@ export default function OfferListPage() {
       dataIndex: 'validUntil',
       key: 'validUntil',
       width: 115,
+      sorter: byDate('validUntil'),
       render: formatAdminDate,
     },
     {
