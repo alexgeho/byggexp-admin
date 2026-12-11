@@ -112,9 +112,12 @@ export default function OfferListPage() {
     {
       title: t('Total'),
       key: 'total',
-      width: 170,
+      // Extra 32px on the right so the amount does not sit tight against Status (owner 11.12).
+      width: 202,
       sorter: byNumber('total'),
       align: 'right',
+      onHeaderCell: () => ({ style: { paddingRight: 48 } }),
+      onCell: () => ({ style: { paddingRight: 48 } }),
       render: (_, record) => (
         Number(record?.total) > 0
           ? formatMoney(record.total, documentCurrency(record, country, currency))
