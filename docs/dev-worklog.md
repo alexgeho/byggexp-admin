@@ -1,5 +1,19 @@
 # Dev worklog — byggexp-admin (+ ByggExp-BackEnd)
 
+## 2026-12-15 — оферта/фактура: пустая новая, строки растут, жирный в Textrad (HANDOFF — продолжать отсюда)
+ВСЁ НА ПРОДЕ (admin и backend, dev → cherry-pick в main).
+Правило с 15.12 (CLAUDE.md, память): каждую правку сразу и на прод — коммит в dev, cherry-pick в main (worktree от origin/main), `git push origin HEAD:main`, не спрашивая.
+- Новая оферта/фактура всегда пустая (BRF Vallmon у Roger): `useWizardDraft` только при редактировании, новый — `draft.clear()`.
+- «Beskrivning» и «Textrad» растут по тексту (`autoSize`, `InvoiceRows` — общий для фактуры и оферты).
+- Жирный в «Textrad»: `src/shared/components/BoldTextArea.jsx` (кнопка B, Cmd/Ctrl+B, хранит `<b>…</b>`), PDF печатает жирным (backend `multilineText` в `src/common/pdf/document-pdf.ts`), в Fortnox без тегов. Владелец проверил PDF — ок.
+### NÄSTA
+1. Банк (OneMoneyWay, шведский счёт RealMar AB): ждём ответ в их чате про IBAN и плату за счёт. Получим → поле IBAN в профиле компании (рядом с «VAT reg no.») и IBAN + BIC в подвал PDF фактуры/оферты, сразу на прод.
+2. Momsreg.nr RealMar AB: владелец получает. В PDF заголовок «Momsreg. nr» сейчас без значения — владелец впишет в профиль «VAT reg no.».
+3. Замечание владельца 15.12: в подвале оферты Realmar AB почта на домене byggexp.se — для IT-клиентов лучше почта на своём домене. Меняется в профиле компании (E-post); ждём адрес от владельца.
+4. Предложено, ответа нет (без «ок» не делать): жирный и в «Beskrivning»; PDF фактуры — «Betala till konto + OCR» рядом с ATT BETALA, «Företagskonto» → «Bankkonto», строка про dröjsmålsränta, шире колонка Benämning.
+5. Stripe: новый шведский аккаунт на RealMar AB (вход владельца) после IBAN; перенести продукт, цены, вебхук и секреты в backend.
+6. Локальный ~/byggexp-backend стоит на main, отстаёт, с чужим изменением src/app.module.ts — не трогать, работать через worktree от origin/dev и origin/main.
+
 
 
 ## 2026-12-09 — Подзаказы (этапы), ссылка на график, деньги этапов (HANDOFF — продолжать отсюда)
