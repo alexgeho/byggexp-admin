@@ -14,16 +14,20 @@
 
 .plan-pub__head {
   display: flex;
-  align-items: flex-start;
+  align-items: flex-end;
   justify-content: space-between;
   gap: 16px;
   margin-bottom: 24px;
 }
+// The title sits on the zoom buttons' line: same gap to the table (owner 20.12).
+.plan-pub__head + .plan-pub__tools { margin-top: -64px; }
+// Room for the logo above the buttons: 48 logo + 12 gap + 40 buttons.
+.plan-pub__head:has(+ .plan-pub__tools) { min-height: 100px; }
 
 .plan-pub__head h1 { margin: 4px 0; font-size: 26px; }
 .plan-pub__kicker { color: rgba(5, 45, 80, 0.68); font-size: 13px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
 .plan-pub__sub, .plan-pub__muted { color: rgba(5, 45, 80, 0.68); font-size: 13px; font-weight: 400; }
-.plan-pub__logo { max-width: 120px; max-height: 48px; object-fit: contain; }
+.plan-pub__logo { align-self: flex-start; max-width: 120px; max-height: 48px; object-fit: contain; }
 
 // The grid scrolls sideways inside its frame on a phone; the page does not.
 .plan-pub__tools {
@@ -123,6 +127,11 @@
   border-radius: 6px;
   background: rgba(255, 255, 255, 0.3);
   font-size: 11px;
+}
+
+@media (max-width: 900px) {
+  .plan-pub__head + .plan-pub__tools { margin-top: 0; }
+  .plan-pub__head:has(+ .plan-pub__tools) { min-height: 0; }
 }
 
 @media (max-width: 600px) {
