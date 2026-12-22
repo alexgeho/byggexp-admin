@@ -22,6 +22,7 @@ import PayrollSettingsDrawer, { systemLabel } from './PayrollSettingsDrawer';
 import RaiseProposalsDrawer from './RaiseProposalsDrawer';
 import AgiModal from './AgiModal';
 import SkapaLonebeskedModal from './SkapaLonebeskedModal';
+import NewEmployeeModal from './NewEmployeeModal';
 import { getEntityId } from '@/src/utils/entityId';
 import { downloadPayrollExport } from './payrollExport';
 import { fetchFortnoxStatus, sendPayrollToFortnox } from '@/src/features/fortnox/fortnoxApi';
@@ -50,6 +51,7 @@ export default function PayrollPeoplePage() {
   const [settings, setSettings] = useState(null);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [createOpen, setCreateOpen] = useState(false);
+  const [newEmployeeOpen, setNewEmployeeOpen] = useState(false);
   const [pendingRaises, setPendingRaises] = useState([]);
   const [raiseId, setRaiseId] = useState(null);
   const [fortnoxConnected, setFortnoxConnected] = useState(false);
@@ -240,6 +242,10 @@ export default function PayrollPeoplePage() {
             <Button type="primary" icon={<PlusOutlined />} onClick={() => setCreateOpen(true)}>
               {t('New payroll run')}
             </Button>
+            {/* Owner 21.12: create an employee right from Löner, as in Fortnox. */}
+            <Button icon={<PlusOutlined />} onClick={() => setNewEmployeeOpen(true)}>
+              {t('New employee')}
+            </Button>
             <Button
               icon={<DownloadOutlined />}
               onClick={exportSelected}
@@ -277,6 +283,7 @@ export default function PayrollPeoplePage() {
 
       <AgiModal open={agiOpen} onClose={() => setAgiOpen(false)} />
 
+      <NewEmployeeModal open={newEmployeeOpen} onClose={() => setNewEmployeeOpen(false)} />
       <SkapaLonebeskedModal
         open={createOpen}
         month={month}
