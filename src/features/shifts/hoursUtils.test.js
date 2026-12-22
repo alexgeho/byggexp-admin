@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import dayjs from 'dayjs';
 import { fmt, isoWeek, netDayHours, periodRange } from './hoursUtils';
 
@@ -60,6 +60,27 @@ describe('periodRange', () => {
   it('2-week mode spans 14 days', () => {
     const [start, end] = periodRange('2w', null, 0);
     expect(end.diff(start, 'day')).toBe(13);
+  });
+
+  it('2 weeks = last Monday-week + this week, Mon–Sun (owner 22.12)', () => {
+    vi.useFakeTimers();
+    try {
+      vi.setSystemTime(new Date(2026, 11, 22, 10, 0)); // Tue 22 Dec 2026
+      let [start, end] = periodRange('2w', null, 0);
+      expect(start.format('YYYY-MM-DD')).toBe('2026-12-14'); expect(start.day()).toBe(1);
+      expect(end.format('YYYY-MM-DD')).toBe('2026-12-27'); expect(end.day()).toBe(0);
+      [start, end] = periodRange('2w', null, 1);
+      expect(start.format('YYYY-MM-DD')).toBe('2026-12-28');
+      expect(end.format('YYYY-MM-DD')).toBe('2027-01-10');
+      vi.setSystemTime(new Date(2026, 11, 27, 22, 0)); // Sunday
+      [start] = periodRange('2w', null, 0);
+      expect(start.format('YYYY-MM-DD')).toBe('2026-12-14');
+      vi.setSystemTime(new Date(2026, 11, 28, 6, 0)); // Monday
+      [start] = periodRange('2w', null, 0);
+      expect(start.format('YYYY-MM-DD')).toBe('2026-12-21');
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it('month = the last month up to today', () => {

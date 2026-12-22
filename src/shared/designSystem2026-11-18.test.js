@@ -44,9 +44,11 @@ describe('hours grid — selection bar (18.11)', () => {
 });
 
 describe('hours grid — period (18.11)', () => {
-  it('opens on the last month up to today and restores only 2 weeks / month', () => {
-    expect(hoursJsx).toContain("useState('month'); // 2w | month | custom");
-    expect(hoursJsx).toContain("if (saved.mode === '2w' || saved.mode === 'month') setMode(saved.mode);");
+  // Replaced 22.12: always opens on «2 veckor» = last week + this week, Mon–Sun.
+  it('opens on two whole weeks and never restores an old period', () => {
+    expect(hoursJsx).toContain("useState('2w'); // 2w | month | custom");
+    expect(hoursJsx).not.toContain('setMode(saved.mode)');
+    expect(hoursJsx).toContain('className={`mon${i ? \' mon-split\' : \'\'}`}');
     expect(hoursJsx).not.toContain('setOffset(saved.offset)');
     expect(hoursJsx).not.toContain('dayjs(saved.from)');
   });
