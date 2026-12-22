@@ -615,3 +615,7 @@
   }
 }
 
+// Last fold step on a narrow laptop: the avatar stays, its name/role text goes.
+.dashboard-header__inner--fold-profile .dashboard-header__profile-text {
+  display: none;
+}

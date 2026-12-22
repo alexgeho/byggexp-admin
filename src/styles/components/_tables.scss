@@ -66,7 +66,7 @@ $admin-table-toolbar-control-height: 40px; // match the 40px button standard so 
   align-items: center;
   gap: 6px;
   height: $admin-table-toolbar-control-height; // one height with the filter and search (owner 22.12)
-  padding: 0 17px; // Figma status-tab spec
+  padding: 0 12px; // compact so filter + pills + search fit one row (owner 22.12)
   border: 1px solid transparent; // reserve the active border so text doesn't shift
   border-radius: 999px;
   background: transparent;
@@ -167,7 +167,7 @@ $admin-table-toolbar-control-height: 40px; // match the 40px button standard so 
 }
 
 .admin-table-filter-select.ui-select.ant-select {
-  width: 220px;
+  width: 200px;
   min-width: 180px;
   height: $admin-table-toolbar-control-height;
   min-height: $admin-table-toolbar-control-height;
@@ -187,16 +187,16 @@ $admin-table-toolbar-control-height: 40px; // match the 40px button standard so 
 }
 
 .admin-table-search {
-  flex: 0 1 180px;
-  width: 180px;
+  flex: 0 1 160px;
+  width: 160px;
   max-width: 100%;
 }
 
 // Bulk Delete standing in for the search box while rows are selected: same
 // place, same size.
 .admin-table-search-slot.ant-btn {
-  flex: 0 0 180px;
-  width: 180px;
+  flex: 0 0 160px;
+  width: 160px;
   height: $admin-table-toolbar-control-height;
   border-radius: 8px;
 }
