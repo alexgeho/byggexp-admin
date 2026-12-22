@@ -215,7 +215,10 @@ export default function ProjectCreateForm({ onClose, projectToEdit = null, showS
         ...(defaults || {}),
       });
     }
-  }, [projectToEdit, form, isCompanyAdmin, user]); // eslint-disable-line react-hooks/exhaustive-deps
+    // Only a different order (or create vs edit) re-fills the form. Not the auth
+    // user: a silent token refresh writes a fresh user object, and resetting on
+    // it wiped a half-filled new order after «+ New client» (owner 22.12).
+  }, [projectToEdit, form]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     if (useLocationAsName && watchedLocation && !isSub) {
