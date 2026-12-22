@@ -615,3 +615,6 @@
 - Аккаунт в приложении не создаётся, приглашение не уходит, e-post не обязателен.
 - Skattetabell подставляется из kommun: kommunal + regionskatt (открытые данные Skatteverket, `kommunRates.json`), ≤50 öre вниз, >50 вверх; можно поменять руками (skattebesked).
 - Сторож: `src/features/payroll/NewEmployeeModal.test.jsx`, `newEmployeeUtils.test.js`.
+
+## Таблицы: слово никогда не разрывается (22.12)
+- Заголовок и ячейка переносятся только между словами. Столбец AdminTable не уже самого длинного слова заголовка + отступы + стрелки сортировки (`headerMinWidth`). Было: «Frånvar/o» (Löner), «Kv/itt/o» (Utlägg), «Bemanning» (Dagbok), «Arb.giv.avgift» (Lönearter), «Fakturanr» (Leverantörsfakturor).

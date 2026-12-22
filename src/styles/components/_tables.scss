@@ -340,6 +340,15 @@ $admin-table-toolbar-control-height: 40px; // match the 40px button standard so 
 .ant-table-thead > tr > th::before {
   display: none !important;
 }
+// A word is never split in two in any table (owner 22.12, «Frånvar / o»):
+// headers and cells wrap only between words; AdminTable makes each column at
+// least as wide as the longest word of its title (headerMinWidth).
+.ant-table-thead > tr > th,
+.ant-table-thead .ant-table-column-title,
+.ant-table-tbody > tr > td {
+  overflow-wrap: normal;
+  word-break: normal;
+}
 .ant-table-tbody > tr > td {
   border-bottom: 1px solid #efefef;
   color: tokens.$color-text-primary;

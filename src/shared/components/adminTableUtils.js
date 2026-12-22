@@ -91,6 +91,34 @@ export function sumColumnsWidth(columns) {
     // width: 'auto' = a text column that shares the free space and may shrink
     // to this minimum with an ellipsis (Utlägg fits the window, owner 18.11).
     if (width === 'auto') return total + AUTO_COLUMN_MIN_WIDTH;
-    return total + (typeof width === 'number' ? width : inferColumnWidth(column));
+    const base = typeof width === 'number' ? width : inferColumnWidth(column);
+    return total + Math.max(base, headerMinWidth(column.title, column.sorter !== false));
   }, 0);
+}
+
+// A header word is never split in two (owner 22.12: «Frånvar / o», Utlägg …):
+// a column is at least as wide as the longest word of its title, plus the
+// cell padding (2 × 16) and the sort arrows (sortable columns).
+let measureCtx;
+const HEADER_FONT = '600 12px Inter, system-ui, sans-serif';
+export function measureHeaderWord(word) {
+  if (typeof document !== 'undefined') {
+    try {
+      measureCtx = measureCtx || document.createElement('canvas').getContext('2d');
+      if (measureCtx) {
+        measureCtx.font = HEADER_FONT;
+        const w = measureCtx.measureText(word).width;
+        if (w > 0) return w;
+      }
+    } catch { /* fall back below */ }
+  }
+  return word.length * 7.6; // ~Inter 12px/600 average
+}
+
+export function headerMinWidth(title, sortable = true) {
+  if (typeof title !== 'string' && typeof title !== 'number') return 0;
+  const words = String(title).split(/\s+/).filter(Boolean);
+  if (!words.length) return 0;
+  const longest = Math.max(...words.map(measureHeaderWord));
+  return Math.ceil(longest + 32 + (sortable ? 22 : 0) + 4);
 }
