@@ -608,3 +608,9 @@
 
 - Строки фактуры и оферты (15.12): «Beskrivning» и «Textrad» начинаются в одну строку и сами растут по высоте под весь текст (`autoSize`, компонент `InvoiceRows` — один на фактуру и оферту); текст никогда не обрезается.
 - Жирный в «Textrad» (15.12): поле `BoldTextArea` (вид как у TextArea, растёт по тексту) с кнопкой «B» справа вверху и Cmd/Ctrl+B — выделил текст, нажал. Хранится как текст с `<b>…</b>`; PDF фактуры и оферты печатает жирным (`multilineText` на бэкенде), в Fortnox уходит без тегов. Вставка — только текст.
+
+## Löner → «+ Ny anställd» (22.12, макет 21.12 утверждён)
+- Кнопка «+ Ny anställd» (вторичная) рядом с «Ny lönekörning». Окно AdminModal, 5 разделов как в макете: 1. Personuppgifter (Anställningsnr — следующий свободный, Personnummer, имя, kön, e-post и telefon необязательны), 2. Adress (gata, postnr, ort, kommun), 3. Skatt (tabell / procent / ej), 4. Anställning och lön, 5. Utbetalning.
+- Аккаунт в приложении не создаётся, приглашение не уходит, e-post не обязателен.
+- Skattetabell подставляется из kommun: kommunal + regionskatt (открытые данные Skatteverket, `kommunRates.json`), ≤50 öre вниз, >50 вверх; можно поменять руками (skattebesked).
+- Сторож: `src/features/payroll/NewEmployeeModal.test.jsx`, `newEmployeeUtils.test.js`.
