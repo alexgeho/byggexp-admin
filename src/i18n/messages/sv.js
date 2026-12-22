@@ -3213,4 +3213,5 @@ export const sv = {
   "Woman": "Kvinna",
   "table": "tabell",
   "under 66, salary": "under 66 år, lön",
+  "Tax deduction method": "Skatteavdrag",
 };
