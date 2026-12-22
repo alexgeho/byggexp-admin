@@ -1,6 +1,6 @@
 'use client';
 
-import { ExportOutlined, PlusOutlined, TeamOutlined, UsergroupAddOutlined } from '@ant-design/icons';
+import { PlusOutlined } from '@ant-design/icons';
 import { usePathname } from 'next/navigation';
 import { Button } from '@/src/ui-kit';
 import { useDashboardActions } from '@/src/shared/layouts/DashboardActionsContext';
@@ -197,8 +197,8 @@ export const getPageMeta = (section, pathname) => {
 };
 
 // The page's create actions: secondary ones (extra, bulk) and «+ Lägg till …».
-// Shown in the top bar right after the page title (owner 22.12); on a narrow
-// window (< 992px) they move to the row above the content.
+// Shown in the list's table toolbar left of the search (owner 11.12); only a
+// page without a table keeps them in the row above the content.
 export function usePageCreateActions(section) {
   const pathname = usePathname();
   const {
@@ -238,28 +238,16 @@ export function PageCreateActions({ section, className = '' }) {
   const { visible, showBulk, isClientsPage } = usePageCreateActions(section);
   if (!visible) return null;
 
-  // Each label sits in .page-create__label so the top bar can fold it to an
-  // icon with a tooltip when the bar is too narrow (secondary first, owner 22.12).
-  const bulkIcon = bulkBtnText === 'Export SIE' ? <ExportOutlined /> : <UsergroupAddOutlined />;
   return (
     <div className={['dashboard-page-header__actions', className].filter(Boolean).join(' ')}>
       {extraClickHandler ? (
-        <Button
-          variant="secondary"
-          className="page-create__secondary"
-          icon={<TeamOutlined />}
-          title={t(extraBtnText)}
-          onClick={extraClickHandler}
-        >
-          <span className="page-create__label">{t(extraBtnText)}</span>
+        <Button variant="secondary" icon={<PlusOutlined />} onClick={extraClickHandler}>
+          {t(extraBtnText)}
         </Button>
       ) : null}
       {showBulk ? (
         <Button
           variant="secondary"
-          className="page-create__secondary"
-          icon={bulkIcon}
-          title={t(bulkBtnText)}
           onClick={() => {
             if (bulkClickHandler) {
               bulkClickHandler();
@@ -269,28 +257,24 @@ export function PageCreateActions({ section, className = '' }) {
           }}
           disabled={!bulkClickHandler && !isClientsPage}
         >
-          <span className="page-create__label">{t(bulkBtnText)}</span>
+          {t(bulkBtnText)}
         </Button>
       ) : null}
-      <Button
-        className="page-create__primary"
-        icon={<PlusOutlined />}
-        title={t(addBtnText)}
-        onClick={addClickHandler}
-        disabled={!addClickHandler}
-      >
-        <span className="page-create__label">{t(addBtnText)}</span>
+      <Button icon={<PlusOutlined />} onClick={addClickHandler} disabled={!addClickHandler}>
+        {t(addBtnText)}
       </Button>
     </div>
   );
 }
 
 export default function DashboardPageHeader({ section }) {
+  const { toolbarOwner } = useDashboardActions();
   const { visible } = usePageCreateActions(section);
 
-  // Wide window: the create actions sit in the top bar next to the title
-  // (owner 22.12) and this row is hidden by CSS; narrow window: they sit here.
-  if (!visible) {
+  // The page title lives in the top bar (DashboardHeader, owner 12.11); this row
+  // only carries the page's create actions, and only on pages without a table
+  // (a list shows them in its toolbar, owner 11.12) — otherwise it disappears.
+  if (!visible || toolbarOwner) {
     return null;
   }
 

@@ -313,10 +313,6 @@
   text-overflow: ellipsis;
 }
 
-.dashboard-header__create {
-  flex-shrink: 0;
-}
-
 .dashboard-header__spacer {
   flex: 1;
   min-width: 0;
@@ -587,35 +583,4 @@
   .dashboard-page-header__actions .ant-btn {
     flex: 1;
   }
-}
-
-// Create actions: top bar on a wide window, the row above the content on a
-// narrow one (owner 22.12) — never both.
-@media (min-width: 992px) {
-  .dashboard-page-header {
-    display: none;
-  }
-}
-@media (max-width: 991px) {
-  .dashboard-header__create {
-    display: none;
-  }
-}
-
-// Folded create buttons: icon only, square 40px, label in the tooltip.
-.dashboard-header__inner--fold-secondary .page-create__secondary,
-.dashboard-header__inner--fold-all .page-create__secondary,
-.dashboard-header__inner--fold-all .page-create__primary {
-  width: 40px;
-  min-width: 40px;
-  padding-inline: 0;
-
-  .page-create__label {
-    display: none;
-  }
-}
-
-// Last fold step on a narrow laptop: the avatar stays, its name/role text goes.
-.dashboard-header__inner--fold-profile .dashboard-header__profile-text {
-  display: none;
 }

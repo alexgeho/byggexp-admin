@@ -3,8 +3,8 @@
 import { CloseOutlined, DownOutlined, GlobalOutlined, LogoutOutlined, MenuOutlined, UserOutlined } from '@ant-design/icons';
 import { Avatar, Button, Dropdown, Input, Space, Tooltip } from 'antd';
 import { usePathname, useRouter } from 'next/navigation';
-import { useEffect, useLayoutEffect, useMemo, useRef } from 'react';
-import { getPageMeta, PageCreateActions } from '@/src/shared/layouts/DashboardPageHeader';
+import { useEffect, useMemo } from 'react';
+import { getPageMeta } from '@/src/shared/layouts/DashboardPageHeader';
 import NotificationsDropdown from '@/src/shared/components/NotificationsDropdown';
 import ApprovalsButton from '@/src/shared/components/ApprovalsButton';
 import searchIcon from '@/src/assets/icons/search.svg';
@@ -117,31 +117,8 @@ export default function DashboardHeader({ section, isMenuOpen, onMenuToggle }) {
     },
   };
 
-  // Too narrow for the page's create buttons (owner 22.12): first the secondary
-  // ones fold to icons, then «+ Lägg till …», last the name under the avatar — the
-  // profile never leaves the screen.
-  const innerRef = useRef(null);
-  useLayoutEffect(() => {
-    const inner = innerRef.current;
-    if (!inner || typeof ResizeObserver === 'undefined') return undefined;
-    const levels = ['dashboard-header__inner--fold-secondary', 'dashboard-header__inner--fold-all', 'dashboard-header__inner--fold-profile'];
-    const fit = () => {
-      inner.classList.remove(...levels);
-      for (const level of levels) {
-        if (inner.scrollWidth <= inner.clientWidth) break;
-        inner.classList.add(level);
-      }
-    };
-    fit();
-    const observer = new ResizeObserver(fit);
-    observer.observe(inner);
-    const mutations = new MutationObserver(fit);
-    mutations.observe(inner, { childList: true, subtree: true, characterData: true });
-    return () => { observer.disconnect(); mutations.disconnect(); };
-  }, []);
-
   return (
-    <div className="dashboard-header__inner" ref={innerRef}>
+    <div className="dashboard-header__inner">
       <button
         type="button"
         className="dashboard-header__menu-toggle"
@@ -153,9 +130,6 @@ export default function DashboardHeader({ section, isMenuOpen, onMenuToggle }) {
       </button>
 
       {pageTitle ? <h1 className="dashboard-header__title">{t(pageTitle)}</h1> : null}
-
-      {/* The page's «+ Lägg till …» right after the title (owner 22.12). */}
-      <PageCreateActions section={section} className="dashboard-header__create" />
 
       <div className="dashboard-header__spacer" />
 
