@@ -4,7 +4,7 @@ import { CloseOutlined, DownOutlined, GlobalOutlined, LogoutOutlined, MenuOutlin
 import { Avatar, Button, Dropdown, Input, Space, Tooltip } from 'antd';
 import { usePathname, useRouter } from 'next/navigation';
 import { useEffect, useMemo } from 'react';
-import { getPageMeta } from '@/src/shared/layouts/DashboardPageHeader';
+import { getPageMeta, PageCreateActions } from '@/src/shared/layouts/DashboardPageHeader';
 import NotificationsDropdown from '@/src/shared/components/NotificationsDropdown';
 import ApprovalsButton from '@/src/shared/components/ApprovalsButton';
 import searchIcon from '@/src/assets/icons/search.svg';
@@ -130,6 +130,9 @@ export default function DashboardHeader({ section, isMenuOpen, onMenuToggle }) {
       </button>
 
       {pageTitle ? <h1 className="dashboard-header__title">{t(pageTitle)}</h1> : null}
+
+      {/* The page's «+ Lägg till …» right after the title (owner 22.12). */}
+      <PageCreateActions section={section} className="dashboard-header__create" />
 
       <div className="dashboard-header__spacer" />
 
