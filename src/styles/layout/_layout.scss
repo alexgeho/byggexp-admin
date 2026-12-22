@@ -313,6 +313,23 @@
   text-overflow: ellipsis;
 }
 
+.dashboard-header__create {
+  flex-shrink: 0;
+}
+
+// Create actions: top bar on a wide window, the row above the content on a
+// narrow one (owner 22.12) — never both.
+@media (min-width: 992px) {
+  .dashboard-page-header {
+    display: none;
+  }
+}
+@media (max-width: 991px) {
+  .dashboard-header__create {
+    display: none;
+  }
+}
+
 .dashboard-header__spacer {
   flex: 1;
   min-width: 0;

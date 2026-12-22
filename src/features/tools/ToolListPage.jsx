@@ -1,10 +1,9 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Avatar, Button, Tooltip } from 'antd';
 import { QRCodeSVG } from 'qrcode.react';
-import { DeleteOutlined, EditOutlined, QrcodeOutlined, ToolOutlined } from '@ant-design/icons';
+import { DeleteOutlined, EditOutlined, PrinterOutlined, QrcodeOutlined, ToolOutlined } from '@ant-design/icons';
 import useAddButton from '@/src/shared/hooks/useAddButton';
 import useAutoOpenCreate from '@/src/shared/hooks/useAutoOpenCreate';
-import useBulkButton from '@/src/shared/hooks/useBulkButton';
 import AdminModal from '@/src/shared/components/AdminModal';
 import ToolCreateForm from '@/src/features/tools/components/ToolCreateForm';
 import ToolManageModal from '@/src/features/tools/components/ToolManageModal';
@@ -54,6 +53,8 @@ export default function ToolListPage() {
   const [selectedProjectId, setSelectedProjectId] = useState(undefined);
   const [selectedStatus, setSelectedStatus] = useState('all');
   const [printTools, setPrintTools] = useState([]);
+  const [selectedKeys, setSelectedKeys] = useState([]);
+  const [selectedRows, setSelectedRows] = useState([]);
 
   const projectIds = useMemo(
     () => tools.flatMap((tool) => tool.projectIds || []).filter(Boolean),
@@ -107,9 +108,11 @@ export default function ToolListPage() {
     return <StatusPills options={options} value={selectedStatus} onChange={setSelectedStatus} />;
   }, [tools, selectedProjectId, selectedStatus, t]);
 
+  // «Skriv ut QR-koder» prints the selected tools, shown only while rows are
+  // selected, next to «Ta bort» (owner 22.12).
   const printableTools = useMemo(
-    () => filteredTools.filter((tool) => tool.qrId),
-    [filteredTools],
+    () => selectedRows.filter((tool) => tool.qrId),
+    [selectedRows],
   );
 
   // Render the print sheet first, then trigger the browser print dialog, then
@@ -142,11 +145,6 @@ export default function ToolListPage() {
 
   useAddButton(() => showModal(), 'Add tool');
   useAutoOpenCreate(() => showModal());
-  useBulkButton(
-    () => setPrintTools(printableTools),
-    `${t('Print QR codes')}${printableTools.length ? ` (${printableTools.length})` : ''}`,
-    [printableTools],
-  );
 
   const columns = [
     {
@@ -274,6 +272,15 @@ export default function ToolListPage() {
         rowKey="_id"
         loading={loading}
         onBulkDelete={canDelete ? bulkDelete : null}
+        rowSelection={{
+          selectedRowKeys: selectedKeys,
+          onChange: (keys, rows) => { setSelectedKeys(keys); setSelectedRows(rows); },
+        }}
+        toolbarEnd={printableTools.length ? (
+          <Button icon={<PrinterOutlined />} onClick={() => setPrintTools(printableTools)}>
+            {t('Print QR codes')} ({printableTools.length})
+          </Button>
+        ) : null}
         statusFilter={statusFilterNode}
         projectFilter={projectFilterNode}
         emptyState={{

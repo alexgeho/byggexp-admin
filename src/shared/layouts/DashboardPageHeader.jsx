@@ -197,8 +197,8 @@ export const getPageMeta = (section, pathname) => {
 };
 
 // The page's create actions: secondary ones (extra, bulk) and «+ Lägg till …».
-// Shown in the list's table toolbar left of the search (owner 11.12); only a
-// page without a table keeps them in the row above the content.
+// Shown in the top bar right after the page title (owner 22.12); on a narrow
+// window (< 992px) they move to the row above the content.
 export function usePageCreateActions(section) {
   const pathname = usePathname();
   const {
@@ -268,13 +268,11 @@ export function PageCreateActions({ section, className = '' }) {
 }
 
 export default function DashboardPageHeader({ section }) {
-  const { toolbarOwner } = useDashboardActions();
   const { visible } = usePageCreateActions(section);
 
-  // The page title lives in the top bar (DashboardHeader, owner 12.11); this row
-  // only carries the page's create actions, and only on pages without a table
-  // (a list shows them in its toolbar, owner 11.12) — otherwise it disappears.
-  if (!visible || toolbarOwner) {
+  // Wide window: the create actions sit in the top bar next to the title
+  // (owner 22.12) and this row is hidden by CSS; narrow window: they sit here.
+  if (!visible) {
     return null;
   }
 

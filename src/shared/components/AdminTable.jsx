@@ -10,7 +10,6 @@ import { wrapColumnTitle } from '@/src/shared/components/AdminTableHeaderTitle';
 import { AdminTableFilterContext } from '@/src/shared/contexts/AdminTableFilterContext';
 import EmptyState from '@/src/shared/components/EmptyState';
 import { useDashboardActions } from '@/src/shared/layouts/DashboardActionsContext';
-import { PageCreateActions } from '@/src/shared/layouts/DashboardPageHeader';
 import { applyColumnFilters } from '@/src/utils/tableColumnFilter';
 import {
   LOAD_MORE_THRESHOLD_PX, CHECKBOX_COLUMN_WIDTH_PX, DEFAULT_ROWS_PER_CHUNK,
@@ -90,9 +89,10 @@ export default function AdminTable({
   const t = useT();
   const [columnFilters, setColumnFilters] = useState({});
   const [tableSearchQuery, setTableSearchQuery] = useState('');
-  // «+ Lägg till …» of the page sits left of the search (owner 11.12).
+  // The page's «+ Lägg till …» sit in the top bar next to the title (owner 22.12);
+  // the claim only tells the page row above the content that a list is shown.
   const tableId = useId();
-  const { toolbarOwner, claimToolbar, releaseToolbar } = useDashboardActions();
+  const { claimToolbar, releaseToolbar } = useDashboardActions();
   useEffect(() => {
     if (!pageActions) return undefined;
     claimToolbar(tableId);
@@ -582,9 +582,6 @@ export default function AdminTable({
             ) : null}
             <div className="admin-table-toolbar__trailing">
               {toolbarEnd}
-              {pageActions && toolbarOwner === tableId ? (
-                <PageCreateActions className="admin-table-toolbar__create" />
-              ) : null}
               {/* Rows are selected → the search is not needed: Delete takes its
                   place at the right edge, the same size as the search box
                   (owner, 17.11); page actions (toolbarEnd) sit to its left. */}
