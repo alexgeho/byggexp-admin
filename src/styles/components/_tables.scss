@@ -29,9 +29,9 @@ $admin-table-toolbar-control-height: 40px; // match the 40px button standard so 
   // Fixed height so the table below never jumps when navigating between pages,
   // regardless of which toolbar slots a page fills.
   min-height: $admin-table-toolbar-control-height;
-  // One row (owner 22.12): order filter + status pills left, search right;
-  // «+ Lägg till …» sit in the top bar. Only a page with extra filters/buttons
-  // that do not fit wraps them to a second row — the pills are never cut.
+  // Filter + status pills left; the page's «+ Lägg till …» and the search right
+  // (owner 11.12, again 22.12: all table controls on the table, none in the top
+  // bar). What does not fit wraps to a second row on the right — pills never cut.
   flex-wrap: wrap;
   row-gap: 12px;
 }
