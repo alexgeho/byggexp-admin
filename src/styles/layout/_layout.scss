@@ -584,3 +584,11 @@
     flex: 1;
   }
 }
+
+// «Lägg till flera» as a square 40px icon button with a tooltip (owner 22.12).
+.dashboard-page-header__actions .page-create__icon-btn.ant-btn {
+  width: 40px;
+  min-width: 40px;
+  padding-inline: 0;
+}
+

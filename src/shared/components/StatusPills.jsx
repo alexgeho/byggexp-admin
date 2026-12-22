@@ -1,5 +1,10 @@
+import { FilterOutlined } from '@ant-design/icons';
+import { Select } from '@/src/ui-kit';
 import { useT } from '@/src/i18n/LanguageProvider';
 
+// Status filter of a table: a dropdown like «Alla order» (owner 22.12), not a
+// row of pills — so filter, status, buttons and search fit one toolbar row.
+// Each option shows its count: «Alla 8», «Inte på jobbet 7».
 export default function StatusPills({
   options = [],
   value = 'all',
@@ -7,26 +12,20 @@ export default function StatusPills({
   className = '',
 }) {
   const t = useT();
-  const rootClassName = ['status-pills', className].filter(Boolean).join(' ');
+  const selectOptions = options.map((option) => ({
+    value: option.value,
+    label: `${option.label} ${option.count ?? 0}`,
+  }));
 
   return (
-    <div className={rootClassName} role="tablist" aria-label={t('Status filters')}>
-      {options.map((option) => {
-        const isActive = option.value === value;
-
-        return (
-          <button
-            key={option.value}
-            type="button"
-            className={`status-pills__button${isActive ? ' status-pills__button--active' : ''}`}
-            onClick={() => onChange?.(option.value)}
-            aria-pressed={isActive}
-          >
-            <span className="status-pills__label">{option.label}</span>
-            <span className="status-pills__count">{option.count ?? 0}</span>
-          </button>
-        );
-      })}
-    </div>
+    <Select
+      className={['admin-table-filter-select', 'status-pills', className].filter(Boolean).join(' ')}
+      aria-label={t('Status filters')}
+      value={value}
+      onChange={(next) => onChange?.(next)}
+      options={selectOptions}
+      popupMatchSelectWidth={false}
+      prefix={<FilterOutlined className="status-pills__icon" aria-hidden="true" />}
+    />
   );
 }

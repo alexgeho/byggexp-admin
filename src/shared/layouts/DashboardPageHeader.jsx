@@ -1,6 +1,7 @@
 'use client';
 
-import { PlusOutlined } from '@ant-design/icons';
+import { FolderAddOutlined, PlusOutlined, UsergroupAddOutlined } from '@ant-design/icons';
+import { Tooltip } from 'antd';
 import { usePathname } from 'next/navigation';
 import { Button } from '@/src/ui-kit';
 import { useDashboardActions } from '@/src/shared/layouts/DashboardActionsContext';
@@ -222,7 +223,7 @@ export function usePageCreateActions(section) {
   const showBulk = (pageSection === 'admin' || pageSection === 'company')
     && !isSubcontractor
     && (isProjectsPage || isUsersPage || Boolean(bulkClickHandler));
-  return { visible, showBulk, isClientsPage };
+  return { visible, showBulk, isClientsPage, isProjectsPage };
 }
 
 export function PageCreateActions({ section, className = '' }) {
@@ -235,7 +236,7 @@ export function PageCreateActions({ section, className = '' }) {
     extraClickHandler,
     extraBtnText,
   } = useDashboardActions();
-  const { visible, showBulk, isClientsPage } = usePageCreateActions(section);
+  const { visible, showBulk, isClientsPage, isProjectsPage } = usePageCreateActions(section);
   if (!visible) return null;
 
   return (
@@ -246,19 +247,31 @@ export function PageCreateActions({ section, className = '' }) {
         </Button>
       ) : null}
       {showBulk ? (
-        <Button
-          variant="secondary"
-          onClick={() => {
+        // «Lägg till flera» (bulk import) is an icon with a tooltip (owner 22.12);
+        // other secondary actions (Export SIE, Scan) keep their label.
+        (() => {
+          const isAddInBulk = bulkBtnText === 'Add in bulk';
+          const onBulkClick = () => {
             if (bulkClickHandler) {
               bulkClickHandler();
             } else if (isClientsPage) {
               appMessage.info('For bulk client import, contact support at support@byggexp.se');
             }
-          }}
-          disabled={!bulkClickHandler && !isClientsPage}
-        >
-          {t(bulkBtnText)}
-        </Button>
+          };
+          const button = (
+            <Button
+              variant="secondary"
+              className={isAddInBulk ? 'page-create__icon-btn' : undefined}
+              icon={isAddInBulk ? (isProjectsPage ? <FolderAddOutlined /> : <UsergroupAddOutlined />) : undefined}
+              aria-label={t(bulkBtnText)}
+              onClick={onBulkClick}
+              disabled={!bulkClickHandler && !isClientsPage}
+            >
+              {isAddInBulk ? null : t(bulkBtnText)}
+            </Button>
+          );
+          return isAddInBulk ? <Tooltip title={t(bulkBtnText)}>{button}</Tooltip> : button;
+        })()
       ) : null}
       <Button icon={<PlusOutlined />} onClick={addClickHandler} disabled={!addClickHandler}>
         {t(addBtnText)}

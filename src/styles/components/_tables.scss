@@ -47,64 +47,20 @@ $admin-table-toolbar-control-height: 40px; // match the 40px button standard so 
   overflow: hidden;
 }
 
-.status-pills {
-  display: flex;
-  align-items: center;
-  // Never wrap to a second row — the toolbar must stay one fixed height so the
-  // table never jumps between pages. Overflow scrolls horizontally instead.
-  flex-wrap: nowrap;
-  gap: 8px;
-  min-width: 0;
-  overflow-x: auto;
-  scrollbar-width: none;
+// Status filter = dropdown like «Alla order» (owner 22.12); it takes the
+// filter-select look (.admin-table-filter-select), only a narrower width.
+.admin-table-filter-select.ui-select.ant-select.status-pills {
+  width: 200px;
+  min-width: 160px;
+  flex-shrink: 0;
 }
-.status-pills::-webkit-scrollbar { display: none; }
-.status-pills__button { flex: 0 0 auto; }
-
-.status-pills__button {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  height: $admin-table-toolbar-control-height; // one height with the filter and search (owner 22.12)
-  padding: 0 12px; // compact so filter + pills + search fit one row (owner 22.12)
-  border: 1px solid transparent; // reserve the active border so text doesn't shift
-  border-radius: 999px;
-  background: transparent;
-  color: rgba(5, 45, 80, 0.5);
-  font-family: tokens.$font-family-base;
-  font-size: 15px;
-  font-weight: 500;
-  line-height: 1;
-  cursor: pointer;
-  transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
-
-  &:hover {
-    color: tokens.$color-text-primary;
-  }
-
-  &:focus-visible {
-    outline: 2px solid rgba(5, 45, 80, 0.2);
-    outline-offset: 2px;
-  }
-}
-
-.status-pills__button--active {
-  border: 1px solid #0785f4; // Figma active status-tab border (blue)
-  background: #fff;
-  color: tokens.$color-text-primary;
-}
-
-.status-pills__label,
-.status-pills__count {
-  color: inherit;
+.status-pills__icon {
+  font-size: 18px;
 }
 
 // While rows are selected: only the active status pill stays on the left, the
 // selection summary (sums) sits in the middle of the freed space as plain
 // text, actions and Delete stay on the right.
-.admin-table-toolbar--selecting .status-pills__button:not(.status-pills__button--active) {
-  display: none;
-}
 .admin-table-toolbar--selecting .admin-table-toolbar__leading {
   flex: 0 0 auto;
 }
