@@ -88,7 +88,7 @@
   .hours-grid .wk-split { border-left:2px solid var(--h-line2); }
 
   .hours-grid .name-h, .hours-grid .name-c { position:sticky; left:0; z-index:2; background:var(--h-panel); min-width:var(--name-w, 250px); width:var(--name-w, 250px); text-align:left; border-right:1px solid var(--h-line2); }
-  .hours-grid thead .name-h { z-index:5; background:var(--h-panel2); border-bottom:1px solid var(--h-line2); vertical-align:bottom; padding:0; }
+  .hours-grid thead .name-h { z-index:5; background:var(--h-panel2); border-bottom:1px solid var(--h-line2); vertical-align:middle; padding:0; }
   // Month band over the weeks (owner 22.12): month + year, split where the month changes.
   .hours-grid .mon { text-align:center; font-weight:700; font-size:13px; color:var(--h-ink); border-bottom:1px solid var(--h-line); border-left:1px solid var(--h-line); padding:7px 0; white-space:nowrap; }
   .hours-grid .mon-split { border-left:2px solid var(--h-line2); }
