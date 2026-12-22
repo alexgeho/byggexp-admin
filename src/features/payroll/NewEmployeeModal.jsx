@@ -122,7 +122,7 @@ export default function NewEmployeeModal({ open, onClose, onCreated }) {
 
         <section className="admin-modal-form__section">
           <h3 className="admin-modal-form__section-title">{`3. ${t('Tax')}`}</h3>
-          <Field name="taxMode" label={t('Tax deduction')}>
+          <Field name="taxMode" label={t('Tax deduction method')}>
             <Radio.Group>
               <Radio value="table">{t('Main employer – tax table')}</Radio>
               <Radio value="percent">{t('Percent (side income 30 %, adjustment, SINK 25 %)')}</Radio>
