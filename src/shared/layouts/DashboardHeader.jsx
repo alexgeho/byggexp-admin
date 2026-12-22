@@ -118,12 +118,13 @@ export default function DashboardHeader({ section, isMenuOpen, onMenuToggle }) {
   };
 
   // Too narrow for the page's create buttons (owner 22.12): first the secondary
-  // ones fold to icons, then «+ Lägg till …» too — the profile never leaves the screen.
+  // ones fold to icons, then «+ Lägg till …», last the name under the avatar — the
+  // profile never leaves the screen.
   const innerRef = useRef(null);
   useLayoutEffect(() => {
     const inner = innerRef.current;
     if (!inner || typeof ResizeObserver === 'undefined') return undefined;
-    const levels = ['dashboard-header__inner--fold-secondary', 'dashboard-header__inner--fold-all'];
+    const levels = ['dashboard-header__inner--fold-secondary', 'dashboard-header__inner--fold-all', 'dashboard-header__inner--fold-profile'];
     const fit = () => {
       inner.classList.remove(...levels);
       for (const level of levels) {
