@@ -1,6 +1,6 @@
 'use client';
 
-import { PlusOutlined } from '@ant-design/icons';
+import { ExportOutlined, PlusOutlined, TeamOutlined, UsergroupAddOutlined } from '@ant-design/icons';
 import { usePathname } from 'next/navigation';
 import { Button } from '@/src/ui-kit';
 import { useDashboardActions } from '@/src/shared/layouts/DashboardActionsContext';
@@ -238,16 +238,28 @@ export function PageCreateActions({ section, className = '' }) {
   const { visible, showBulk, isClientsPage } = usePageCreateActions(section);
   if (!visible) return null;
 
+  // Each label sits in .page-create__label so the top bar can fold it to an
+  // icon with a tooltip when the bar is too narrow (secondary first, owner 22.12).
+  const bulkIcon = bulkBtnText === 'Export SIE' ? <ExportOutlined /> : <UsergroupAddOutlined />;
   return (
     <div className={['dashboard-page-header__actions', className].filter(Boolean).join(' ')}>
       {extraClickHandler ? (
-        <Button variant="secondary" icon={<PlusOutlined />} onClick={extraClickHandler}>
-          {t(extraBtnText)}
+        <Button
+          variant="secondary"
+          className="page-create__secondary"
+          icon={<TeamOutlined />}
+          title={t(extraBtnText)}
+          onClick={extraClickHandler}
+        >
+          <span className="page-create__label">{t(extraBtnText)}</span>
         </Button>
       ) : null}
       {showBulk ? (
         <Button
           variant="secondary"
+          className="page-create__secondary"
+          icon={bulkIcon}
+          title={t(bulkBtnText)}
           onClick={() => {
             if (bulkClickHandler) {
               bulkClickHandler();
@@ -257,11 +269,17 @@ export function PageCreateActions({ section, className = '' }) {
           }}
           disabled={!bulkClickHandler && !isClientsPage}
         >
-          {t(bulkBtnText)}
+          <span className="page-create__label">{t(bulkBtnText)}</span>
         </Button>
       ) : null}
-      <Button icon={<PlusOutlined />} onClick={addClickHandler} disabled={!addClickHandler}>
-        {t(addBtnText)}
+      <Button
+        className="page-create__primary"
+        icon={<PlusOutlined />}
+        title={t(addBtnText)}
+        onClick={addClickHandler}
+        disabled={!addClickHandler}
+      >
+        <span className="page-create__label">{t(addBtnText)}</span>
       </Button>
     </div>
   );

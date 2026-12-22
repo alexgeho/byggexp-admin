@@ -3,7 +3,7 @@
 import { CloseOutlined, DownOutlined, GlobalOutlined, LogoutOutlined, MenuOutlined, UserOutlined } from '@ant-design/icons';
 import { Avatar, Button, Dropdown, Input, Space, Tooltip } from 'antd';
 import { usePathname, useRouter } from 'next/navigation';
-import { useEffect, useMemo } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef } from 'react';
 import { getPageMeta, PageCreateActions } from '@/src/shared/layouts/DashboardPageHeader';
 import NotificationsDropdown from '@/src/shared/components/NotificationsDropdown';
 import ApprovalsButton from '@/src/shared/components/ApprovalsButton';
@@ -117,8 +117,30 @@ export default function DashboardHeader({ section, isMenuOpen, onMenuToggle }) {
     },
   };
 
+  // Too narrow for the page's create buttons (owner 22.12): first the secondary
+  // ones fold to icons, then «+ Lägg till …» too — the profile never leaves the screen.
+  const innerRef = useRef(null);
+  useLayoutEffect(() => {
+    const inner = innerRef.current;
+    if (!inner || typeof ResizeObserver === 'undefined') return undefined;
+    const levels = ['dashboard-header__inner--fold-secondary', 'dashboard-header__inner--fold-all'];
+    const fit = () => {
+      inner.classList.remove(...levels);
+      for (const level of levels) {
+        if (inner.scrollWidth <= inner.clientWidth) break;
+        inner.classList.add(level);
+      }
+    };
+    fit();
+    const observer = new ResizeObserver(fit);
+    observer.observe(inner);
+    const mutations = new MutationObserver(fit);
+    mutations.observe(inner, { childList: true, subtree: true, characterData: true });
+    return () => { observer.disconnect(); mutations.disconnect(); };
+  }, []);
+
   return (
-    <div className="dashboard-header__inner">
+    <div className="dashboard-header__inner" ref={innerRef}>
       <button
         type="button"
         className="dashboard-header__menu-toggle"

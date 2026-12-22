@@ -601,3 +601,17 @@
     display: none;
   }
 }
+
+// Folded create buttons: icon only, square 40px, label in the tooltip.
+.dashboard-header__inner--fold-secondary .page-create__secondary,
+.dashboard-header__inner--fold-all .page-create__secondary,
+.dashboard-header__inner--fold-all .page-create__primary {
+  width: 40px;
+  min-width: 40px;
+  padding-inline: 0;
+
+  .page-create__label {
+    display: none;
+  }
+}
+
