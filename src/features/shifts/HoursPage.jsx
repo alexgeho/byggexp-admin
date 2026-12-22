@@ -79,9 +79,9 @@ export default function HoursPage({ onRegisterExport, headerExtra = null } = {})
   const fitRef = useRef({ spare: 0, colMin: { name: NAME_W, tot: TOTAL_W } });
   const [previewCells, setPreviewCells] = useState(() => new Map());
   const scrollRef = useRef(null);
-  // Opens on the last month up to today (owner 18.11); a person who picked
-  // «2 veckor» gets 2 weeks up to today next time.
-  const [mode, setMode] = useState('month'); // 2w | month | custom
+  // Always opens on «2 veckor» = two whole weeks Mon–Sun: last week and this
+  // week (owner 22.12, replaces «last month up to today» of 18.11).
+  const [mode, setMode] = useState('2w'); // 2w | month | custom
   const [offset, setOffset] = useState(0); // whole-period steps from today
   const [custom, setCustom] = useState({
     from: dayjs().subtract(13, 'day'),
@@ -89,16 +89,14 @@ export default function HoursPage({ onRegisterExport, headerExtra = null } = {})
   });
   const viewReady = useRef(false);
 
-  // Restore the last-used view (basis, project, 2 weeks / month). The period
-  // itself always ends today again: an old step back or old own dates are not
-  // brought back (owner 18.11) — a saved «Anpassad» opens as the default month.
+  // Restore the last-used view (basis, project, rules). The period is not
+  // restored: Arbetspass always opens on the two whole weeks (owner 22.12).
   useEffect(() => {
     try {
       const raw = localStorage.getItem(HOURS_VIEW_KEY);
       if (raw) {
         const saved = JSON.parse(raw);
         if (saved.basis) setBasis(saved.basis);
-        if (saved.mode === '2w' || saved.mode === 'month') setMode(saved.mode);
         if (saved.projectId) setProjectId(saved.projectId);
         if (typeof saved.grace === 'number') setGrace(saved.grace);
         if (typeof saved.lunch === 'number') setLunch(saved.lunch);
@@ -191,6 +189,8 @@ export default function HoursPage({ onRegisterExport, headerExtra = null } = {})
         dow: dowOf(lang, cur.day()),
         we: cur.day() === 0 || cur.day() === 6,
         wk: isoWeek(cur),
+        mk: cur.format('YYYY-MM'),
+        ml: monthYearLabel(lang, cur),
       });
       cur = cur.add(1, 'day');
       guard += 1;
@@ -209,6 +209,8 @@ export default function HoursPage({ onRegisterExport, headerExtra = null } = {})
         dow: dowOf(lang, cur.day()),
         we: cur.day() === 0 || cur.day() === 6,
         wk: isoWeek(cur),
+        mk: cur.format('YYYY-MM'),
+        ml: monthYearLabel(lang, cur),
       });
       cur = cur.add(1, 'day');
     }
@@ -248,6 +250,20 @@ export default function HoursPage({ onRegisterExport, headerExtra = null } = {})
       setOffset((o) => o + 1);
     }
   };
+
+  // Month band above the weeks (owner 22.12: «посмотреть и сразу понять, что
+  // это за месяц»): one cell per month of the period, split where it changes.
+  const groupMonths = (list) => {
+    const groups = [];
+    list.forEach((d) => {
+      const last = groups[groups.length - 1];
+      if (!last || last.mk !== d.mk) groups.push({ mk: d.mk, label: d.ml, span: 1 });
+      else last.span += 1;
+    });
+    return groups;
+  };
+  const monthGroups = useMemo(() => groupMonths(days), [days]);
+  const previewMonths = useMemo(() => groupMonths(previewDays), [previewDays]);
 
   const weekGroups = useMemo(() => {
     const groups = [];
@@ -868,7 +884,6 @@ export default function HoursPage({ onRegisterExport, headerExtra = null } = {})
 
   const allSel = selRows.size > 0 && selRows.size === workers.length;
   const someSel = selRows.size > 0 && selRows.size < workers.length;
-  const monthLabel = monthYearLabel(lang, from);
   const basisLabel = basis === 'planned' ? t('planned') : basis === 'manual' ? t('Manual') : t('GPS');
 
   // A look-ahead cell: the same colours and numbers as a period cell, dimmed
@@ -1069,8 +1084,7 @@ export default function HoursPage({ onRegisterExport, headerExtra = null } = {})
           <table className="hours-grid">
             <thead>
               <tr>
-                <th className="name-h" rowSpan={2}>
-                  <div className="cmonth">{monthLabel}</div>
+                <th className="name-h" rowSpan={3}>
                   <div className="hd">
                     <button
                       type="button"
@@ -1083,6 +1097,22 @@ export default function HoursPage({ onRegisterExport, headerExtra = null } = {})
                     </button>
                   </div>
                 </th>
+                {monthGroups.map((g, i) => (
+                  <th key={g.mk} className={`mon${i ? ' mon-split' : ''}`} colSpan={g.span}>{g.label}</th>
+                ))}
+                {previewMonths.map((g, i) => (
+                  <th key={`pv-${g.mk}`} className={`mon pv${i === 0 ? ' pv-first' : ' mon-split'}`} colSpan={g.span} onClick={goNextPeriod}>
+                    {g.mk !== monthGroups[monthGroups.length - 1]?.mk ? g.label : ''}
+                  </th>
+                ))}
+                <th className="spacer-h" rowSpan={3} aria-hidden="true" />
+                <th className="tot-h" rowSpan={3}>
+                  <button type="button" className="sorth" onClick={() => toggleSort('total')}>
+                    {t('Total')} {basisLabel} {sort.by === 'total' ? (sort.dir > 0 ? '▲' : '▼') : ''}
+                  </button>
+                </th>
+              </tr>
+              <tr>
                 {weekGroups.map((g, i) => (
                   <th key={g.wk} className={`wk${i ? ' wk-split' : ''}`} colSpan={g.span}>{t('Week')} {g.wk}</th>
                 ))}
@@ -1091,12 +1121,6 @@ export default function HoursPage({ onRegisterExport, headerExtra = null } = {})
                     {g.span > 1 && g.wk !== days[days.length - 1]?.wk ? `${t('Week')} ${g.wk}` : ''}
                   </th>
                 ))}
-                <th className="spacer-h" rowSpan={2} aria-hidden="true" />
-                <th className="tot-h" rowSpan={2}>
-                  <button type="button" className="sorth" onClick={() => toggleSort('total')}>
-                    {t('Total')} {basisLabel} {sort.by === 'total' ? (sort.dir > 0 ? '▲' : '▼') : ''}
-                  </button>
-                </th>
               </tr>
               <tr>
                 {days.map((d, i) => {

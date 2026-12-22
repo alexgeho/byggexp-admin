@@ -80,7 +80,9 @@ export function periodRange(mode, custom, offset = 0) {
   if (mode === 'custom') {
     return [custom.from, custom.to];
   }
-  // 2 weeks, ending `offset` fortnights from today.
-  const end = today.add(offset * 14, 'day');
-  return [end.subtract(13, 'day'), end];
+  // 2 weeks = two whole weeks Mon–Sun: last week and this week (owner 22.12),
+  // e.g. on Tue 22 Dec → 14–27 Dec; the arrows step two whole weeks.
+  const monday = today.startOf('day').subtract((today.day() + 6) % 7, 'day');
+  const start = monday.subtract(7, 'day').add(offset * 14, 'day');
+  return [start, start.add(13, 'day')];
 }
