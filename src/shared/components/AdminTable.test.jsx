@@ -73,3 +73,14 @@ describe('AdminTable search', () => {
     expect(onSearchChange).toHaveBeenCalledWith('be');
   });
 });
+
+describe('header words are never split (owner 22.12)', () => {
+  it('a column is at least as wide as the longest word of its title', async () => {
+    const { headerMinWidth, sumColumnsWidth } = await import('./adminTableUtils');
+    const min = headerMinWidth('Frånvaro');
+    expect(min).toBeGreaterThan(96);
+    expect(headerMinWidth('Totalt planerat')).toBe(headerMinWidth('planerat'));
+    expect(headerMinWidth(null)).toBe(0);
+    expect(sumColumnsWidth([{ title: 'Frånvaro', key: 'absence', align: 'right' }])).toBe(min);
+  });
+});

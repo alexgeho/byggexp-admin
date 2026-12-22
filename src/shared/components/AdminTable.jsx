@@ -15,7 +15,7 @@ import { applyColumnFilters } from '@/src/utils/tableColumnFilter';
 import {
   LOAD_MORE_THRESHOLD_PX, CHECKBOX_COLUMN_WIDTH_PX, DEFAULT_ROWS_PER_CHUNK,
   DEFAULT_TABLE_SCROLL_Y, resolveSvgSrc, DEFAULT_PAGINATION, getSearchableText,
-  inferColumnWidth, sumColumnsWidth,
+  inferColumnWidth, sumColumnsWidth, headerMinWidth,
 } from '@/src/shared/components/adminTableUtils';
 import { autoSorter } from '@/src/shared/tableSorters';
 
@@ -419,7 +419,7 @@ export default function AdminTable({
 
       // Explicit width/maxCellWidth wins; otherwise size by the column's
       // semantic type so the same kind of column is equal on every page.
-      const resolvedWidth = column.width ?? maxCellWidth ?? inferColumnWidth(column);
+      const baseWidth = column.width ?? maxCellWidth ?? inferColumnWidth(column);
 
       const mergedTitle =
         headerSearch === false ? title : wrapColumnTitle(column);
@@ -430,6 +430,9 @@ export default function AdminTable({
       const sorter = column.sorter === undefined && !isActions && !hasMore
         ? (autoSorter(column) || undefined)
         : (column.sorter || undefined);
+      // Never narrower than the longest word of the title (no «Frånvar / o»).
+      const minHeader = headerMinWidth(title, Boolean(sorter));
+      const resolvedWidth = typeof baseWidth === 'number' ? Math.max(baseWidth, minHeader) : baseWidth;
 
       return {
         ...column,
