@@ -4,7 +4,7 @@ exports[`DeviationsView > lists deviations with counters, overdue due date and s
 <div>
   <div
     class="admin-table-container"
-    style="--admin-table-content-width: 1395px;"
+    style="--admin-table-content-width: 1397px;"
   >
     <div
       class="ant-card ant-card-bordered admin-table-card css-dev-only-do-not-override-3obk1w css-var-root"
@@ -341,7 +341,7 @@ exports[`DeviationsView > lists deviations with counters, overdue due date and s
                             style="width: 37px;"
                           />
                           <col
-                            style="width: 64px;"
+                            style="width: 66px;"
                           />
                           <col
                             style="width: 240px;"
@@ -389,7 +389,7 @@ exports[`DeviationsView > lists deviations with counters, overdue due date and s
                               aria-label="#"
                               class="ant-table-cell ant-table-cell-ellipsis ant-table-column-has-sorters"
                               scope="col"
-                              style="max-width: 64px;"
+                              style="max-width: 66px;"
                               tabindex="0"
                               title="#"
                             >
@@ -1496,7 +1496,7 @@ exports[`DeviationsView > lists deviations with counters, overdue due date and s
                             </td>
                             <td
                               class="ant-table-cell ant-table-cell-ellipsis"
-                              style="max-width: 64px;"
+                              style="max-width: 66px;"
                               title="#2"
                             >
                               #2
@@ -1598,7 +1598,7 @@ exports[`DeviationsView > lists deviations with counters, overdue due date and s
                             </td>
                             <td
                               class="ant-table-cell ant-table-cell-ellipsis"
-                              style="max-width: 64px;"
+                              style="max-width: 66px;"
                               title="#1"
                             >
                               #1
