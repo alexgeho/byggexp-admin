@@ -349,15 +349,6 @@ $muted: #93a4bd;
     .ant-input { color: $text; background: transparent; }
   }
 
-  // ---- Status pills (Figma tabs on every list page) ----
-  .status-pills__button { color: $muted; }
-  .status-pills__button--active {
-    background: $surface-2;
-    border-color: #3b8dfa;
-    color: $text;
-  }
-  .status-pills__count { color: $muted; }
-
   // ---- Status badges (pills + Staff live-status) ----
   // Light mode paints these with pale pastel -bg tints; on a dark surface those
   // either wash out (the blue "processing" pill is only 10% α — it vanished, so

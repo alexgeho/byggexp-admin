@@ -47,9 +47,12 @@ describe('DeviationsView', () => {
     expect(screen.getByText('#2')).toBeInTheDocument();
     expect(screen.getByText('Feil membran')).toBeInTheDocument();
     expect(screen.getByText('HSE')).toBeInTheDocument();
-    // Pills: All 2 · Open 1 · In progress 0 · Overdue 1 · Closed 1
-    const pills = [...container.querySelectorAll('.status-pills__button')].map((b) => b.textContent);
-    expect(pills).toEqual(['All2', 'Open1', 'In progress0', 'Overdue1', 'Closed1']);
+    // Status dropdown: All 2 · Open 1 · In progress 0 · Overdue 1 · Closed 1
+    expect(container.querySelector('.status-pills').textContent).toContain('All 2');
+    fireEvent.mouseDown(container.querySelector('.status-pills .ant-select-selector') || container.querySelector('.status-pills'));
+    for (const label of ['Open 1', 'In progress 0', 'Overdue 1', 'Closed 1']) {
+      expect(await screen.findByTitle(label)).toBeInTheDocument();
+    }
     expect(container.querySelector('.avvik-late')).not.toBeNull();
     expect(container).toMatchSnapshot();
   });
@@ -71,10 +74,11 @@ describe('DeviationsView', () => {
     }));
   });
 
-  it('filters by the Overdue pill', async () => {
+  it('filters by the Overdue status', async () => {
     const { container } = render(<DeviationsView />);
     await screen.findByText('Manglende rekkverk');
-    fireEvent.click([...container.querySelectorAll('.status-pills__button')][3]);
+    fireEvent.mouseDown(container.querySelector('.status-pills .ant-select-selector') || container.querySelector('.status-pills'));
+    fireEvent.click(await screen.findByTitle('Overdue 1'));
     expect(screen.queryByText('Feil membran')).toBeNull();
     expect(screen.getByText('Manglende rekkverk')).toBeInTheDocument();
   });
