@@ -1,3 +1,4 @@
+import { REGISTER_COLUMN_WIDTH } from '@/src/shared/registerListColumns';
 import { useEffect, useMemo, useState } from 'react';
 import { Tag } from 'antd';
 import { ContactsOutlined, DeleteOutlined, EditOutlined } from '@ant-design/icons';
@@ -73,18 +74,19 @@ export default function ClientListPage() {
       title: t('Customer no.'),
       dataIndex: 'customerNumber',
       key: 'customerNumber',
-      width: 120,
+      width: REGISTER_COLUMN_WIDTH.number,
     },
     {
       title: t('Name'),
       key: 'name',
+      width: REGISTER_COLUMN_WIDTH.name,
       render: (_, record) => <span className="admin-link-cell">{getClientDisplayName(record)}</span>,
     },
     {
       title: t('Type'),
       dataIndex: 'clientType',
       key: 'clientType',
-      width: 120,
+      width: REGISTER_COLUMN_WIDTH.third,
       render: (value = 'company') => (
         <Tag color={value === 'private' ? 'purple' : 'blue'}>
           {value === 'private' ? t('Private client') : t('Company')}
@@ -95,18 +97,21 @@ export default function ClientListPage() {
       title: t('Org no.'),
       dataIndex: 'orgNumber',
       key: 'orgNumber',
+      width: REGISTER_COLUMN_WIDTH.fourth,
       render: (value) => value || '-',
     },
     {
       title: t('City'),
       dataIndex: 'city',
       key: 'city',
+      width: REGISTER_COLUMN_WIDTH.fifth,
       render: (value) => value || '-',
     },
     {
       title: t('Email'),
       dataIndex: 'email',
       key: 'email',
+      width: REGISTER_COLUMN_WIDTH.sixth,
       render: (value) => value || '-',
     },
     {
