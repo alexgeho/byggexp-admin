@@ -1,3 +1,4 @@
+import { REGISTER_COLUMN_WIDTH } from '@/src/shared/registerListColumns';
 import { useEffect, useMemo, useState } from 'react';
 import { DeleteOutlined, EditOutlined, TagsOutlined } from '@ant-design/icons';
 import AdminModal from '@/src/shared/components/AdminModal';
@@ -97,37 +98,40 @@ export default function ArticleListPage() {
       title: t('Art.no.'),
       dataIndex: 'articleNumber',
       key: 'articleNumber',
-      width: 100,
+      width: REGISTER_COLUMN_WIDTH.number,
     },
     {
       title: t('Name'),
       dataIndex: 'name',
       key: 'name',
+      width: REGISTER_COLUMN_WIDTH.name,
     },
     {
       title: t('Grossist'),
       dataIndex: 'supplier',
       key: 'supplier',
-      width: 140,
+      width: REGISTER_COLUMN_WIDTH.third,
       render: orDash,
     },
     {
       title: t('Kontering'),
       dataIndex: 'kontering',
       key: 'kontering',
+      width: REGISTER_COLUMN_WIDTH.fourth,
       render: (value) => value || '-',
     },
     {
       title: t('VAT %'),
       dataIndex: 'momsPercent',
       key: 'momsPercent',
-      width: 90,
+      width: REGISTER_COLUMN_WIDTH.fifth,
       render: (value) => `${value ?? 25}%`,
     },
     {
       title: t('Price excl. VAT'),
       dataIndex: 'priceExclMoms',
       key: 'priceExclMoms',
+      width: REGISTER_COLUMN_WIDTH.sixth,
       align: 'right',
       render: (value) => formatAmount(value),
     },
