@@ -54,8 +54,10 @@ export default function BulkScanModal({ open, onClose, initialFiles = null }) {
         vat: Number(data.vat) || 0,
         currency: data.currency || 'SEK',
       } : r)));
-    } catch {
-      setRows((prev) => prev.map((r) => (r.key === key ? { ...r, status: 'error' } : r)));
+    } catch (err) {
+      // Keep the server's reason so the owner sees why a file failed (23.12).
+      const error = err?.response?.data?.message || err?.message || '';
+      setRows((prev) => prev.map((r) => (r.key === key ? { ...r, status: 'error', error } : r)));
     }
   };
 
@@ -248,6 +250,12 @@ export default function BulkScanModal({ open, onClose, initialFiles = null }) {
           <ScanOutlined /> {scanning ? t('Scanning…') : `${ready.length} ${t('ready to save')}`}
         </p>
       ) : null}
+
+      {rows.filter((r) => r.status === 'error' && r.error).map((r) => (
+        <p key={r.key} style={{ margin: '4px 0 0', fontSize: 12, color: 'var(--ant-color-error, #ff4d4f)' }}>
+          {r.name ? `${r.name}: ` : ''}{String(r.error)}
+        </p>
+      ))}
     </AdminModal>
   );
 }
