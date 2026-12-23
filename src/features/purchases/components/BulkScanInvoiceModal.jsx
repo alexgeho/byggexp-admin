@@ -84,8 +84,10 @@ export default function BulkScanInvoiceModal({ open, initialFiles = null, allowD
         amountExclVat: Number(data.amountExclVat) || 0,
         vat: Number(data.vat) || 0,
       } : r)));
-    } catch {
-      setRows((prev) => prev.map((r) => (r.key === key ? { ...r, status: 'error' } : r)));
+    } catch (err) {
+      // Keep the server's reason so the owner sees why a file failed (23.12).
+      const error = err?.response?.data?.message || err?.message || '';
+      setRows((prev) => prev.map((r) => (r.key === key ? { ...r, status: 'error', error } : r)));
     }
   };
 
@@ -291,6 +293,12 @@ export default function BulkScanInvoiceModal({ open, initialFiles = null, allowD
           <ScanOutlined /> {scanning ? t('Scanning…') : `${ready.length} ${t('ready to save')}`}
         </p>
       ) : null}
+
+      {rows.filter((r) => r.status === 'error' && r.error).map((r) => (
+        <p key={r.key} style={{ margin: '4px 0 0', fontSize: 12, color: 'var(--ant-color-error, #ff4d4f)' }}>
+          {r.file?.name ? `${r.file?.name}: ` : ''}{String(r.error)}
+        </p>
+      ))}
     </AdminModal>
   );
 }
