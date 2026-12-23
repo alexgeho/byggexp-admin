@@ -408,3 +408,4 @@
 - [x] 22.12 «Lägg till flera» — значком (с подсказкой); статусы во всех таблицах — выпадающим списком как «Alla order», чтобы всё влезло в одну строку
 - [x] 23.12 Skanna faktura/flera fakturor: фото >10 МБ падали «Misslyckades» (лимит Claude 10 МБ) — бэкенд сжимает любое фото в JPEG ≤2000px перед сканированием (backend abe0ead, прод).
 - [x] 23.12 Skanna flera fakturor/kvitton: под таблицей — имя файла и причина ошибки сервера вместо одного «Misslyckades»
+- [x] 23.12 Скан IMG_8289.png (Bolagsverket) «Could not read the document»: сервер терпит комментарии/лишние запятые/текст после JSON в ответе ИИ (backend 37464fa, прод)
