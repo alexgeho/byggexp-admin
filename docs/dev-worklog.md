@@ -1394,3 +1394,8 @@ Working design doc: `docs/research/onboarding-benchmark.md`. Live pieces:
 Сделано и на проде: кнопка «+ Lägg till …» в панели таблицы слева от поиска (все списки), отступ 16px между кнопками, «E-post» на регистрации, недошедшее письмо клиенту (бэкенд emailDelivery + вебхук Brevo «byggexp» id 2219792 → /m/brevo/<key>, письмо фирме, колокольчик, красный значок), окно отправки (зелёная кнопка с крутилкой, «Skickar…», зелёная строка «подождите»), почта переносится в «Forgot password?», Peter House 4 перенесён с dev на прод.
 Выкатка: cherry-pick в worktree main; docs/PRAVKI.md и design-system.md конфликтуют с чужими секциями (Lön, «Общие правила 09.12») — оставлять HEAD + только свою секцию.
 Следующие шаги — в ~/Desktop/byggexp-admin/ZADACHI.md, блок «Следующие шаги (после 12.12)».
+
+## 2026-12-24 — итог сессии и следующие шаги
+Сделано и на проде: скан фактур (сжатие фото >10 МБ, разбор ответа ИИ, max_tokens 4096 — бэкенд abe0ead/37464fa/758b8ba), причина ошибки в окнах массового скана, порядок столбцов «Skanna flera fakturor» и списка Inköpsfakturor (Status после Förfaller, Fakturanr/Order в конце), EmptyState без подложки на одной вертикали со значком зоны загрузки.
+Правила — docs/PRAVKI.md (23–24.12) и docs/design-system.md (строки 24.12).
+Следующие шаги — ~/Desktop/byggexp-admin/ZADACHI.md, блок «Следующие шаги (после 24.12)».
