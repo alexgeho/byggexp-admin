@@ -6,7 +6,7 @@
 ### NÄSTA
 1. Ничего не висит по панели. Если таблица снова не влезает в строку — сначала спросить владельца, в шапку не уносить.
 2. Видео 13 инструментов: сценарии готовы (Google Doc «ByggExp - 13 verktyg - Video» https://docs.google.com/document/d/1Rh62j4cCcbbeKJMJZRDSdKZP0W4U4Hwnqp0iufd9ZFE/edit) → снимать ролики, склеить, по ролику на страницу инструмента на сайте.
-3. Старые хвосты ниже (Dagbok на dev, GPS-км) — ждут «выкатывай».
+3. Открытые пункты из HANDOFF 20.12 и 15.12 ниже (IBAN/BIC, Momsreg.nr, почта RealMar, Stripe, OTA ÄTA).
 
 
 
