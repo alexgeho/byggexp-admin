@@ -218,15 +218,15 @@ export default function BulkScanInvoiceModal({ open, initialFiles = null, allowD
         );
       },
     },
-    { title: t('Invoice no.'), key: 'invoiceNumber', render: (_, r) => editText('invoiceNumber', r), width: 130 },
-    { title: t('Invoice date'), key: 'invoiceDate', render: (_, r) => editDate('invoiceDate', r), width: 150 },
-    { title: t('Due date'), key: 'dueDate', render: (_, r) => editDate('dueDate', r), width: 150 },
-    { title: t('Category'), key: 'category', render: (_, r) => editText('category', r), width: 130 },
-    { title: t('OCR'), key: 'ocr', render: (_, r) => editText('ocr', r), width: 140 },
-    { title: t('Bankgiro'), key: 'bankgiro', render: (_, r) => editText('bankgiro', r), width: 110 },
     { title: `${t('Excl. VAT')}`, key: 'amountExclVat', render: (_, r) => editNum('amountExclVat', r), width: 110 },
     { title: `${t('VAT')}`, key: 'vat', render: (_, r) => editNum('vat', r), width: 100 },
     { title: t('Currency'), key: 'currency', render: (_, r) => editText('currency', r), width: 90 },
+    { title: t('Due date'), key: 'dueDate', render: (_, r) => editDate('dueDate', r), width: 150 },
+    { title: t('OCR'), key: 'ocr', render: (_, r) => editText('ocr', r), width: 140 },
+    { title: t('Bankgiro'), key: 'bankgiro', render: (_, r) => editText('bankgiro', r), width: 110 },
+    { title: t('Invoice no.'), key: 'invoiceNumber', render: (_, r) => editText('invoiceNumber', r), width: 130 },
+    { title: t('Invoice date'), key: 'invoiceDate', render: (_, r) => editDate('invoiceDate', r), width: 150 },
+    { title: t('Category'), key: 'category', render: (_, r) => editText('category', r), width: 130 },
     { title: '', key: 'remove', width: 40, render: (_, r) => <Button type="text" danger size="small" onClick={() => removeRow(r.key)}>✕</Button> },
   ];
 
