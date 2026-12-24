@@ -265,14 +265,6 @@ export default function SupplierInvoiceListPage() {
         );
       },
     },
-    { title: t('Invoice no.'), dataIndex: 'invoiceNumber', key: 'invoiceNumber', render: (v) => v || '-' },
-    {
-      title: t('Project'),
-      key: 'project',
-      render: (_, r) => (r.projectId ? projectNames[String(r.projectId)] || '—' : '—'),
-    },
-    { title: t('Date'), dataIndex: 'invoiceDate', key: 'invoiceDate', render: formatAdminDate },
-    { title: t('Category'), dataIndex: 'category', key: 'category', render: (v) => v || '-' },
     {
       title: t('Status'),
       dataIndex: 'status',
@@ -283,6 +275,14 @@ export default function SupplierInvoiceListPage() {
           <span><StatusTag status={v} upper /></span>
         </Tooltip>
       ) : <StatusTag status={v} upper />),
+    },
+    { title: t('Date'), dataIndex: 'invoiceDate', key: 'invoiceDate', render: formatAdminDate },
+    { title: t('Category'), dataIndex: 'category', key: 'category', render: (v) => v || '-' },
+    { title: t('Invoice no.'), dataIndex: 'invoiceNumber', key: 'invoiceNumber', render: (v) => v || '-' },
+    {
+      title: t('Project'),
+      key: 'project',
+      render: (_, r) => (r.projectId ? projectNames[String(r.projectId)] || '—' : '—'),
     },
     {
       title: '',
