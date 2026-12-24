@@ -424,7 +424,6 @@ export default function SupplierInvoiceListPage() {
           emptyState={{
             icon: <FileTextOutlined />,
             title: t('No purchase invoices yet'),
-            description: t('Log supplier bills against projects to track real costs and stay ahead of due dates.'),
             actionLabel: t('Add your first purchase invoice'),
             onAction: () => showModal(),
           }}

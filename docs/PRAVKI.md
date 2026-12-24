@@ -410,3 +410,4 @@
 - [x] 23.12 Skanna flera fakturor/kvitton: под таблицей — имя файла и причина ошибки сервера вместо одного «Misslyckades»
 - [x] 23.12 Скан IMG_8289.png (Bolagsverket) «Could not read the document»: сервер терпит комментарии/лишние запятые/текст после JSON в ответе ИИ (backend 37464fa, прод)
 - [x] 24.12 Skanna flera fakturor: порядок столбцов — Leverantör, Exkl. moms, Moms, Valuta, Förfallodatum, OCR, Bankgiro, затем Fakturanr, Fakturadatum, Kategori
+- [x] 24.12 Inköpsfakturor (пустой список): убран текст «Registrera leverantörsfakturor mot … förfallodatum.»
