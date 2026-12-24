@@ -6,16 +6,13 @@
   padding: 48px 24px;
   gap: 6px;
 
+  // Bare icon, no tile, same 28px as the drop-zone icon above it (owner 24.12).
   &__icon {
-    width: 56px;
-    height: 56px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    border-radius: 14px;
-    background: rgba(12, 119, 253, 0.1);
     color: #0c77fd;
-    font-size: 26px;
+    font-size: 28px;
     margin-bottom: 8px;
   }
 
@@ -35,4 +32,14 @@
   &__action {
     margin-top: 14px;
   }
+}
+
+// AntD pins the empty row with a sticky block inside a padded cell, which
+// pushed the empty state 16px right of the table's centre — so its icon sat
+// off the drop-zone icon above (owner 24.12). No inline padding there.
+.ant-table-wrapper .ant-table .ant-table-tbody > tr.ant-table-placeholder:has(.admin-empty-state) > td.ant-table-cell {
+  padding-inline: 0 !important;
+}
+.ant-table-wrapper .ant-table-tbody > tr.ant-table-placeholder .ant-table-expanded-row-fixed:has(.admin-empty-state) {
+  margin-inline: 0 !important;
 }

@@ -408,3 +408,5 @@
 - [x] 23.12 Скан IMG_8289.png (Bolagsverket) «Could not read the document»: сервер терпит комментарии/лишние запятые/текст после JSON в ответе ИИ (backend 37464fa, прод)
 - [x] 24.12 Skanna flera fakturor: порядок столбцов — Leverantör, Exkl. moms, Moms, Valuta, Förfallodatum, OCR, Bankgiro, затем Fakturanr, Fakturadatum, Kategori
 - [x] 24.12 Inköpsfakturor (пустой список): убран текст «Registrera leverantörsfakturor mot … förfallodatum.»
+- [x] 24.12 Урок 22.12: управление таблицей не уносить в шапку; кнопку делать значком только если смысл понятен без подписи (люди/папка с плюсом) и с подсказкой — «непонятные картинки» = брак
+- [x] 24.12 Пустой список (EmptyState): значок без подложки, 28px, ровно по центру под значком зоны загрузки (убран сдвиг 16px)

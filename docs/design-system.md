@@ -621,3 +621,5 @@
 - Заголовок и ячейка переносятся только между словами. Столбец AdminTable не уже самого длинного слова заголовка + отступы + стрелки сортировки (`headerMinWidth`). Было: «Frånvar/o» (Löner), «Kv/itt/o» (Utlägg), «Bemanning» (Dagbok), «Arb.giv.avgift» (Lönearter), «Fakturanr» (Leverantörsfakturor).
 
 - 24.12 Окно «Skanna flera fakturor»: столбцы по порядку Leverantör → Exkl. moms → Moms → Valuta → Förfallodatum → OCR → Bankgiro → Fakturanr → Fakturadatum → Kategori (сумма сразу вторым столбцом).
+
+- 24.12 Пустой список (EmptyState): значок без подложки/плитки, 28px, по центру таблицы — на одной вертикали со значком зоны загрузки над ним.
