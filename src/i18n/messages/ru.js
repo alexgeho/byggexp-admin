@@ -1848,6 +1848,7 @@ export const ru = {
   'Photo or PDF — we read the dates automatically': 'Фото или PDF — мы считываем даты автоматически',
   'Photo or PDF — attached to the certificate': 'Фото или PDF — прикрепляется к сертификату',
   'Print QR codes': 'Печать QR-кодов',
+  'Print all QR codes': 'Печать всех QR-кодов',
   'Show large QR / hand-off': 'Показать большой QR / передачу',
   'Reading the certificate…': 'Считывание сертификата…',
   'Scanned — please fill the rest': 'Отсканировано — заполните остальное',

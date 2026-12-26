@@ -1735,6 +1735,7 @@ export const lt = {
   'Photo or PDF — we read the dates automatically': 'Nuotrauka arba PDF – datas nuskaitome automatiškai',
   'Photo or PDF — attached to the certificate': 'Nuotrauka arba PDF – pridedama prie sertifikato',
   'Print QR codes': 'Spausdinti QR kodus',
+  'Print all QR codes': 'Spausdinti visus QR kodus',
   'Show large QR / hand-off': 'Rodyti didelį QR / perdavimą',
   'Reading the certificate…': 'Nuskaitomas sertifikatas…',
   'Scanned — please fill the rest': 'Nuskenuota – užpildykite likusią dalį',

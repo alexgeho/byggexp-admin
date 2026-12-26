@@ -1748,6 +1748,7 @@ export const uk = {
   'Photo or PDF — we read the dates automatically': 'Фото або PDF — ми зчитуємо дати автоматично',
   'Photo or PDF — attached to the certificate': 'Фото або PDF — прикріплено до сертифіката',
   'Print QR codes': 'Друк QR-кодів',
+  'Print all QR codes': 'Друк усіх QR-кодів',
   'Show large QR / hand-off': 'Показати великий QR / передачу',
   'Reading the certificate…': 'Зчитування сертифіката…',
   'Scanned — please fill the rest': 'Відскановано — заповніть решту',

@@ -1872,6 +1872,7 @@ export const nb = {
   'Photo or PDF — we read the dates automatically': 'Foto eller PDF – vi leser av datoene automatisk',
   'Photo or PDF — attached to the certificate': 'Foto eller PDF – legges ved sertifikatet',
   'Print QR codes': 'Skriv ut QR-koder',
+  'Print all QR codes': 'Skriv ut alle QR-koder',
   'Show large QR / hand-off': 'Vis stor QR / overlevering',
   'Reading the certificate…': 'Leser av sertifikatet…',
   'Scanned — please fill the rest': 'Skannet – fyll ut resten',

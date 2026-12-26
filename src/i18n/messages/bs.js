@@ -1736,6 +1736,7 @@ export const bs = {
   'Photo or PDF — we read the dates automatically': 'Fotografija ili PDF — datume čitamo automatski',
   'Photo or PDF — attached to the certificate': 'Fotografija ili PDF — prilaže se certifikatu',
   'Print QR codes': 'Odštampaj QR kodove',
+  'Print all QR codes': 'Odštampaj sve QR kodove',
   'Show large QR / hand-off': 'Prikaži veliki QR / predaju',
   'Reading the certificate…': 'Čitanje certifikata…',
   'Scanned — please fill the rest': 'Skenirano — popunite ostalo',

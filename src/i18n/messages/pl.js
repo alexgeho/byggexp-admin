@@ -1748,6 +1748,7 @@ export const pl = {
   'Photo or PDF — we read the dates automatically': 'Zdjęcie lub PDF — daty odczytujemy automatycznie',
   'Photo or PDF — attached to the certificate': 'Zdjęcie lub PDF — dołączone do certyfikatu',
   'Print QR codes': 'Wydrukuj kody QR',
+  'Print all QR codes': 'Wydrukuj wszystkie kody QR',
   'Show large QR / hand-off': 'Pokaż duży kod QR / przekazanie',
   'Reading the certificate…': 'Odczytywanie certyfikatu…',
   'Scanned — please fill the rest': 'Zeskanowano — uzupełnij resztę',

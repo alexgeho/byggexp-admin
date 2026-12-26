@@ -1748,6 +1748,7 @@ export const fi = {
   'Photo or PDF — we read the dates automatically': 'Kuva tai PDF — luemme päivämäärät automaattisesti',
   'Photo or PDF — attached to the certificate': 'Kuva tai PDF — liitetään sertifikaattiin',
   'Print QR codes': 'Tulosta QR-koodit',
+  'Print all QR codes': 'Tulosta kaikki QR-koodit',
   'Show large QR / hand-off': 'Näytä suuri QR / luovutus',
   'Reading the certificate…': 'Luetaan sertifikaattia…',
   'Scanned — please fill the rest': 'Skannattu — täytä loput',

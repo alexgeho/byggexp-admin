@@ -1871,6 +1871,7 @@ export const sv = {
   'Photo or PDF — we read the dates automatically': 'Foto eller PDF – vi läser av datumen automatiskt',
   'Photo or PDF — attached to the certificate': 'Foto eller PDF – bifogas certifikatet',
   'Print QR codes': 'Skriv ut QR-koder',
+  'Print all QR codes': 'Skriv ut alla QR-koder',
   'Show large QR / hand-off': 'Visa stor QR / överlämning',
   'Reading the certificate…': 'Läser av certifikatet…',
   'Scanned — please fill the rest': 'Inläst – fyll i resten',
