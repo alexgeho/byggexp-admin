@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Avatar, Button, Tooltip } from 'antd';
+import { Avatar, Button, Dropdown, Tooltip } from 'antd';
 import { QRCodeSVG } from 'qrcode.react';
 import { DeleteOutlined, EditOutlined, PrinterOutlined, QrcodeOutlined, ToolOutlined } from '@ant-design/icons';
 import useAddButton from '@/src/shared/hooks/useAddButton';
@@ -34,7 +34,8 @@ const TOOL_STATUS = {
 // broken / in_repair come from the tool's own status; otherwise the tool is
 // "In use" when someone holds it (holder or assigned worker), else free.
 const getToolStatusKey = (tool) => {
-  if (tool.status === 'broken' || tool.status === 'in_repair') return tool.status;
+  // 'occupied' may also be set by hand from the status menu in the list (26.12).
+  if (['broken', 'in_repair', 'occupied'].includes(tool.status)) return tool.status;
   const held = Boolean(tool.currentHolderId) || (tool.workerIds || []).length > 0;
   return held ? 'occupied' : 'available';
 };
@@ -43,7 +44,7 @@ const TOOL_STATUS_ORDER = ['available', 'occupied', 'in_repair', 'broken'];
 
 export default function ToolListPage() {
   const t = useT();
-  const { tools, loading, fetchAllAccessible, remove } = useToolStore();
+  const { tools, loading, fetchAllAccessible, remove, update } = useToolStore();
   const userRole = useAuthStore((s) => s.user?.role);
   const canDelete = ['superadmin', 'companyAdmin', 'projectAdmin'].includes(userRole);
   const bulkDelete = useBulkDelete(remove);
@@ -170,7 +171,26 @@ export default function ToolListPage() {
       // "UPPTAGEN" aren't truncated.
       width: 180,
       ellipsis: false,
-      render: (_, tool) => <StatusTag status={getToolStatusKey(tool)} upper />,
+      // Click the badge → pick a new status right in the row (owner 26.12).
+      render: (_, tool) => {
+        const current = getToolStatusKey(tool);
+        if (!canDelete) return <StatusTag status={current} upper />;
+        return (
+          <Dropdown
+            trigger={['click']}
+            menu={{
+              selectable: true,
+              selectedKeys: [current],
+              items: TOOL_STATUS_ORDER.map((key) => ({ key, label: <StatusTag status={key} upper /> })),
+              onClick: ({ key }) => { if (key !== current) update(tool._id, { status: key }); },
+            }}
+          >
+            <button type="button" className="tool-status-trigger" aria-label={t('Change status')}>
+              <StatusTag status={current} upper />
+            </button>
+          </Dropdown>
+        );
+      },
     },
     {
       title: t('QR'),
