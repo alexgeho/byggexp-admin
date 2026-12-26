@@ -112,8 +112,10 @@ export default function ToolListPage() {
   // «Skriv ut QR-koder» prints the selected tools, shown only while rows are
   // selected, next to «Ta bort» (owner 22.12).
   const printableTools = useMemo(
-    () => selectedRows.filter((tool) => tool.qrId),
-    [selectedRows],
+    // Always visible (owner 26.12): nothing selected → all tools in the list;
+    // rows selected → only those.
+    () => (selectedRows.length ? selectedRows : filteredTools).filter((tool) => tool.qrId),
+    [selectedRows, filteredTools],
   );
 
   // Render the print sheet first, then trigger the browser print dialog, then
