@@ -1735,6 +1735,7 @@ export const et = {
   'Photo or PDF — we read the dates automatically': 'Foto või PDF — loeme kuupäevad automaatselt',
   'Photo or PDF — attached to the certificate': 'Foto või PDF — lisatakse sertifikaadile',
   'Print QR codes': 'Prindi QR-koodid',
+  'Print all QR codes': 'Prindi kõik QR-koodid',
   'Show large QR / hand-off': 'Näita suurt QR-i / üleandmist',
   'Reading the certificate…': 'Loen sertifikaati…',
   'Scanned — please fill the rest': 'Skannitud — palun täida ülejäänu',

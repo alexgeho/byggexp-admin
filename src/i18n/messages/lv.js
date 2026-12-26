@@ -1735,6 +1735,7 @@ export const lv = {
   'Photo or PDF — we read the dates automatically': 'Foto vai PDF — mēs nolasām datumus automātiski',
   'Photo or PDF — attached to the certificate': 'Foto vai PDF — pievienots sertifikātam',
   'Print QR codes': 'Drukāt QR kodus',
+  'Print all QR codes': 'Drukāt visus QR kodus',
   'Show large QR / hand-off': 'Rādīt lielu QR / nodošanu',
   'Reading the certificate…': 'Nolasa sertifikātu…',
   'Scanned — please fill the rest': 'Noskenēts — lūdzu, aizpildiet pārējo',

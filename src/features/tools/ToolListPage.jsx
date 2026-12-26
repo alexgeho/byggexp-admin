@@ -312,11 +312,20 @@ export default function ToolListPage() {
           selectedRowKeys: selectedKeys,
           onChange: (keys, rows) => { setSelectedKeys(keys); setSelectedRows(rows); },
         }}
-        toolbarEnd={printableTools.length ? (
-          <Button icon={<PrinterOutlined />} onClick={() => setPrintTools(printableTools)}>
-            {t('Print QR codes')} ({printableTools.length})
+        // Always rendered (also while loading) so it appears together with the
+        // rest of the toolbar; no selection → «Skriv ut alla QR-koder» without a
+        // count, rows selected → «Skriv ut QR-koder (N)» (owner 26.12).
+        toolbarEnd={(
+          <Button
+            icon={<PrinterOutlined />}
+            disabled={!printableTools.length}
+            onClick={() => setPrintTools(printableTools)}
+          >
+            {selectedRows.length
+              ? `${t('Print QR codes')} (${printableTools.length})`
+              : t('Print all QR codes')}
           </Button>
-        ) : null}
+        )}
         statusFilter={statusFilterNode}
         projectFilter={projectFilterNode}
         emptyState={{
