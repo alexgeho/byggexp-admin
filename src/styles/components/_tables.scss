@@ -73,9 +73,15 @@ $admin-table-toolbar-control-height: 40px; // match the 40px button standard so 
 .admin-table-toolbar--selecting .admin-table-toolbar__summary {
   flex: 1 0 auto;
 }
+// «Rensa markering» — its own line above the toolbar, left (owner 26.12).
+.admin-table-selection-bar {
+  display: flex;
+  margin: -8px 0 8px;
+}
 .admin-table-clear-selection.ant-btn {
   flex: 0 0 auto;
-  height: $admin-table-toolbar-control-height;
+  height: 32px;
+  padding-inline: 8px 12px;
 }
 // The summary sits right next to the actions (Download), not in the middle.
 .admin-table-toolbar__summary {
