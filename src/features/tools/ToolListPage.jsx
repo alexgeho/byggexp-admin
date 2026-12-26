@@ -321,9 +321,18 @@ export default function ToolListPage() {
             disabled={!printableTools.length}
             onClick={() => setPrintTools(printableTools)}
           >
-            {selectedRows.length
-              ? `${t('Print QR codes')} (${printableTools.length})`
-              : t('Print all QR codes')}
+            {/* Both labels share one grid cell, the inactive one invisible, so
+                the button keeps the width of the longest label (count padded to
+                the most digits possible) and never jumps (owner 26.12). */}
+            <span className="tool-qr-print-label">
+              <span aria-hidden={!!selectedRows.length} className={selectedRows.length ? 'is-hidden' : ''}>
+                {t('Print all QR codes')}
+              </span>
+              <span aria-hidden className="is-hidden">
+                {`${t('Print QR codes')} (${'8'.repeat(String(Math.max(tools.length, 10)).length)})`}
+              </span>
+              {selectedRows.length ? <span>{`${t('Print QR codes')} (${printableTools.length})`}</span> : null}
+            </span>
           </Button>
         )}
         statusFilter={statusFilterNode}
