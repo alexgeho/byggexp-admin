@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
-import { Button, Card, Input, Modal } from 'antd';
+import { Button, Card, Input, Modal, Tooltip } from 'antd';
 import { CloseOutlined } from '@ant-design/icons';
 import DataTable from '@/src/shared/components/DataTable';
 import BulkDeleteButton from '@/src/shared/components/BulkDeleteButton';
@@ -566,20 +566,23 @@ export default function AdminTable({
           {/* Rows are selected → only the active status pill stays (CSS hides
               the others), the freed middle shows the selection summary, and
               Delete takes the search's place (owner, 17.11). */}
-          {/* «Rensa markering» sits above the toolbar on the left, so the
-              toolbar row itself never changes or wraps when rows are selected
-              (owner 26.12). */}
-          {selectedKeys.size > 0 ? (
-            <div className="admin-table-selection-bar">
-              <Button type="text" className="admin-table-clear-selection" icon={<CloseOutlined />} onClick={clearSelection}>
-                {t('Clear selection')}
-              </Button>
-            </div>
-          ) : null}
           <div className={`admin-table-toolbar${selectedKeys.size > 0 ? ' admin-table-toolbar--selecting' : ''}`}>
             <div className="admin-table-toolbar__leading">
               {projectFilter}
               {statusFilter}
+              {/* «Rensa markering» = a 40×40 ✕ right after the filters (tooltip
+                  says what it does): fits in the row's free space, so selecting
+                  rows never wraps the toolbar or moves the table (owner 26.12). */}
+              {selectedKeys.size > 0 ? (
+                <Tooltip title={t('Clear selection')}>
+                  <Button
+                    className="admin-table-clear-selection"
+                    icon={<CloseOutlined />}
+                    aria-label={t('Clear selection')}
+                    onClick={clearSelection}
+                  />
+                </Tooltip>
+              ) : null}
               {toolbarStart}
             </div>
             {selectedKeys.size > 0 && selectionSummary ? (
