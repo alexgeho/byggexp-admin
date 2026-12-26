@@ -1337,3 +1337,8 @@ Working design doc: `docs/research/onboarding-benchmark.md`. Live pieces:
 
 ## 2026-09-26 — Fakturaadress i Inköpsfakturor
 - InboundAddressCard ovanför listan: företagets adress faktura+kod@byggexp.se, Kopiera, "Hur?" (Gmail/Outlook-vidarebefordran), Ny adress (admin). Översatt till 10 språk.
+## 2026-12-26 — итог сессии и следующие шаги
+Сделано и на проде (Verktyg + общий AdminTable): смена статуса инструмента (клик по значку + «Ändra status» в ⋮), «Skriv ut alla QR-koder» / «Skriv ut QR-koder (N)» видна всегда, сразу и одной ширины, при выделении строк ряд панели не переносится и таблица не прыгает («Rensa markering» = ✕ 40×40 с подсказкой после фильтров).
+Выкатка: коммит в dev → cherry-pick в worktree origin/main (scratchpad) → push HEAD:main; конфликт в design-system.md решать — оставлять HEAD + только свою строку.
+Правила — docs/PRAVKI.md (26.12) и docs/design-system.md (Verktyg 26.12, «Rensa markering», кнопки со счётчиком).
+Следующие шаги — ~/Desktop/byggexp-admin/ZADACHI.md, блок «Следующие шаги (после 26.12)».
