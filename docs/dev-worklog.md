@@ -1399,3 +1399,9 @@ Working design doc: `docs/research/onboarding-benchmark.md`. Live pieces:
 Сделано и на проде: скан фактур (сжатие фото >10 МБ, разбор ответа ИИ, max_tokens 4096 — бэкенд abe0ead/37464fa/758b8ba), причина ошибки в окнах массового скана, порядок столбцов «Skanna flera fakturor» и списка Inköpsfakturor (Status после Förfaller, Fakturanr/Order в конце), EmptyState без подложки на одной вертикали со значком зоны загрузки.
 Правила — docs/PRAVKI.md (23–24.12) и docs/design-system.md (строки 24.12).
 Следующие шаги — ~/Desktop/byggexp-admin/ZADACHI.md, блок «Следующие шаги (после 24.12)».
+
+## 2026-12-26 — итог сессии и следующие шаги
+Сделано и на проде (Verktyg + общий AdminTable): смена статуса инструмента (клик по значку + «Ändra status» в ⋮), «Skriv ut alla QR-koder» / «Skriv ut QR-koder (N)» видна всегда, сразу и одной ширины, при выделении строк ряд панели не переносится и таблица не прыгает («Rensa markering» = ✕ 40×40 с подсказкой после фильтров).
+Выкатка: коммит в dev → cherry-pick в worktree origin/main (scratchpad) → push HEAD:main; конфликт в design-system.md решать — оставлять HEAD + только свою строку.
+Правила — docs/PRAVKI.md (26.12) и docs/design-system.md (Verktyg 26.12, «Rensa markering», кнопки со счётчиком).
+Следующие шаги — ~/Desktop/byggexp-admin/ZADACHI.md, блок «Следующие шаги (после 26.12)».
