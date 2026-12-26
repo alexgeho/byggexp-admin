@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Avatar, Button, Dropdown, Tooltip } from 'antd';
 import { QRCodeSVG } from 'qrcode.react';
-import { DeleteOutlined, EditOutlined, PrinterOutlined, QrcodeOutlined, ToolOutlined } from '@ant-design/icons';
+import { DeleteOutlined, EditOutlined, PrinterOutlined, QrcodeOutlined, SwapOutlined, ToolOutlined } from '@ant-design/icons';
 import useAddButton from '@/src/shared/hooks/useAddButton';
 import useAutoOpenCreate from '@/src/shared/hooks/useAutoOpenCreate';
 import AdminModal from '@/src/shared/components/AdminModal';
@@ -266,6 +266,20 @@ export default function ToolListPage() {
               icon: <EditOutlined />,
               roles: ['superadmin', 'companyAdmin', 'projectAdmin'],
               onClick: () => showModal(record),
+            },
+            {
+              // Same status choice as the badge, also in ⋮ so it's easy to find (owner 26.12).
+              key: 'status',
+              label: t('Change status'),
+              icon: <SwapOutlined />,
+              roles: ['superadmin', 'companyAdmin', 'projectAdmin'],
+              children: TOOL_STATUS_ORDER.map((key) => ({
+                key: `status-${key}`,
+                label: <StatusTag status={key} upper />,
+                onClick: () => {
+                  if (key !== getToolStatusKey(record)) update(record._id, { status: key });
+                },
+              })),
             },
             {
               key: 'delete',
