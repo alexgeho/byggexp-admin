@@ -119,3 +119,13 @@
     box-shadow: 0 3px 8px rgba(15, 30, 60, 0.18);
   }
 }
+
+// Tools «Skriv ut (alla) QR-koder»: labels stacked in one cell so the button
+// width never changes between «alla» and «(N)» (owner 26.12).
+.tool-qr-print-label {
+  display: inline-grid;
+  font-variant-numeric: tabular-nums;
+
+  > span { grid-area: 1 / 1; text-align: center; }
+  > .is-hidden { visibility: hidden; }
+}
