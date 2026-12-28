@@ -29,6 +29,7 @@ import { getProjectStatusLabel, PROJECT_STATUS_OPTIONS } from '@/src/utils/proje
 import { formatMoney } from '@/src/utils/formatCurrency';
 import { useCompanyCurrency } from '@/src/hooks/useActiveCompany';
 import { formatAdminDate } from '@/src/utils/formatDateTime';
+import apiClient from '@/src/api/apiClient';
 
 // Comparators used by the sortable column headers. Empty values always sort
 // last so a click never buries the filled-in rows under blanks.
@@ -138,6 +139,16 @@ export default function ProjectListPage() {
   // Controlled column sort. We sort the data ourselves (rather than letting
   // antd do it) so pinned rows can stay on top in BOTH directions — antd would
   // otherwise negate the whole comparator on descend and flip the pins down.
+  // Photos per order (owner 28.12: «сколько фоток сделано в order»).
+  const [photoCounts, setPhotoCounts] = useState({});
+  useEffect(() => {
+    let alive = true;
+    apiClient.get('/shifts/photo-counts')
+      .then((res) => { if (alive) setPhotoCounts(res.data || {}); })
+      .catch(() => {});
+    return () => { alive = false; };
+  }, []);
+
   const [sortState, setSortState] = useState({ key: null, order: null });
   const handleTableChange = useCallback((_pagination, _filters, sorter) => {
     const active = Array.isArray(sorter) ? sorter[0] : sorter;
@@ -165,11 +176,12 @@ export default function ProjectListPage() {
       beginningDate: byDate((p) => p.beginningDate),
       endDate: byDate((p) => p.endDate),
       budget: byNumber((p) => p.budget),
+      photos: byNumber((p) => photoCounts[String(p._id)] || 0),
       status: byText((p) => t(getProjectStatusLabel(p.status || 'planning'))),
       client: byText((p) => formatClientName(p.clientId)),
       orderType: byText((p) => t(ORDER_TYPE_OPTIONS.find((o) => o.value === (p.orderType || 'project'))?.label || 'Project')),
     };
-  }, [users, t]);
+  }, [users, t, photoCounts]);
 
   const filteredProjects = useMemo(() => {
     const base = selectedStatus === 'all'
@@ -362,6 +374,15 @@ export default function ProjectListPage() {
       width: 240,
       sorter: true,
       sortOrder: sortOrderFor('location'),
+    },
+    {
+      title: t('Photos'),
+      key: 'photos',
+      align: 'right',
+      width: 100,
+      sorter: true,
+      sortOrder: sortOrderFor('photos'),
+      render: (_, project) => photoCounts[String(project._id)] || '—',
     },
     {
       title: t('Budget'),
