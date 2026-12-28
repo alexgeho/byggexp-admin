@@ -3,6 +3,7 @@ import { PlusOutlined } from '@ant-design/icons';
 import { Card, Empty, Image, Pagination, Spin, message } from 'antd';
 import { Button } from '@/src/ui-kit';
 import ProjectPhotoSortSelect from '@/src/features/projects/components/ProjectPhotoSortSelect';
+import ProjectFilterSelect from '@/src/shared/components/ProjectFilterSelect';
 import RoleBasedAccess from '@/src/shared/auth/RoleBasedAccess';
 import { useShiftStore } from '@/src/store/shiftStore';
 import { getEntityId } from '@/src/utils/entityId';
@@ -50,6 +51,8 @@ export default function ProjectPhotosTab({ projectId, workerId }) {
   );
   const { shifts, loading, fetchAllAccessible, uploadPhotos } = useShiftStore();
   const [sortOrder, setSortOrder] = useState('newest');
+  // Employee view: narrow the photos to one order (owner 28.12).
+  const [orderFilter, setOrderFilter] = useState(undefined);
   const [currentPage, setCurrentPage] = useState(1);
   const [uploading, setUploading] = useState(false);
   const fileInputRef = useRef(null);
@@ -69,6 +72,7 @@ export default function ProjectPhotosTab({ projectId, workerId }) {
           shiftStartedAt: shift.startedAt,
           workerName: shift.workerName,
           projectName: shift.projectName,
+          projectId: String(shift.projectId || ''),
           uploadedAt: photo.uploadedAt,
         }))
     )).filter((photo) => photo.url),
@@ -76,7 +80,9 @@ export default function ProjectPhotosTab({ projectId, workerId }) {
   );
 
   const sortedPhotos = useMemo(() => {
-    const nextPhotos = [...photos];
+    const nextPhotos = orderFilter
+      ? photos.filter((photo) => photo.projectId === String(orderFilter))
+      : [...photos];
 
     nextPhotos.sort((left, right) => {
       const diff = getPhotoSortTime(right) - getPhotoSortTime(left);
@@ -84,11 +90,11 @@ export default function ProjectPhotosTab({ projectId, workerId }) {
     });
 
     return nextPhotos;
-  }, [photos, sortOrder]);
+  }, [photos, sortOrder, orderFilter]);
 
   useEffect(() => {
     setCurrentPage(1);
-  }, [sortOrder, photos.length]);
+  }, [sortOrder, orderFilter, photos.length]);
 
   const totalPhotos = sortedPhotos.length;
   const paginatedPhotos = useMemo(() => {
@@ -143,6 +149,9 @@ export default function ProjectPhotosTab({ projectId, workerId }) {
           <div className="admin-table-toolbar">
             <div className="admin-table-toolbar__leading">
               <div className="admin-table-toolbar-filters">
+                {workerId ? (
+                  <ProjectFilterSelect value={orderFilter} onChange={setOrderFilter} />
+                ) : null}
                 <ProjectPhotoSortSelect
                   value={sortOrder}
                   onChange={setSortOrder}
