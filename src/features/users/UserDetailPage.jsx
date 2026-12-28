@@ -38,6 +38,7 @@ import { useAuthStore } from '@/src/store/authStore';
 import AdminModal from '@/src/shared/components/AdminModal';
 import ProjectFilterSelect from '@/src/shared/components/ProjectFilterSelect';
 import AdminTable from '@/src/shared/components/AdminTable';
+import ProjectPhotosTab from '@/src/features/projects/components/tabs/ProjectPhotosTab';
 import UserCreateForm from '@/src/features/users/components/UserCreateForm';
 import useEmploymentContract from '@/src/features/users/useEmploymentContract';
 import EmploymentContractModal from '@/src/features/users/components/EmploymentContractModal';
@@ -534,6 +535,11 @@ export default function UserDetailPage() {
                 </Card>
               </Space>
             ),
+          },
+          {
+            key: 'photos',
+            label: t('Photos'),
+            children: <ProjectPhotosTab workerId={userDetail.id} />,
           },
           {
             key: 'certificates',
