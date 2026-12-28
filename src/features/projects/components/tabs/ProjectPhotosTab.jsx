@@ -7,6 +7,7 @@ import RoleBasedAccess from '@/src/shared/auth/RoleBasedAccess';
 import { useShiftStore } from '@/src/store/shiftStore';
 import { getEntityId } from '@/src/utils/entityId';
 import { resolveDocumentUrl } from '@/src/features/projects/utils/projectDetailUtils';
+import { useT } from '@/src/i18n/LanguageProvider';
 
 const PHOTOS_PAGE_SIZE = 12;
 
@@ -38,7 +39,15 @@ const getUploadShiftId = (shifts) => {
   return sortedShifts[0] ? getEntityId(sortedShifts[0]) : null;
 };
 
-export default function ProjectPhotosTab({ projectId }) {
+// One photo grid for a project or for one employee (owner 28.12: «через
+// сотрудника посмотреть фотоотчёты»). With workerId the caption names the
+// project instead of the worker, and uploading stays on the project tab.
+export default function ProjectPhotosTab({ projectId, workerId }) {
+  const t = useT();
+  const fetchParams = useMemo(
+    () => (workerId ? { workerId } : { projectId }),
+    [projectId, workerId],
+  );
   const { shifts, loading, fetchAllAccessible, uploadPhotos } = useShiftStore();
   const [sortOrder, setSortOrder] = useState('newest');
   const [currentPage, setCurrentPage] = useState(1);
@@ -46,8 +55,8 @@ export default function ProjectPhotosTab({ projectId }) {
   const fileInputRef = useRef(null);
 
   useEffect(() => {
-    void fetchAllAccessible({ projectId });
-  }, [fetchAllAccessible, projectId]);
+    void fetchAllAccessible(fetchParams);
+  }, [fetchAllAccessible, fetchParams]);
 
   const photos = useMemo(
     () => shifts.flatMap((shift) => (
@@ -59,6 +68,7 @@ export default function ProjectPhotosTab({ projectId }) {
           shiftDate: shift.shiftDate,
           shiftStartedAt: shift.startedAt,
           workerName: shift.workerName,
+          projectName: shift.projectName,
           uploadedAt: photo.uploadedAt,
         }))
     )).filter((photo) => photo.url),
@@ -108,7 +118,7 @@ export default function ProjectPhotosTab({ projectId }) {
     setUploading(true);
     try {
       await uploadPhotos(shiftId, files);
-      await fetchAllAccessible({ projectId });
+      await fetchAllAccessible(fetchParams);
     } catch {
       // Store handles error message.
     } finally {
@@ -140,6 +150,7 @@ export default function ProjectPhotosTab({ projectId }) {
               </div>
             </div>
 
+            {workerId ? null : (
             <div className="admin-table-toolbar__trailing">
               <RoleBasedAccess allowedRoles={['superadmin', 'companyAdmin', 'projectAdmin', 'worker']}>
                 <Button
@@ -151,6 +162,7 @@ export default function ProjectPhotosTab({ projectId }) {
                 </Button>
               </RoleBasedAccess>
             </div>
+            )}
           </div>
 
           <div className="project-photos-panel">
@@ -160,7 +172,7 @@ export default function ProjectPhotosTab({ projectId }) {
               </div>
             ) : !totalPhotos ? (
               <Empty
-                description="No photos for this project yet"
+                description={workerId ? t('No photos yet') : 'No photos for this project yet'}
                 image={Empty.PRESENTED_IMAGE_SIMPLE}
               />
             ) : (
@@ -177,7 +189,9 @@ export default function ProjectPhotosTab({ projectId }) {
                         />
                         <div className="project-photo-card__meta">
                           {photo.shiftDate || 'Shift photo'}
-                          {photo.workerName ? ` · ${photo.workerName}` : ''}
+                          {workerId
+                            ? (photo.projectName ? ` · ${photo.projectName}` : '')
+                            : (photo.workerName ? ` · ${photo.workerName}` : '')}
                         </div>
                       </article>
                     ))}
