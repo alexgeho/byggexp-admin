@@ -13,7 +13,7 @@ async function fetchPdfUrl(id) {
   return window.URL.createObjectURL(new Blob([res.data], { type: 'application/pdf' }));
 }
 
-// Download the offer PDF as offer-<number>.pdf.
+// Download the offer PDF as Offert-<number>.pdf (named like the document, owner 2026-12-29).
 export async function downloadOfferPdf(offer) {
   const { id, number } = resolve(offer);
   if (!id) return;
@@ -21,7 +21,7 @@ export async function downloadOfferPdf(offer) {
     const url = await fetchPdfUrl(id);
     const link = document.createElement('a');
     link.href = url;
-    link.download = `offer-${number || id}.pdf`;
+    link.download = `Offert-${number || id}.pdf`;
     document.body.appendChild(link);
     link.click();
     link.remove();

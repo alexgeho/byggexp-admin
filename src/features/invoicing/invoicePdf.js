@@ -13,15 +13,17 @@ async function fetchPdfUrl(id) {
   return window.URL.createObjectURL(new Blob([res.data], { type: 'application/pdf' }));
 }
 
-// Download the invoice PDF as invoice-<number>.pdf.
+// Download the invoice PDF as Faktura-<number>.pdf (Kreditfaktura-<number>.pdf for a credit note).
 export async function downloadInvoicePdf(invoice) {
   const { id, number } = resolve(invoice);
+  const credit = typeof invoice === 'object' && Boolean(invoice?.creditOfNumber || invoice?.creditOfId);
   if (!id) return;
   try {
     const url = await fetchPdfUrl(id);
     const link = document.createElement('a');
     link.href = url;
-    link.download = `invoice-${number || id}.pdf`;
+    // Named like the document itself (Swedish «Faktura»), not «invoice» (owner 2026-12-29).
+    link.download = `${credit ? 'Kreditfaktura' : 'Faktura'}-${number || id}.pdf`;
     document.body.appendChild(link);
     link.click();
     link.remove();
