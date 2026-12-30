@@ -184,7 +184,7 @@ export default function KorjournalPage() {
       loading={loading}
       pagination={false}
       rowSelection={false}
-      scroll={{ x: 1180 }}
+      scroll={{ x: 960 }}
       projectFilter={<ProjectFilterSelect value={projectId} onChange={setProjectId} />}
       toolbarStart={(
         <div className="admin-table-toolbar-filters">
