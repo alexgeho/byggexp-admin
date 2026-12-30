@@ -90,18 +90,18 @@ export default function ProjectPhotosTab({ projectId, workerId }) {
     [photos, orderFilter],
   );
 
-  // «Alla månader 12», then every month that has photos, newest first —
-  // written like the status filters («Alla 8»).
+  // «Alla månader», then every month that has photos, newest first —
+  // no counts (owner 30.12).
   const monthOptions = useMemo(() => {
     const counts = new Map();
     orderPhotos.forEach((photo) => {
       if (photo.month) counts.set(photo.month, (counts.get(photo.month) || 0) + 1);
     });
     return [
-      { value: 'all', label: `${t('All months')} ${orderPhotos.length}` },
+      { value: 'all', label: t('All months') },
       ...[...counts.keys()].sort().reverse().map((month) => ({
         value: month,
-        label: `${new Date(`${month}-01T12:00:00`).toLocaleDateString(lang, { month: 'long', year: 'numeric' })} ${counts.get(month)}`,
+        label: new Date(`${month}-01T12:00:00`).toLocaleDateString(lang, { month: 'long', year: 'numeric' }),
       })),
     ];
   }, [orderPhotos, t, lang]);
