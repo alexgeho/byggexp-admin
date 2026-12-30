@@ -429,3 +429,4 @@
 - [x] Körjournal — своя страница в админке: Tid & personal → Körjournal (/company/korjournal). Все поездки за месяц из Dagens rapport (GET /shifts/korjournal-overview), фильтры «Alla order», «Alla medarbetare», месяц; колонки Datum, Anställd, Från, Till, Ärende, Mätare, Källa, (CO₂), Km; итог «Totalt · GPS-bekräftat · manuellt»; «Exportera» → PDF / Excel выбранного человека.
 - [x] Personal (список): столбец «Foton» в конце (после «Certifikat») — сколько фото человек сделал в сменах (GET /shifts/photo-counts?by=worker), сортируется, 0 = «—»
 - [x] Körjournal: без столбца галочек (выбирать строки незачем), фильтр людей — «Alla anställda» (влезает целиком)
+- [x] Order → вкладки «Foton» и «Dokument» — отдельные вкладки верхнего ряда (группы «Filer» больше нет)
