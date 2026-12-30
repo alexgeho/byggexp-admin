@@ -9,7 +9,7 @@ import EmailDeliveryMark from '@/src/shared/components/EmailDeliveryMark';
 
 // Column definitions for the employees table. Live shift data, the company map
 // and the row actions come from the page.
-export function buildUserColumns({ t, navigate, workerShiftMap, companies, subcontractors = [], onEdit, onResendInvite, onContract, onDelete, currentUserId }) {
+export function buildUserColumns({ t, navigate, workerShiftMap, companies, subcontractors = [], photoCounts = {}, onEdit, onResendInvite, onContract, onDelete, currentUserId }) {
   const firmName = (id) => subcontractors.find((firm) => String(firm._id) === String(id))?.name;
   return [
     {
@@ -110,6 +110,15 @@ export function buildUserColumns({ t, navigate, workerShiftMap, companies, subco
         }
         return <Tag color="green">{summary.total} {t('valid')}</Tag>;
       },
+    },
+    {
+      // Photos this person took on their shifts (owner 30.12, like Order).
+      title: t('Photos'),
+      key: 'photos',
+      align: 'right',
+      width: 100,
+      sorter: (a, b) => (photoCounts[String(a._id || a.id)] || 0) - (photoCounts[String(b._id || b.id)] || 0),
+      render: (_, record) => photoCounts[String(record._id || record.id)] || '—',
     },
     {
       ...getActionsColumnProps(),
