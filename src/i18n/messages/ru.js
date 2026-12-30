@@ -3044,4 +3044,5 @@ export const ru = {
   "No trips in this period": "Нет поездок за этот период",
   "GPS-confirmed": "подтверждено GPS",
   "manually": "вручную",
+  "All months": "Все месяцы",
 };

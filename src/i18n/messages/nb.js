@@ -2655,4 +2655,5 @@ export const nb = {
   "No trips in this period": "Ingen reiser i perioden",
   "GPS-confirmed": "GPS-bekreftet",
   "manually": "manuelt",
+  "All months": "Alle måneder",
 };

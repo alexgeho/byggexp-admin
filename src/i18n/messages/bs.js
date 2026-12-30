@@ -2112,4 +2112,5 @@ export const bs = {
   "No trips in this period": "Nema putovanja u ovom periodu",
   "GPS-confirmed": "potvrđeno GPS-om",
   "manually": "ručno",
+  "All months": "Svi mjeseci",
 };

@@ -2111,4 +2111,5 @@ export const et = {
   "No trips in this period": "Sellel perioodil sõite pole",
   "GPS-confirmed": "GPS-iga kinnitatud",
   "manually": "käsitsi",
+  "All months": "Kõik kuud",
 };

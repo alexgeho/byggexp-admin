@@ -2124,4 +2124,5 @@ export const uk = {
   "No trips in this period": "Немає поїздок за цей період",
   "GPS-confirmed": "підтверджено GPS",
   "manually": "вручну",
+  "All months": "Усі місяці",
 };

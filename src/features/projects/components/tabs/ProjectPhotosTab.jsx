@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { PlusOutlined } from '@ant-design/icons';
+import { CalendarOutlined, PlusOutlined } from '@ant-design/icons';
+import dayjs from 'dayjs';
+import { Select } from '@/src/ui-kit';
 import { Card, Empty, Image, Pagination, Spin, message } from 'antd';
 import { Button } from '@/src/ui-kit';
 import ProjectPhotoSortSelect from '@/src/features/projects/components/ProjectPhotoSortSelect';
@@ -53,6 +55,8 @@ export default function ProjectPhotosTab({ projectId, workerId }) {
   const [sortOrder, setSortOrder] = useState('newest');
   // Employee view: narrow the photos to one order (owner 28.12).
   const [orderFilter, setOrderFilter] = useState(undefined);
+  // Owner 30.12: photos of one month (or all).
+  const [monthFilter, setMonthFilter] = useState('all');
   const [currentPage, setCurrentPage] = useState(1);
   const [uploading, setUploading] = useState(false);
   const fileInputRef = useRef(null);
@@ -73,16 +77,36 @@ export default function ProjectPhotosTab({ projectId, workerId }) {
           workerName: shift.workerName,
           projectName: shift.projectName,
           projectId: String(shift.projectId || ''),
+          month: String(shift.shiftDate || (photo.uploadedAt ? dayjs(photo.uploadedAt).format('YYYY-MM-DD') : '')).slice(0, 7),
           uploadedAt: photo.uploadedAt,
         }))
     )).filter((photo) => photo.url),
     [shifts],
   );
 
+  const orderPhotos = useMemo(
+    () => (orderFilter ? photos.filter((photo) => photo.projectId === String(orderFilter)) : photos),
+    [photos, orderFilter],
+  );
+
+  // «Alla månader 12», then every month that has photos, newest first —
+  // written like the status filters («Alla 8»).
+  const monthOptions = useMemo(() => {
+    const counts = new Map();
+    orderPhotos.forEach((photo) => {
+      if (photo.month) counts.set(photo.month, (counts.get(photo.month) || 0) + 1);
+    });
+    return [
+      { value: 'all', label: `${t('All months')} ${orderPhotos.length}` },
+      ...[...counts.keys()].sort().reverse().map((month) => ({
+        value: month,
+        label: `${dayjs(`${month}-01`).format('MMMM YYYY')} ${counts.get(month)}`,
+      })),
+    ];
+  }, [orderPhotos, t]);
+
   const sortedPhotos = useMemo(() => {
-    const nextPhotos = orderFilter
-      ? photos.filter((photo) => photo.projectId === String(orderFilter))
-      : [...photos];
+    const nextPhotos = orderPhotos.filter((photo) => monthFilter === 'all' || photo.month === monthFilter);
 
     nextPhotos.sort((left, right) => {
       const diff = getPhotoSortTime(right) - getPhotoSortTime(left);
@@ -90,11 +114,11 @@ export default function ProjectPhotosTab({ projectId, workerId }) {
     });
 
     return nextPhotos;
-  }, [photos, sortOrder, orderFilter]);
+  }, [orderPhotos, sortOrder, monthFilter]);
 
   useEffect(() => {
     setCurrentPage(1);
-  }, [sortOrder, orderFilter, photos.length]);
+  }, [sortOrder, orderFilter, monthFilter, photos.length]);
 
   const totalPhotos = sortedPhotos.length;
   const paginatedPhotos = useMemo(() => {
@@ -150,8 +174,16 @@ export default function ProjectPhotosTab({ projectId, workerId }) {
             <div className="admin-table-toolbar__leading">
               <div className="admin-table-toolbar-filters">
                 {workerId ? (
-                  <ProjectFilterSelect value={orderFilter} onChange={setOrderFilter} />
+                  <ProjectFilterSelect value={orderFilter} onChange={(v) => { setOrderFilter(v); setMonthFilter('all'); }} />
                 ) : null}
+                <Select
+                  className="admin-table-filter-select"
+                  value={monthFilter}
+                  onChange={setMonthFilter}
+                  options={monthOptions}
+                  popupMatchSelectWidth={false}
+                  prefix={<CalendarOutlined style={{ fontSize: 18, color: '#698196' }} />}
+                />
                 <ProjectPhotoSortSelect
                   value={sortOrder}
                   onChange={setSortOrder}

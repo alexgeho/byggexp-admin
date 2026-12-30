@@ -2111,4 +2111,5 @@ export const lt = {
   "No trips in this period": "Šiuo laikotarpiu kelionių nėra",
   "GPS-confirmed": "patvirtinta GPS",
   "manually": "rankiniu būdu",
+  "All months": "Visi mėnesiai",
 };
