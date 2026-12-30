@@ -93,7 +93,7 @@ export default function KorjournalPage() {
     {
       title: t('Worker'),
       key: 'worker',
-      width: 170,
+      width: 150,
       sorter: (a, b) => String(a.workerName).localeCompare(String(b.workerName), 'sv'),
       render: (_, row) => {
         const name = row.workerName || users[row.workerId]?.name || '—';
