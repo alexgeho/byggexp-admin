@@ -10,7 +10,7 @@ import RoleBasedAccess from '@/src/shared/auth/RoleBasedAccess';
 import { useShiftStore } from '@/src/store/shiftStore';
 import { getEntityId } from '@/src/utils/entityId';
 import { resolveDocumentUrl } from '@/src/features/projects/utils/projectDetailUtils';
-import { useT } from '@/src/i18n/LanguageProvider';
+import { useT, useLanguage } from '@/src/i18n/LanguageProvider';
 
 const PHOTOS_PAGE_SIZE = 12;
 
@@ -47,6 +47,7 @@ const getUploadShiftId = (shifts) => {
 // project instead of the worker, and uploading stays on the project tab.
 export default function ProjectPhotosTab({ projectId, workerId }) {
   const t = useT();
+  const { lang } = useLanguage();
   const fetchParams = useMemo(
     () => (workerId ? { workerId } : { projectId }),
     [projectId, workerId],
@@ -100,10 +101,10 @@ export default function ProjectPhotosTab({ projectId, workerId }) {
       { value: 'all', label: `${t('All months')} ${orderPhotos.length}` },
       ...[...counts.keys()].sort().reverse().map((month) => ({
         value: month,
-        label: `${dayjs(`${month}-01`).format('MMMM YYYY')} ${counts.get(month)}`,
+        label: `${new Date(`${month}-01T12:00:00`).toLocaleDateString(lang, { month: 'long', year: 'numeric' })} ${counts.get(month)}`,
       })),
     ];
-  }, [orderPhotos, t]);
+  }, [orderPhotos, t, lang]);
 
   const sortedPhotos = useMemo(() => {
     const nextPhotos = orderPhotos.filter((photo) => monthFilter === 'all' || photo.month === monthFilter);
