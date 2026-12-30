@@ -42,7 +42,9 @@ const TAB_GROUPS = [
   { key: 'suborders', labelKey: 'Sub-projects', tabs: ['suborders'] },
   { key: 'economy', labelKey: 'Economy', tabs: ['finance', 'expenses', 'material', 'ata', 'payment-plan'] },
   { key: 'time', labelKey: 'Time & staff', tabs: ['shifts', 'personalliggare'] },
-  { key: 'files', labelKey: 'Files', tabs: ['photos', 'documents'] },
+  // Owner 30.12: Foton and Dokument as their own top tabs, not a «Filer» menu.
+  { key: 'photos', labelKey: 'Photos', tabs: ['photos'] },
+  { key: 'documents', labelKey: 'Documents', tabs: ['documents'] },
   { key: 'settings', labelKey: 'Settings', tabs: ['settings'] },
 ];
 
