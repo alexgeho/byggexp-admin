@@ -179,6 +179,7 @@ export default function ProjectPhotosTab({ projectId, workerId }) {
                 ) : null}
                 <Select
                   className="admin-table-filter-select"
+                  style={{ width: 240 }}
                   value={monthFilter}
                   onChange={setMonthFilter}
                   options={monthOptions}
