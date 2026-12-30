@@ -18,6 +18,8 @@ const moduleKeyForPath = (pathname) => {
   // "Mitt arbete" merges the approvals + my-tasks pages; it shares the
   // `approvals` module so its visibility matches the sidebar entry.
   if (seg[1] === 'my-work') return 'approvals';
+  // Körjournal comes from the shifts (day reports): it follows Arbetspass.
+  if (seg[1] === 'korjournal') return 'shifts';
   return seg[1] || 'dashboard';
 };
 
