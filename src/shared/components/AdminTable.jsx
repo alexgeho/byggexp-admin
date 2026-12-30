@@ -18,6 +18,10 @@ import {
   inferColumnWidth, sumColumnsWidth, headerMinWidth,
 } from '@/src/shared/components/adminTableUtils';
 import { autoSorter } from '@/src/shared/tableSorters';
+import { usePathname } from 'next/navigation';
+import {
+  sortStorageKey, readSort, writeSort, sortFromSorter, applySort,
+} from '@/src/shared/components/tableSortMemory';
 
 export default function AdminTable({
   className = '',
@@ -56,6 +60,7 @@ export default function AdminTable({
     pagination: paginationProp,
     onRow: onRowProp,
     rowClassName: rowClassNameProp,
+    onChange: onChangeProp,
     ...restTableProps
   } = tableProps;
 
@@ -466,6 +471,24 @@ export default function AdminTable({
     return columns.map(normalizeColumn);
   }, [columns, hasMore]);
 
+  // Owner 30.12: the sort the user picked survives leaving the page.
+  const pathname = usePathname();
+  const sortKey = useMemo(() => sortStorageKey(pathname, columns), [pathname, columns]);
+  const [savedSort, setSavedSort] = useState(null);
+  useEffect(() => { setSavedSort(readSort(sortKey)); }, [sortKey]);
+  const sortedColumns = useMemo(
+    () => applySort(normalizedColumns, savedSort),
+    [normalizedColumns, savedSort],
+  );
+  const handleTableChange = useCallback((pag, filters, sorter, extra) => {
+    if (extra?.action === 'sort') {
+      const next = sortFromSorter(sorter);
+      setSavedSort(next);
+      writeSort(sortKey, next);
+    }
+    onChangeProp?.(pag, filters, sorter, extra);
+  }, [onChangeProp, sortKey]);
+
   const rowSelection = useMemo(() => {
     if (rowSelectionProp === false) {
       return undefined;
@@ -638,7 +661,8 @@ export default function AdminTable({
               dataSource={displayedDataSource}
               rowKey={rowKey}
               className={tableClassName}
-              columns={normalizedColumns}
+              columns={sortedColumns}
+              onChange={handleTableChange}
               onRow={mergedOnRow}
               rowClassName={mergedRowClassName}
               rowSelection={rowSelection}
