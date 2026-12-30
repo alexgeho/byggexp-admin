@@ -329,8 +329,19 @@ export default function UserListPage() {
     if (fail) message.error(`${fail} ${t('failed')}`);
   };
 
+  // Photos per person (owner 30.12: «столбик с числом фотографий человека»).
+  const [photoCounts, setPhotoCounts] = useState({});
+  useEffect(() => {
+    let alive = true;
+    apiClient.get('/shifts/photo-counts', { params: { by: 'worker' } })
+      .then((res) => { if (alive) setPhotoCounts(res.data || {}); })
+      .catch(() => {});
+    return () => { alive = false; };
+  }, []);
+
   const columns = buildUserColumns({
     t,
+    photoCounts,
     navigate,
     workerShiftMap,
     companies,

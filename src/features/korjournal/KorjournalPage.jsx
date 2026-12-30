@@ -183,6 +183,7 @@ export default function KorjournalPage() {
       rowKey="key"
       loading={loading}
       pagination={false}
+      rowSelection={false}
       scroll={{ x: 1180 }}
       projectFilter={<ProjectFilterSelect value={projectId} onChange={setProjectId} />}
       toolbarStart={(
@@ -192,7 +193,7 @@ export default function KorjournalPage() {
             allowClear
             showSearch
             optionFilterProp="label"
-            placeholder={t('All workers')}
+            placeholder={t('All employees')}
             value={workerId}
             onChange={setWorkerId}
             options={workerOptions}
