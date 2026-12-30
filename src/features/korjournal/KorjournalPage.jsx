@@ -93,7 +93,7 @@ export default function KorjournalPage() {
     {
       title: t('Worker'),
       key: 'worker',
-      width: 200,
+      width: 170,
       sorter: (a, b) => String(a.workerName).localeCompare(String(b.workerName), 'sv'),
       render: (_, row) => {
         const name = row.workerName || users[row.workerId]?.name || '—';
@@ -127,7 +127,7 @@ export default function KorjournalPage() {
     {
       title: t('Odometer'),
       key: 'odometer',
-      width: 150,
+      width: 120,
       sorter: false,
       render: (_, row) => (row.odometerStart != null || row.odometerEnd != null
         ? `${row.odometerStart ?? '—'} – ${row.odometerEnd ?? '—'}`
@@ -136,7 +136,7 @@ export default function KorjournalPage() {
     {
       title: t('Source'),
       key: 'source',
-      width: 150,
+      width: 110,
       sorter: false,
       render: (_, row) => tripSourceLabel(row),
     },
@@ -152,7 +152,7 @@ export default function KorjournalPage() {
       title: 'Km',
       dataIndex: 'km',
       key: 'km',
-      width: 110,
+      width: 90,
       align: 'right',
       render: (km) => kmLabel(Number(km) || 0),
     },
