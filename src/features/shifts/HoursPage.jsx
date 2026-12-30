@@ -26,6 +26,7 @@ import { useDayExtras } from '@/src/features/shifts/useDayExtras';
 import apiClient from '@/src/api/apiClient';
 import './HoursPage.scss';
 import DateInput from '@/src/shared/components/DateInput';
+import { isSwedishDayOff } from '@/src/shared/swedishHolidays';
 
 // Base widths of the sticky name and total columns (px) — see HoursPage.scss.
 const NAME_W = 250;
@@ -187,7 +188,8 @@ export default function HoursPage({ onRegisterExport, headerExtra = null } = {})
         date: cur.format('YYYY-MM-DD'),
         day: cur.date(),
         dow: dowOf(lang, cur.day()),
-        we: cur.day() === 0 || cur.day() === 6,
+        // Swedish public holidays are days off like Sat/Sun (owner 30.12).
+        we: cur.day() === 0 || cur.day() === 6 || isSwedishDayOff(cur.format('YYYY-MM-DD')),
         wk: isoWeek(cur),
         mk: cur.format('YYYY-MM'),
         ml: monthYearLabel(lang, cur),
@@ -207,7 +209,8 @@ export default function HoursPage({ onRegisterExport, headerExtra = null } = {})
         date: cur.format('YYYY-MM-DD'),
         day: cur.date(),
         dow: dowOf(lang, cur.day()),
-        we: cur.day() === 0 || cur.day() === 6,
+        // Swedish public holidays are days off like Sat/Sun (owner 30.12).
+        we: cur.day() === 0 || cur.day() === 6 || isSwedishDayOff(cur.format('YYYY-MM-DD')),
         wk: isoWeek(cur),
         mk: cur.format('YYYY-MM'),
         ml: monthYearLabel(lang, cur),
@@ -311,8 +314,11 @@ export default function HoursPage({ onRegisterExport, headerExtra = null } = {})
   // what this view is for), so they're never blank. Past days with nothing
   // logged stay a no-show (amber dash) — see isNoShow.
   const todayKey = dayjs().format('YYYY-MM-DD');
+  // Owner 30.12: the order's schedule fills every working day by itself —
+  // past days too — so a past weekday keeps its planned hours instead of
+  // turning into a no-show dash. Weekends/holidays carry no baseline.
   const upcomingPlan = (cell) =>
-    basis === 'planned' && cell.planned != null && !!cell.date && cell.date >= todayKey;
+    basis === 'planned' && cell.planned != null && !!cell.date;
   const isBlank = (cell) =>
     !!cell && !cell.absent && !reallyEdited(cell) && !cell.actual && !cell.manual && !upcomingPlan(cell);
   // Per-day value as the grid cells, totals, export and invoice/payroll handoffs
