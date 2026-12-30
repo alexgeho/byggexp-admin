@@ -2124,4 +2124,5 @@ export const pl = {
   "No trips in this period": "Brak podróży w tym okresie",
   "GPS-confirmed": "potwierdzone GPS",
   "manually": "ręcznie",
+  "All months": "Wszystkie miesiące",
 };

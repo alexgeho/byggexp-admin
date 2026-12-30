@@ -2111,4 +2111,5 @@ export const lv = {
   "No trips in this period": "Šajā periodā braucienu nav",
   "GPS-confirmed": "apstiprināts ar GPS",
   "manually": "manuāli",
+  "All months": "Visi mēneši",
 };

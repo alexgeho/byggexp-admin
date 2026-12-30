@@ -3225,4 +3225,5 @@ export const sv = {
   "No trips in this period": "Inga resor under perioden",
   "GPS-confirmed": "GPS-bekräftat",
   "manually": "manuellt",
+  "All months": "Alla månader",
 };

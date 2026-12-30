@@ -2124,4 +2124,5 @@ export const fi = {
   "No trips in this period": "Ei ajoja tällä jaksolla",
   "GPS-confirmed": "GPS-vahvistettu",
   "manually": "käsin",
+  "All months": "Kaikki kuukaudet",
 };
