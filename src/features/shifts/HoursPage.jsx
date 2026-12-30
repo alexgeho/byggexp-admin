@@ -333,6 +333,11 @@ export default function HoursPage({ onRegisterExport, headerExtra = null } = {})
   // future days show the plan instead (see upcomingPlan).
   // A past weekday with nobody there (no GPS, no Manual) is cream. Weekends
   // are never a no-show — they're always grey (docs/hours-grid-rules.md).
+  // Lön, fakturautkast and Tidsunderlag always take the worker's OWN entered
+  // hours (Manuellt), whatever view is open — the plan is only a plan (owner
+  // 30.12). Same unpaid-lunch rule as the Manual view; Frånvaro days are 0.
+  const manualNetOf = (cell) =>
+    (!cell || cell.absent || !cell.manual ? 0 : netDayHours(cell.manual, lunch, lunchMin));
   const isNoShow = (cell, date, weekend = false) =>
     date < todayKey && !weekend && (cell ? isBlank(cell) : true);
   const rowTotal = (w) => days.reduce((s, d) => {
@@ -721,7 +726,7 @@ export default function HoursPage({ onRegisterExport, headerExtra = null } = {})
 
     // Billing on a non-measured source (Planned/Manual instead of GPS) is a
     // financial-control decision, gated on the shifts.billingSource capability.
-    if (basis !== 'actual' && !hasCapability('shifts.billingSource')) {
+    if (!hasCapability('shifts.billingSource')) {
       appMessage.warning(
         t('You do not have permission to bill on this hours source. Only GPS/measured is allowed.'),
       );
@@ -732,7 +737,7 @@ export default function HoursPage({ onRegisterExport, headerExtra = null } = {})
     const dayList = cols.length ? days.filter((d) => cols.includes(d.date)) : days;
     const rows = selRows.size ? workers.filter((w) => selRows.has(w.workerId)) : workers;
 
-    // Sum the selected hours (current basis — planned, GPS or manual) and
+    // Sum the selected hours (always the workers' Manual hours, owner 30.12) and
     // collect the projects those cells belong to.
     // «Intern tid» is paid but never billed — its cells are left out.
     const internalIds = new Set(projectList.filter((p) => p.internal).map(getEntityId));
@@ -742,7 +747,7 @@ export default function HoursPage({ onRegisterExport, headerExtra = null } = {})
       for (const d of dayList) {
         const c = w.cells[d.date];
         if (!c || internalIds.has(String(c.projectId))) continue;
-        totalHours += netOf(c) || 0;
+        totalHours += manualNetOf(c);
         if (c.projectId) projectIds.add(String(c.projectId));
       }
     }
@@ -785,7 +790,7 @@ export default function HoursPage({ onRegisterExport, headerExtra = null } = {})
       rows,
       hoursOf: (w, d) => {
         const c = w.cells[d.date];
-        return !c || internalIds.has(String(c.projectId)) ? 0 : netOf(c) || 0;
+        return !c || internalIds.has(String(c.projectId)) ? 0 : manualNetOf(c);
       },
       groupLabel: littera || projectLabel,
     });
@@ -828,7 +833,7 @@ export default function HoursPage({ onRegisterExport, headerExtra = null } = {})
       rows,
       hoursOf: (w, d) => {
         const c = w.cells[d.date];
-        return !c || internalIds.has(String(c.projectId)) ? 0 : netOf(c) || 0;
+        return !c || internalIds.has(String(c.projectId)) ? 0 : manualNetOf(c);
       },
       groupLabel: project?.littera || projectLabel,
     });
@@ -865,7 +870,7 @@ export default function HoursPage({ onRegisterExport, headerExtra = null } = {})
       let hrs = 0;
       for (const d of dayList) {
         const c = w.cells[d.date];
-        if (c) hrs += netOf(c) || 0;
+        if (c) hrs += manualNetOf(c);
       }
       hrs = Math.round(hrs * 100) / 100;
       if (hrs > 0) lines.push({ userId: w.workerId, name: w.name, hours: hrs });
@@ -878,7 +883,7 @@ export default function HoursPage({ onRegisterExport, headerExtra = null } = {})
       const run = await createPayrollRun({
         periodFrom: dts[0],
         periodTo: dts[dts.length - 1],
-        basis,
+        basis: 'manual',
         projectId: projectId || undefined,
         lines,
       });
