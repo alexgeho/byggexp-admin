@@ -3215,4 +3215,15 @@ export const sv = {
   "table": "tabell",
   "under 66, salary": "under 66 år, lön",
   "Tax deduction method": "Skatteavdrag",
+  // Körjournal page (owner 30.12)
+  "Körjournal": "Körjournal",
+  "Business trips by car, from the day reports": "Tjänsteresor med bil, från dagens rapporter",
+  "Could not load the körjournal": "Kunde inte hämta körjournalen",
+  "Only km for the day, no trips — the address is the order’s": "Endast km för dagen, inga resor — adressen är orderns",
+  "Purpose": "Ärende",
+  "Odometer": "Mätare",
+  "Choose one person to download their körjournal": "Välj en person för att ladda ner hens körjournal",
+  "No trips in this period": "Inga resor under perioden",
+  "GPS-confirmed": "GPS-bekräftat",
+  "manually": "manuellt",
 };

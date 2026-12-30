@@ -2644,4 +2644,15 @@ export const nb = {
   'The client sees this project’s diary and can download the PDF — no login.': 'Byggherren ser prosjektets dagbok og kan laste ned PDF — uten innlogging.',
   'Could not create PDF': 'Kunne ikke lage PDF',
   'Site diary': 'Byggdagbok',
+  // Körjournal page (owner 30.12)
+  "Körjournal": "Kjørebok",
+  "Business trips by car, from the day reports": "Tjenestereiser med bil, fra dagsrapportene",
+  "Could not load the körjournal": "Kunne ikke hente kjøreboken",
+  "Only km for the day, no trips — the address is the order’s": "Bare km for dagen, ingen reiser — adressen er ordrens",
+  "Purpose": "Formål",
+  "Odometer": "Kilometerstand",
+  "Choose one person to download their körjournal": "Velg én person for å laste ned kjøreboken",
+  "No trips in this period": "Ingen reiser i perioden",
+  "GPS-confirmed": "GPS-bekreftet",
+  "manually": "manuelt",
 };

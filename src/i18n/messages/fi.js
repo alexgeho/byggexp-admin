@@ -2113,4 +2113,15 @@ export const fi = {
   'The client sees this project’s diary and can download the PDF — no login.': 'Tilaaja näkee projektin päiväkirjan ja voi ladata PDF:n — ilman kirjautumista.',
   'Could not create PDF': 'PDF:n luonti epäonnistui',
   'Site diary': 'Työmaapäiväkirja',
+  // Körjournal page (owner 30.12)
+  "Körjournal": "Ajopäiväkirja",
+  "Business trips by car, from the day reports": "Työajot autolla — päiväraporteista",
+  "Could not load the körjournal": "Ajopäiväkirjaa ei voitu ladata",
+  "Only km for the day, no trips — the address is the order’s": "Päivälle vain km, ei ajoja — osoite on tilauksen",
+  "Purpose": "Tarkoitus",
+  "Odometer": "Matkamittari",
+  "Choose one person to download their körjournal": "Valitse yksi henkilö ladataksesi hänen ajopäiväkirjansa",
+  "No trips in this period": "Ei ajoja tällä jaksolla",
+  "GPS-confirmed": "GPS-vahvistettu",
+  "manually": "käsin",
 };

@@ -2100,4 +2100,15 @@ export const lv = {
   'The client sees this project’s diary and can download the PDF — no login.': 'Pasūtītājs redz projekta dienasgrāmatu un var lejupielādēt PDF — bez pieteikšanās.',
   'Could not create PDF': 'Neizdevās izveidot PDF',
   'Site diary': 'Būvdarbu žurnāls',
+  // Körjournal page (owner 30.12)
+  "Körjournal": "Braucienu žurnāls",
+  "Business trips by car, from the day reports": "Darba braucieni ar auto — no dienas atskaitēm",
+  "Could not load the körjournal": "Neizdevās ielādēt braucienu žurnālu",
+  "Only km for the day, no trips — the address is the order’s": "Dienai tikai km, bez braucieniem — adrese no pasūtījuma",
+  "Purpose": "Mērķis",
+  "Odometer": "Odometrs",
+  "Choose one person to download their körjournal": "Izvēlieties vienu personu, lai lejupielādētu tās braucienu žurnālu",
+  "No trips in this period": "Šajā periodā braucienu nav",
+  "GPS-confirmed": "apstiprināts ar GPS",
+  "manually": "manuāli",
 };

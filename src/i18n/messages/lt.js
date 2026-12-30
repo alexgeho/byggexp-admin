@@ -2100,4 +2100,15 @@ export const lt = {
   'The client sees this project’s diary and can download the PDF — no login.': 'Užsakovas mato projekto dienyną ir gali atsisiųsti PDF — be prisijungimo.',
   'Could not create PDF': 'Nepavyko sukurti PDF',
   'Site diary': 'Statybos dienynas',
+  // Körjournal page (owner 30.12)
+  "Körjournal": "Kelionių žurnalas",
+  "Business trips by car, from the day reports": "Tarnybinės kelionės automobiliu — iš dienos ataskaitų",
+  "Could not load the körjournal": "Nepavyko įkelti kelionių žurnalo",
+  "Only km for the day, no trips — the address is the order’s": "Dienai tik km, be kelionių — adresas iš užsakymo",
+  "Purpose": "Tikslas",
+  "Odometer": "Odometras",
+  "Choose one person to download their körjournal": "Pasirinkite vieną asmenį, kad atsisiųstumėte jo kelionių žurnalą",
+  "No trips in this period": "Šiuo laikotarpiu kelionių nėra",
+  "GPS-confirmed": "patvirtinta GPS",
+  "manually": "rankiniu būdu",
 };
