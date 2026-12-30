@@ -1,0 +1,13 @@
+@use '@/src/styles/abstracts/tokens' as *;
+
+// Körjournal page (owner 30.12): the «*» of a km-only day and the GPS /
+// manual split of the total are secondary text, the km stay dark.
+.korjournal-estimated {
+  color: $color-text-secondary;
+  cursor: help;
+}
+
+.korjournal-total__split {
+  color: $color-text-secondary;
+  font-weight: 400;
+}

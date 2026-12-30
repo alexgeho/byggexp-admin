@@ -427,3 +427,6 @@
 - [x] Personal → карточка сотрудника: вкладка «Foton» — фото из всех его смен (тот же компонент, что «Foton» проекта; подпись «дата · проект»; загрузка — только во вкладке проекта)
 - [x] Order (список): колонка «Foton» — сколько фото в заказе (GET /shifts/photo-counts), сортируется, пусто = «—»
 - [x] Personal → Foton: фильтр по order (общий ProjectFilterSelect, слева от сортировки)
+
+## 30.12
+- [x] Körjournal — своя страница в админке: Tid & personal → Körjournal (/company/korjournal). Все поездки за месяц из Dagens rapport (GET /shifts/korjournal-overview), фильтры «Alla order», «Alla medarbetare», месяц; колонки Datum, Anställd, Från, Till, Ärende, Mätare, Källa, (CO₂), Km; итог «Totalt · GPS-bekräftat · manuellt»; «Exportera» → PDF / Excel выбранного человека.

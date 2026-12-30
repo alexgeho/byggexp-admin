@@ -3032,4 +3032,15 @@ export const ru = {
   "Could not create the payroll run": "Не удалось создать зарплатный прогон",
   "Upload the file on Skatteverket: e-tjänsten «Lämna arbetsgivardeklaration» → «Deklarera via fil», sign with BankID.": "Загрузите файл на Skatteverket: e-tjänst «Lämna arbetsgivardeklaration» → «Deklarera via fil», подпишите BankID.",
   "Open Skatteverket": "Открыть Skatteverket",
+  // Körjournal page (owner 30.12)
+  "Körjournal": "Журнал поездок",
+  "Business trips by car, from the day reports": "Служебные поездки на машине — из отчётов за день",
+  "Could not load the körjournal": "Не удалось загрузить журнал поездок",
+  "Only km for the day, no trips — the address is the order’s": "За день указаны только км, без поездок — адрес взят из заказа",
+  "Purpose": "Цель",
+  "Odometer": "Одометр",
+  "Choose one person to download their körjournal": "Выберите одного сотрудника, чтобы скачать его журнал поездок",
+  "No trips in this period": "Нет поездок за этот период",
+  "GPS-confirmed": "подтверждено GPS",
+  "manually": "вручную",
 };

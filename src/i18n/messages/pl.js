@@ -2113,4 +2113,15 @@ export const pl = {
   'The client sees this project’s diary and can download the PDF — no login.': 'Zleceniodawca widzi dziennik projektu i może pobrać PDF — bez logowania.',
   'Could not create PDF': 'Nie udało się utworzyć PDF',
   'Site diary': 'Dziennik budowy',
+  // Körjournal page (owner 30.12)
+  "Körjournal": "Kilometrówka",
+  "Business trips by car, from the day reports": "Podróże służbowe autem — z raportów dziennych",
+  "Could not load the körjournal": "Nie udało się wczytać kilometrówki",
+  "Only km for the day, no trips — the address is the order’s": "Tylko km za dzień, bez podróży — adres ze zlecenia",
+  "Purpose": "Cel",
+  "Odometer": "Licznik",
+  "Choose one person to download their körjournal": "Wybierz jedną osobę, aby pobrać jej kilometrówkę",
+  "No trips in this period": "Brak podróży w tym okresie",
+  "GPS-confirmed": "potwierdzone GPS",
+  "manually": "ręcznie",
 };

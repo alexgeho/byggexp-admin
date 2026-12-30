@@ -36,6 +36,7 @@ export const NAV_CAPABILITY = {
   shifts: 'shifts.viewAll',
   schedule: 'shifts.viewAll',
   leave: 'shifts.viewAll',
+  korjournal: 'shifts.viewAll',
 };
 
 // Path prefix → capability, for the route guard. Longest matching prefix wins.
@@ -69,6 +70,7 @@ const PATH_CAPABILITY = [
   ['/company/shifts', 'shifts.viewAll'],
   ['/company/schedule', 'shifts.viewAll'],
   ['/company/leave', 'shifts.viewAll'],
+  ['/company/korjournal', 'shifts.viewAll'],
 ];
 
 export function requiredCapabilityForPath(pathname) {

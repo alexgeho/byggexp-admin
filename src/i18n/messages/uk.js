@@ -2113,4 +2113,15 @@ export const uk = {
   'The client sees this project’s diary and can download the PDF — no login.': 'Замовник бачить щоденник цього проєкту і може завантажити PDF — без входу.',
   'Could not create PDF': 'Не вдалося створити PDF',
   'Site diary': 'Щоденник будови',
+  // Körjournal page (owner 30.12)
+  "Körjournal": "Журнал поїздок",
+  "Business trips by car, from the day reports": "Службові поїздки автомобілем — зі звітів за день",
+  "Could not load the körjournal": "Не вдалося завантажити журнал поїздок",
+  "Only km for the day, no trips — the address is the order’s": "За день вказано лише км, без поїздок — адресу взято із замовлення",
+  "Purpose": "Мета",
+  "Odometer": "Одометр",
+  "Choose one person to download their körjournal": "Виберіть одного працівника, щоб завантажити його журнал поїздок",
+  "No trips in this period": "Немає поїздок за цей період",
+  "GPS-confirmed": "підтверджено GPS",
+  "manually": "вручну",
 };

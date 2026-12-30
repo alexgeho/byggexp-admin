@@ -2101,4 +2101,15 @@ export const bs = {
   'The client sees this project’s diary and can download the PDF — no login.': 'Naručilac vidi dnevnik projekta i može preuzeti PDF — bez prijave.',
   'Could not create PDF': 'Nije moguće napraviti PDF',
   'Site diary': 'Građevinski dnevnik',
+  // Körjournal page (owner 30.12)
+  "Körjournal": "Putni nalog",
+  "Business trips by car, from the day reports": "Službena putovanja autom — iz dnevnih izvještaja",
+  "Could not load the körjournal": "Nije moguće učitati putni nalog",
+  "Only km for the day, no trips — the address is the order’s": "Samo km za dan, bez putovanja — adresa je iz naloga",
+  "Purpose": "Svrha",
+  "Odometer": "Kilometraža",
+  "Choose one person to download their körjournal": "Odaberite jednu osobu da preuzmete njen putni nalog",
+  "No trips in this period": "Nema putovanja u ovom periodu",
+  "GPS-confirmed": "potvrđeno GPS-om",
+  "manually": "ručno",
 };

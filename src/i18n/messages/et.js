@@ -2100,4 +2100,15 @@ export const et = {
   'The client sees this project’s diary and can download the PDF — no login.': 'Tellija näeb projekti päevikut ja saab PDF-i alla laadida — ilma sisselogimiseta.',
   'Could not create PDF': 'PDF-i loomine ebaõnnestus',
   'Site diary': 'Ehituspäevik',
+  // Körjournal page (owner 30.12)
+  "Körjournal": "Sõidupäevik",
+  "Business trips by car, from the day reports": "Tööalased sõidud autoga — päevaaruannetest",
+  "Could not load the körjournal": "Sõidupäevikut ei õnnestunud laadida",
+  "Only km for the day, no trips — the address is the order’s": "Päevaks ainult km, sõite pole — aadress on tellimuse oma",
+  "Purpose": "Eesmärk",
+  "Odometer": "Odomeeter",
+  "Choose one person to download their körjournal": "Vali üks inimene, et tema sõidupäevik alla laadida",
+  "No trips in this period": "Sellel perioodil sõite pole",
+  "GPS-confirmed": "GPS-iga kinnitatud",
+  "manually": "käsitsi",
 };
