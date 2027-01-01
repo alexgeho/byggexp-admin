@@ -2112,4 +2112,5 @@ export const et = {
   "GPS-confirmed": "GPS-iga kinnitatud",
   "manually": "käsitsi",
   "All months": "Kõik kuud",
+  'Without shift': 'Ilma vahetuseta',
 };

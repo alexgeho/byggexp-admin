@@ -2656,4 +2656,5 @@ export const nb = {
   "GPS-confirmed": "GPS-bekreftet",
   "manually": "manuelt",
   "All months": "Alle måneder",
+  'Without shift': 'Uten arbeidsøkt',
 };

@@ -3045,4 +3045,5 @@ export const ru = {
   "GPS-confirmed": "подтверждено GPS",
   "manually": "вручную",
   "All months": "Все месяцы",
+  'Without shift': 'Без смены',
 };

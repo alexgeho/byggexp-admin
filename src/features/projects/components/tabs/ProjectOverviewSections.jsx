@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { Card, Empty, Image, Tag, Typography } from 'antd';
+import ShiftPhotoCard from '@/src/features/projects/components/ShiftPhotoCard';
+import { Card, Empty, Tag, Typography } from 'antd';
 import { PlainTable as Table } from '@/src/shared/components/DataTable';
 import TaskStatusTag from '@/src/features/tasks/TaskStatusTag';
 import apiClient from '@/src/api/apiClient';
@@ -139,6 +140,7 @@ export function useOverviewSectionCards({
           url: resolveDocumentUrl(photo.url),
           shiftDate: shift.shiftDate,
           workerName: shift.workerName,
+          comment: photo.comment || '',
           sortTime: new Date(shift.startedAt || shift.shiftDate || 0).getTime(),
         }))
     ))
@@ -299,18 +301,11 @@ export function useOverviewSectionCards({
         {previewPhotos.length ? (
           <div className="project-overview-photos">
             {previewPhotos.map((photo) => (
-              <article key={photo.key} className="project-photo-card">
-                <Image
-                  src={photo.url}
-                  alt={t('Project shift photo')}
-                  className="project-photo-card__image"
-                  rootClassName="project-photo-card__image"
-                />
-                <div className="project-photo-card__meta">
-                  {photo.shiftDate || t('Shift photo')}
-                  {photo.workerName ? ` · ${photo.workerName}` : ''}
-                </div>
-              </article>
+              <ShiftPhotoCard
+                key={photo.key}
+                photo={photo}
+                caption={`${photo.shiftDate || t('Shift photo')}${photo.workerName ? ` · ${photo.workerName}` : ''}`}
+              />
             ))}
           </div>
         ) : (

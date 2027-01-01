@@ -2113,4 +2113,5 @@ export const bs = {
   "GPS-confirmed": "potvrđeno GPS-om",
   "manually": "ručno",
   "All months": "Svi mjeseci",
+  'Without shift': 'Bez smjene',
 };

@@ -312,6 +312,9 @@ export default function ShiftDetailPage() {
                       style={{ maxWidth: 320, borderRadius: 8 }}
                     />
                   ) : null}
+                  {file.comment ? (
+                    <Typography.Text style={{ whiteSpace: 'pre-wrap' }}>{file.comment}</Typography.Text>
+                  ) : null}
                 </div>
               </List.Item>
             )}

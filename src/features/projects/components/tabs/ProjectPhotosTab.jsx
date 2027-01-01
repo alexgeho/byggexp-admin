@@ -3,6 +3,8 @@ import { CalendarOutlined, PlusOutlined } from '@ant-design/icons';
 import dayjs from 'dayjs';
 import { Select } from '@/src/ui-kit';
 import { Card, Empty, Image, Pagination, Spin, message } from 'antd';
+import apiClient from '@/src/api/apiClient';
+import ShiftPhotoCard from '@/src/features/projects/components/ShiftPhotoCard';
 import { Button } from '@/src/ui-kit';
 import ProjectPhotoSortSelect from '@/src/features/projects/components/ProjectPhotoSortSelect';
 import ProjectFilterSelect from '@/src/shared/components/ProjectFilterSelect';
@@ -66,6 +68,28 @@ export default function ProjectPhotosTab({ projectId, workerId }) {
     void fetchAllAccessible(fetchParams);
   }, [fetchAllAccessible, fetchParams]);
 
+  // Employee view: also the photos the worker took without a shift; they
+  // carry a «Utan arbetspass» tag. Only rows that name this worker are kept.
+  const [loosePhotos, setLoosePhotos] = useState([]);
+  useEffect(() => {
+    if (!workerId) {
+      setLoosePhotos([]);
+      return undefined;
+    }
+    let cancelled = false;
+    apiClient
+      .get('/shifts/photos/loose', { params: { workerId } })
+      .then((res) => {
+        if (!cancelled) {
+          setLoosePhotos((res.data || []).filter((p) => String(p.workerId) === String(workerId)));
+        }
+      })
+      .catch(() => {
+        if (!cancelled) setLoosePhotos([]);
+      });
+    return () => { cancelled = true; };
+  }, [workerId]);
+
   const photos = useMemo(
     () => shifts.flatMap((shift) => (
       (shift.photos || [])
@@ -80,9 +104,23 @@ export default function ProjectPhotosTab({ projectId, workerId }) {
           projectId: String(shift.projectId || ''),
           month: String(shift.shiftDate || (photo.uploadedAt ? dayjs(photo.uploadedAt).format('YYYY-MM-DD') : '')).slice(0, 7),
           uploadedAt: photo.uploadedAt,
+          comment: photo.comment || '',
         }))
-    )).filter((photo) => photo.url),
-    [shifts],
+    )).concat(
+      loosePhotos
+        .filter(isImageFile)
+        .map((photo) => ({
+          key: `loose-${photo.id}`,
+          url: resolveDocumentUrl(photo.url),
+          shiftDate: photo.uploadedAt ? dayjs(photo.uploadedAt).format('YYYY-MM-DD') : '',
+          projectId: '',
+          month: photo.uploadedAt ? dayjs(photo.uploadedAt).format('YYYY-MM') : '',
+          uploadedAt: photo.uploadedAt,
+          comment: photo.comment || '',
+          loose: true,
+        })),
+    ).filter((photo) => photo.url),
+    [shifts, loosePhotos],
   );
 
   const orderPhotos = useMemo(
@@ -223,20 +261,13 @@ export default function ProjectPhotosTab({ projectId, workerId }) {
                 <Image.PreviewGroup>
                   <div className="project-photos-grid">
                     {paginatedPhotos.map((photo) => (
-                      <article key={photo.key} className="project-photo-card">
-                        <Image
-                          src={photo.url}
-                          alt="Project shift photo"
-                          className="project-photo-card__image"
-                          rootClassName="project-photo-card__image"
-                        />
-                        <div className="project-photo-card__meta">
-                          {photo.shiftDate || 'Shift photo'}
-                          {workerId
-                            ? (photo.projectName ? ` · ${photo.projectName}` : '')
-                            : (photo.workerName ? ` · ${photo.workerName}` : '')}
-                        </div>
-                      </article>
+                      <ShiftPhotoCard
+                        key={photo.key}
+                        photo={photo}
+                        caption={`${photo.shiftDate || 'Shift photo'}${workerId
+                          ? (photo.projectName ? ` · ${photo.projectName}` : '')
+                          : (photo.workerName ? ` · ${photo.workerName}` : '')}`}
+                      />
                     ))}
                   </div>
                 </Image.PreviewGroup>

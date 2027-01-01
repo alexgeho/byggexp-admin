@@ -2112,4 +2112,5 @@ export const lv = {
   "GPS-confirmed": "apstiprināts ar GPS",
   "manually": "manuāli",
   "All months": "Visi mēneši",
+  'Without shift': 'Bez maiņas',
 };

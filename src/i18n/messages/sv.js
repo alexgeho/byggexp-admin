@@ -3227,4 +3227,5 @@ export const sv = {
   "GPS-confirmed": "GPS-bekräftat",
   "manually": "manuellt",
   "All months": "Alla månader",
+  'Without shift': 'Utan arbetspass',
 };

@@ -909,6 +909,18 @@
   line-height: 1.4;
 }
 
+/* Worker's comment under «date · name» (owner 02.01): same type, darker. */
+.project-photo-card__comment {
+  margin-top: 4px;
+  color: tokens.$color-text-primary;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.project-photo-card__tag {
+  margin: 0 0 6px;
+}
+
 /* Overview mini blocks: Payment plan + Tasks & deadlines (replaced Progress). */
 .project-miniplan { display: flex; flex-direction: column; gap: 12px; }
 .project-miniplan__rows { display: flex; flex-direction: column; gap: 8px; }

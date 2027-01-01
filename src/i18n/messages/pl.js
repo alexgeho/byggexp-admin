@@ -2125,4 +2125,5 @@ export const pl = {
   "GPS-confirmed": "potwierdzone GPS",
   "manually": "ręcznie",
   "All months": "Wszystkie miesiące",
+  'Without shift': 'Bez zmiany',
 };

@@ -2125,4 +2125,5 @@ export const uk = {
   "GPS-confirmed": "підтверджено GPS",
   "manually": "вручну",
   "All months": "Усі місяці",
+  'Without shift': 'Без зміни',
 };

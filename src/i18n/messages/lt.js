@@ -2112,4 +2112,5 @@ export const lt = {
   "GPS-confirmed": "patvirtinta GPS",
   "manually": "rankiniu būdu",
   "All months": "Visi mėnesiai",
+  'Without shift': 'Be pamainos',
 };

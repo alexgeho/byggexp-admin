@@ -2125,4 +2125,5 @@ export const fi = {
   "GPS-confirmed": "GPS-vahvistettu",
   "manually": "käsin",
   "All months": "Kaikki kuukaudet",
+  'Without shift': 'Ilman työvuoroa',
 };
