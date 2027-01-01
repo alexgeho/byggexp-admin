@@ -11,7 +11,7 @@ export default function TermsPage() {
 
       <h2>1. Tjänsten</h2>
       <p>
-        ByggExp tillhandahålls av Real Marketing s. r. o. (IČO 53551958, momsreg.nr SK2121411820) (”vi”). Villkoren gäller mellan
+        ByggExp tillhandahålls av RealMar AB (org.nr 559474-9383) (”vi”). Villkoren gäller mellan
         oss och det företag som tecknar ett konto (”Kunden”).
       </p>
 
@@ -68,7 +68,7 @@ export default function TermsPage() {
       </p>
 
       <h2>Kontakt</h2>
-      <p>Real Marketing s. r. o., Gessayova 2616/14, 851 03 Bratislava, Slovakien. Kontaktadress i Sverige: c/o Alexander Gerhard, Byggmästarvägen 18, 168 32 Bromma. E-post: support@byggexp.se.</p>
+      <p>RealMar AB, Byggmästarvägen 18, 168 32 Bromma. Kontaktadress: c/o Alexander Gerhard, Ekbacksvägen 32, 168 69 Bromma. E-post: support@byggexp.se.</p>
     </LegalDocument>
   );
 }
