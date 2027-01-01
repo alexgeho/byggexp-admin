@@ -21,6 +21,9 @@ import SelectionSums from '@/src/shared/components/SelectionSums';
 import StatusPills from '@/src/shared/components/StatusPills';
 import StatusTag from '@/src/shared/components/StatusTag';
 import useBulkDelete from '@/src/shared/hooks/useBulkDelete';
+import useOrderFilter, { filterByOrder } from '@/src/shared/hooks/useOrderFilter';
+import projectsIcon from '@/src/assets/icons/projects.svg';
+import { resolveSvgSrc } from '@/src/utils/assets';
 import ExpenseForm from '@/src/features/purchases/components/ExpenseForm';
 import BulkScanModal from '@/src/features/purchases/components/BulkScanModal';
 import { useAuthStore } from '@/src/store/authStore';
@@ -152,26 +155,31 @@ export default function ExpenseListPage() {
     load();
   }, [user?.role]);
 
+  // Order + status filters combine (owner 01.01): each dropdown counts the
+  // rows the other one leaves.
+  const byStatus = useMemo(() => expenses.filter((r) => (
+    statusFilter === 'all' || String(r?.status || 'submitted') === statusFilter
+  )), [expenses, statusFilter]);
+  const orderFilter = useOrderFilter(expenses, byStatus, projectNames, { loaded: !loading });
+  const byOrder = useMemo(() => filterByOrder(expenses, orderFilter.value), [expenses, orderFilter.value]);
+  const changeFilter = (set) => (next) => { set(next); clearSelection(); };
+
   const statusFilterOptions = useMemo(() => {
-    const count = expenses.reduce((a, e) => {
+    const count = byOrder.reduce((a, e) => {
       const s = String(e?.status || 'submitted');
       a[s] = (a[s] || 0) + 1;
       return a;
     }, {});
     return [
-      { value: 'all', label: t('All'), count: expenses.length },
+      { value: 'all', label: t('All'), count: byOrder.length },
       { value: 'submitted', label: t('Submitted'), count: count.submitted || 0 },
       { value: 'approved', label: t('Approved'), count: count.approved || 0 },
       { value: 'reimbursed', label: t('Reimbursed'), count: count.reimbursed || 0 },
       { value: 'rejected', label: t('Rejected'), count: count.rejected || 0 },
     ];
-  }, [expenses, t]);
+  }, [byOrder, t]);
 
-  const filtered = useMemo(() => (
-    statusFilter === 'all'
-      ? expenses
-      : expenses.filter((e) => String(e?.status || 'submitted') === statusFilter)
-  ), [expenses, statusFilter]);
+  const filtered = useMemo(() => filterByOrder(byStatus, orderFilter.value), [byStatus, orderFilter.value]);
 
   const columns = useMemo(() => [
     {
@@ -317,10 +325,22 @@ export default function ExpenseListPage() {
               {t('Download originals')} ({rowsWithFiles.length})
             </Button>
           ) : null}
-          statusFilter={(
-            <StatusPills options={statusFilterOptions} value={statusFilter} onChange={setStatusFilter} />
+          projectFilter={(
+            <StatusPills
+              options={orderFilter.options}
+              value={orderFilter.value}
+              onChange={changeFilter(orderFilter.onChange)}
+              ariaLabel={t('Project')}
+              searchable
+              icon={<img src={resolveSvgSrc(projectsIcon)} width={20} height={20} alt="" aria-hidden="true" />}
+            />
           )}
-          emptyState={{
+          statusFilter={(
+            <StatusPills options={statusFilterOptions} value={statusFilter} onChange={changeFilter(setStatusFilter)} />
+          )}
+          // The «add your first …» card only for a truly empty list, not when the
+          // filters hide every row.
+          emptyState={expenses.length ? null : {
             icon: <WalletOutlined />,
             title: t('No expenses yet'),
             description: t('Capture receipts and out-of-pocket costs so they land on the right project.'),

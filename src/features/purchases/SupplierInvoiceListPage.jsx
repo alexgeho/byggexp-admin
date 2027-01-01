@@ -22,6 +22,9 @@ import SelectionSums from '@/src/shared/components/SelectionSums';
 import StatusPills from '@/src/shared/components/StatusPills';
 import StatusTag from '@/src/shared/components/StatusTag';
 import useBulkDelete from '@/src/shared/hooks/useBulkDelete';
+import useOrderFilter, { filterByOrder } from '@/src/shared/hooks/useOrderFilter';
+import projectsIcon from '@/src/assets/icons/projects.svg';
+import { resolveSvgSrc } from '@/src/utils/assets';
 import SupplierInvoiceForm from '@/src/features/purchases/components/SupplierInvoiceForm';
 import { useAuthStore } from '@/src/store/authStore';
 import { useSupplierInvoiceStore } from '@/src/store/supplierInvoiceStore';
@@ -200,25 +203,30 @@ export default function SupplierInvoiceListPage() {
     load();
   }, [user?.role]);
 
+  // Order + status filters combine (owner 01.01): each dropdown counts the
+  // rows the other one leaves.
+  const byStatus = useMemo(() => invoices.filter((r) => (
+    statusFilter === 'all' || String(r?.status || 'registered') === statusFilter
+  )), [invoices, statusFilter]);
+  const orderFilter = useOrderFilter(invoices, byStatus, projectNames, { loaded: !loading });
+  const byOrder = useMemo(() => filterByOrder(invoices, orderFilter.value), [invoices, orderFilter.value]);
+  const changeFilter = (set) => (next) => { set(next); clearSelection(); };
+
   const statusFilterOptions = useMemo(() => {
-    const count = invoices.reduce((a, inv) => {
+    const count = byOrder.reduce((a, inv) => {
       const s = String(inv?.status || 'registered');
       a[s] = (a[s] || 0) + 1;
       return a;
     }, {});
     return [
-      { value: 'all', label: t('All'), count: invoices.length },
+      { value: 'all', label: t('All'), count: byOrder.length },
       { value: 'registered', label: t('Registered'), count: count.registered || 0 },
       { value: 'approved', label: t('Approved'), count: count.approved || 0 },
       { value: 'paid', label: t('Paid'), count: count.paid || 0 },
     ];
-  }, [invoices, t]);
+  }, [byOrder, t]);
 
-  const filtered = useMemo(() => (
-    statusFilter === 'all'
-      ? invoices
-      : invoices.filter((inv) => String(inv?.status || 'registered') === statusFilter)
-  ), [invoices, statusFilter]);
+  const filtered = useMemo(() => filterByOrder(byStatus, orderFilter.value), [byStatus, orderFilter.value]);
 
   const columns = useMemo(() => [
     {
@@ -418,10 +426,22 @@ export default function SupplierInvoiceListPage() {
               ) : null}
             </>
           )}
-          statusFilter={(
-            <StatusPills options={statusFilterOptions} value={statusFilter} onChange={setStatusFilter} />
+          projectFilter={(
+            <StatusPills
+              options={orderFilter.options}
+              value={orderFilter.value}
+              onChange={changeFilter(orderFilter.onChange)}
+              ariaLabel={t('Project')}
+              searchable
+              icon={<img src={resolveSvgSrc(projectsIcon)} width={20} height={20} alt="" aria-hidden="true" />}
+            />
           )}
-          emptyState={{
+          statusFilter={(
+            <StatusPills options={statusFilterOptions} value={statusFilter} onChange={changeFilter(setStatusFilter)} />
+          )}
+          // The «add your first …» card only for a truly empty list, not when the
+          // filters hide every row.
+          emptyState={invoices.length ? null : {
             icon: <FileTextOutlined />,
             title: t('No purchase invoices yet'),
             actionLabel: t('Add your first purchase invoice'),

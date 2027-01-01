@@ -57,12 +57,26 @@ $admin-table-toolbar-control-height: 40px; // match the 40px button standard so 
 .status-pills__icon {
   font-size: 18px;
 }
+// Option under the cursor: a clear blue tint, not antd's 4% grey (owner 16.12:
+// hover must be clearly visible) — status and order filter alike.
+.ant-select-dropdown.status-pills__popup
+  .ant-select-item-option.ant-select-item-option-active:not(.ant-select-item-option-disabled) {
+  background: rgba(0, 137, 246, 0.16);
+}
 
 // While rows are selected: only the active status pill stays on the left, the
 // selection summary (sums) sits in the middle of the freed space as plain
 // text, actions and Delete stay on the right.
 .admin-table-toolbar--selecting .admin-table-toolbar__leading {
   flex: 0 0 auto;
+}
+// Two filters (order + status, owner 01.01): while rows are selected a filter
+// left at «Alla» steps aside so the sums and actions stay on one row and the
+// table never moves; a filter that is set stays in view.
+.admin-table-toolbar--selecting
+  .admin-table-toolbar__leading:has(.status-pills ~ .status-pills)
+  .status-pills--all {
+  display: none;
 }
 // Narrow window: the sums never shrink under "Rensa markering" — what doesn't
 // fit wraps to a second row instead of overlapping (owner, 18.11).
